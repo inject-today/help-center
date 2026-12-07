@@ -18,24 +18,6 @@
 		"customLogo": true
 	},
 	{
-		"name": "Codex",
-		"slug": "codex",
-		"kind": "executor",
-		"platforms": [
-			"Android"
-		],
-		"links": {
-			"website": "https://codex.lol",
-			"discord": "https://discord.gg/codexlol"
-		},
-		"weaoIds": [
-			"WEAO765cd973"
-		],
-		"logoFit": "cover",
-		"color": "#fb0404",
-		"customLogo": true
-	},
-	{
 		"name": "Delta",
 		"slug": "delta",
 		"kind": "executor",
@@ -88,6 +70,23 @@
 			"WEAO28fj47ht"
 		],
 		"logoFit": "contain"
+	},
+	{
+		"name": "Lucid",
+		"slug": "lucid",
+		"kind": "executor",
+		"platforms": [
+			"Windows"
+		],
+		"links": {
+			"website": "https://getlucid.gg/",
+			"discord": "https://discord.gg/Jup2CS3nE8"
+		},
+		"weaoIds": [
+			"WEAO97bjy744"
+		],
+		"logoFit": "contain",
+		"color": "#569efb"
 	},
 	{
 		"name": "Lumen",
@@ -280,24 +279,6 @@
 			"WEAO4a1f93j6"
 		],
 		"logoFit": "contain"
-	},
-	{
-		"name": "Ronin",
-		"slug": "ronin",
-		"kind": "external",
-		"platforms": [
-			"Windows"
-		],
-		"links": {
-			"website": "https://getronin.xyz/",
-			"discord": "https://discord.gg/HJ7zmrjhUG"
-		},
-		"weaoIds": [
-			"WEAO622afd8b"
-		],
-		"logoFit": "cover",
-		"color": "#9479d8",
-		"customLogo": true
 	},
 	{
 		"name": "Serotonin",

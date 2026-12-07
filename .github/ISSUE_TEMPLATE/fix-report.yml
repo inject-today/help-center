@@ -15,10 +15,10 @@ body:
       label: Product
       options:
         - "Axis"
-        - "Codex"
         - "Delta"
         - "DX9WARE V2"
         - "Isaeva"
+        - "Lucid"
         - "Lumen"
         - "Lynx"
         - "MacSploit"
@@ -30,7 +30,6 @@ body:
         - "Photon"
         - "Potassium"
         - "Real"
-        - "Ronin"
         - "Serotonin"
         - "Severe"
         - "SirHurt"
