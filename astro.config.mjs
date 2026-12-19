@@ -4,6 +4,8 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { loadProducts, validateProducts } from './scripts/lib/products.mjs';
 import site from './src/data/site.json' with { type: 'json' };
+import { satteri } from '@astrojs/markdown-satteri';
+import { guidesPlugin } from './src/lib/markdown-guides.mjs';
 
 const products = loadProducts();
 const problems = validateProducts(products);
@@ -13,6 +15,9 @@ if (problems.length > 0) {
 
 export default defineConfig({
 	site: 'https://inject.today',
+	markdown: {
+		processor: satteri({ mdastPlugins: [guidesPlugin] }),
+	},
 	integrations: [
 		starlight({
 			title: 'Inject.Today',
@@ -25,7 +30,8 @@ export default defineConfig({
 			editLink: {
 				baseUrl: 'https://github.com/inject-today/help-center/edit/main/',
 			},
-			lastUpdated: true,
+			// Guides show when someone last verified the fix instead (see PageTitle.astro).
+			lastUpdated: false,
 			credits: false,
 			// Sidebars are built per product in src/routeData.ts.
 			routeMiddleware: './src/routeData.ts',
