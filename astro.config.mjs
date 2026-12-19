@@ -47,6 +47,10 @@ export default defineConfig({
 			},
 			// Guides show when someone last verified the fix instead (see PageTitle.astro).
 			lastUpdated: false,
+			// Code and commands get a plain frame with a copy button, not a fake terminal title bar.
+			expressiveCode: {
+				defaultProps: { frame: 'code' },
+			},
 			credits: false,
 			// Sidebars are built per product in src/routeData.ts.
 			routeMiddleware: './src/routeData.ts',

@@ -31,9 +31,11 @@ const { product, variant = 'tile' } = Astro.props;
 			<ProductIcon product={product} size={40} />
 			<span class="text">
 				<span class="name">{product.name}</span>
-				<span class="it-meta">{platformsLabel(product)}</span>
+				<span class="sub">
+					<span class="it-meta">{platformsLabel(product)}</span>
+					<StatusBadge slug={product.slug} quiet />
+				</span>
 			</span>
-			<StatusBadge slug={product.slug} quiet />
 		</a>
 	)
 }
@@ -142,10 +144,12 @@ const { product, variant = 'tile' } = Astro.props;
 	   platforms underneath keep the full width. */
 	.tile {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
+		/* The status sits under the name, after the platform, so a long name
+		   never fights it for room and the column edges stay straight. */
+		grid-template-columns: auto minmax(0, 1fr);
 		grid-template-areas:
-			'icon name status'
-			'icon meta meta';
+			'icon name'
+			'icon sub';
 		align-items: center;
 		gap: 0.125rem 0.75rem;
 		padding: 0.5rem 0.625rem 0.5rem 0.5rem;
@@ -167,14 +171,25 @@ const { product, variant = 'tile' } = Astro.props;
 	.text .name {
 		grid-area: name;
 	}
-	.text .it-meta {
-		grid-area: meta;
+	.text .name {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.tile :global(.it-status) {
-		grid-area: status;
+	.sub {
+		grid-area: sub;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-inline-size: 0;
+	}
+	.sub .it-meta {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.sub :global(.it-status) {
+		flex-shrink: 0;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.tile:hover {

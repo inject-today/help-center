@@ -15,8 +15,8 @@ const community = product.links.discord;
 const isDiscord = community ? /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.test(community) : false;
 ---
 
-<section class="still-stuck" aria-labelledby="still-stuck" data-pagefind-ignore>
-	<h2 id="still-stuck">Still stuck?</h2>
+<section class="still-stuck" aria-labelledby="more-help" data-pagefind-ignore>
+	<h2 id="more-help">More help</h2>
 	<ul role="list">
 		<li>
 			<a href={productHref(product)}>
@@ -24,8 +24,8 @@ const isDiscord = community ? /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.
 				<span class="text">
 					<span class="label">Check whether {product.name} is working right now</span>
 					<span class="hint">If it isn't updated for the latest Roblox, no fix will help until it is.</span>
+					<StatusBadge slug={product.slug} />
 				</span>
-				<StatusBadge slug={product.slug} />
 			</a>
 		</li>
 		{
@@ -103,9 +103,10 @@ const isDiscord = community ? /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.
 		margin-top: 3rem;
 	}
 	h2 {
-		margin: 0 0 0.875rem;
+		margin: 0 0 1rem;
+		line-height: var(--sl-line-height-headings);
 		color: var(--sl-color-white);
-		font-size: var(--sl-text-h3);
+		font-size: var(--sl-text-h2);
 		font-weight: 600;
 		letter-spacing: -0.015em;
 	}
@@ -162,6 +163,9 @@ const isDiscord = community ? /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.
 		font-weight: 600;
 		letter-spacing: -0.01em;
 		text-wrap: pretty;
+	}
+	.text :global(.it-status) {
+		margin-top: 0.25rem;
 	}
 	.hint {
 		font-size: var(--sl-text-sm);

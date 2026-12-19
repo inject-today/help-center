@@ -175,8 +175,12 @@ const showApplies = (value?: string) => Boolean(value) && value !== 'All version
 	.guide-meta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1rem;
+		gap: 0 0.5rem;
 		margin-top: 0.125rem;
+	}
+	.guide-meta > span + span::before {
+		content: '·';
+		margin-inline-end: 0.5rem;
 	}
 	.chevron {
 		flex-shrink: 0;

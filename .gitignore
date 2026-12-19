@@ -23,3 +23,6 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Logo files dropped here for `npm run logo`; the processed copies live in src/assets.
+logos/
