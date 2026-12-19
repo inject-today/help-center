@@ -10,7 +10,7 @@ Inject.Today ("we", "us") runs inject.today (the "site"). Short version: you don
 
 ## When you read the site
 
-- **No accounts, no tracking cookies.** We don't ask who you are, and we don't set cookies. Your light or dark theme choice is saved in your own browser and never sent to us.
+- **No accounts, no tracking cookies.** We don't ask who you are, and reading the site sets no cookies. Your light or dark theme choice is saved in your own browser and never sent to us.
 - **Hosting.** The site is hosted by [Cloudflare](https://www.cloudflare.com/privacypolicy/). Like any web host, Cloudflare processes technical information such as your IP address, browser type and the pages you request, so it can deliver the site and protect it from attacks. Cloudflare may keep this information in its logs, and may set a strictly necessary security cookie to tell people apart from bots, as described in its privacy policy.
 - **Visit statistics.** We use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to see which pages people read and how quickly they load. It doesn't use cookies or other storage in your browser, and doesn't fingerprint you. It records the page you visited, the page that linked you to it, your browser, operating system and device type, your country (worked out from your IP address) and how long the page took to load. We only ever see totals, never individual visitors.
 - **Search.** Search runs entirely in your browser. What you type isn't sent to us.
@@ -19,7 +19,7 @@ Inject.Today ("we", "us") runs inject.today (the "site"). Short version: you don
 ## When you contribute
 
 - **GitHub.** Contributions, fix reports and the discussions around them happen on [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), using your GitHub account. They are public, along with your GitHub username.
-- **The guide editor.** When you sign in to the editor at `/admin`, you sign in with GitHub through a small sign-in service we run on Cloudflare. It passes GitHub's sign-in token to your browser and doesn't store it. The token stays in your browser until you sign out.
+- **The guide editor.** When you sign in to the editor at `/admin`, you sign in with GitHub through a small sign-in service we run on Cloudflare. During sign-in it sets one short-lived cookie that protects the sign-in from forgery, and it passes GitHub's sign-in token to your browser without storing it. The token stays in your browser until you sign out. The editor itself is loaded from [unpkg.com](https://unpkg.com), and while you use it your browser talks directly to GitHub to read and save guides.
 
 ## When you email us
 
