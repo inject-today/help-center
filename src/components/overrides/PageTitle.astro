@@ -19,6 +19,8 @@ import {
 // Same id as Starlight's own title, which the skip link and table of contents point at.
 const TITLE_ID = '_top';
 
+const isDiscord = (href?: string) => !href || /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.test(href);
+
 const { id, entry } = Astro.locals.starlightRoute;
 const product = productForId(id);
 const isHome = id === '';
@@ -28,7 +30,8 @@ const { appliesTo, verifiedOn, category } = entry.data;
 const officialLinks = product
 	? [
 			{ label: 'Website', href: product.links.website },
-			{ label: 'Discord', href: product.links.discord },
+			// Some "Discord" links lead to another chat service; say what it is.
+			{ label: isDiscord(product.links.discord) ? 'Discord' : 'Community', href: product.links.discord },
 		].filter((link) => link.href)
 	: [];
 ---

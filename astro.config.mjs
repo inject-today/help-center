@@ -23,6 +23,21 @@ export default defineConfig({
 			title: 'Inject.Today',
 			description: 'Community-driven help center for all things Roblox.',
 			favicon: '/favicon.svg',
+			head: [
+				// Share card, made by `npm run social`.
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://inject.today/og.png' } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:alt', content: 'Inject.Today: community-driven help for all things Roblox' },
+				},
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://inject.today/og.png' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				// Matches the page background, so mobile browser chrome blends in.
+				{ tag: 'meta', attrs: { name: 'theme-color', content: '#101115', media: '(prefers-color-scheme: dark)' } },
+				{ tag: 'meta', attrs: { name: 'theme-color', content: '#f9f9fc', media: '(prefers-color-scheme: light)' } },
+			],
 			social: [
 				{ icon: 'discord', label: 'Discord', href: site.discord },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/inject-today/help-center' },

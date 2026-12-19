@@ -12,7 +12,7 @@ const SITE_PAGES = [
 	{
 		label: 'Contributing',
 		pages: [
-			{ label: 'How to help', href: '/contributing/' },
+			{ label: 'Overview', href: '/contributing/' },
 			{ label: 'How to write a guide', href: '/contributing/write-a-guide/' },
 			{ label: 'Moderator handbook', href: '/contributing/moderating/' },
 		],
@@ -22,6 +22,14 @@ const SITE_PAGES = [
 ];
 
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+
+/** Sets the page's <title> and og:title (Starlight appends " | Inject.Today" to the title). */
+function setTitle(route: StarlightRouteData, title: string, suffix = ' | Inject.Today') {
+	for (const tag of route.head) {
+		if (tag.tag === 'title') tag.content = `${title}${suffix}`;
+		if (tag.attrs?.property === 'og:title') tag.attrs.content = title;
+	}
+}
 
 function link(
 	label: string,
@@ -37,6 +45,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	const currentPath = withSlash(decodeURI(context.url.pathname));
 	const product = productForId(route.id);
 
+	if (route.id === '') {
+		// The home page is the site, not an article.
+		for (const tag of route.head) {
+			if (tag.attrs?.property === 'og:type') tag.attrs.content = 'website';
+		}
+		setTitle(route, 'Inject.Today: help and fixes for Roblox executors', '');
+	}
+
 	if (!product) {
 		route.sidebar = SITE_PAGES.map((page) =>
 			'pages' in page
@@ -51,6 +67,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		);
 		route.pagination = { prev: undefined, next: undefined };
 		return;
+	}
+
+	// Search results and browser tabs should say which product a guide is for.
+	const { title } = route.entry.data;
+	if (route.id === product.slug) {
+		setTitle(route, `${product.name} help: fixes and guides`);
+	} else if (!title.toLowerCase().includes(product.name.toLowerCase())) {
+		setTitle(route, `${product.name}: ${title}`);
 	}
 
 	const overview = link('Overview', productHref(product), currentPath);
