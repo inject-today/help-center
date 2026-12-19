@@ -138,7 +138,8 @@ const officialLinks = product
 		position: absolute;
 		inset-inline-start: -8rem;
 		inset-block-start: -8rem;
-		inline-size: 28rem;
+		/* Never wider than the screen, so narrow phones don't scroll sideways. */
+		inline-size: min(28rem, calc(100vw + 6rem));
 		block-size: 21rem;
 		z-index: -1;
 		background: radial-gradient(
@@ -174,6 +175,16 @@ const officialLinks = product
 		flex-wrap: wrap;
 		gap: 0.5rem;
 		margin-top: 0.25rem;
+	}
+	/* On wider screens the official links sit beside the name, not under it. */
+	@media (min-width: 50rem) {
+		.product-hero {
+			grid-template-columns: auto 1fr auto;
+		}
+		.product-hero-links {
+			grid-column: auto;
+			margin-top: 0;
+		}
 	}
 
 	/* Guide */

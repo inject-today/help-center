@@ -57,7 +57,8 @@ if (logo && fit === 'contain') {
 		/* Close to the iOS icon corner radius. */
 		border-radius: calc(var(--size) * 0.24);
 		overflow: hidden;
-		background: hsl(228 12% 10%);
+		/* A step lighter than the cards, so dark logos keep their shape on them. */
+		background: hsl(228 10% 14%);
 		isolation: isolate;
 	}
 	/* Edge highlight drawn over the artwork, like light catching the tile's rim. */
@@ -67,8 +68,8 @@ if (logo && fit === 'contain') {
 		inset: 0;
 		border-radius: inherit;
 		box-shadow:
-			inset 0 0 0 1px hsl(0 0% 100% / 0.08),
-			inset 0 1px 0 hsl(0 0% 100% / 0.1);
+			inset 0 0 0 1px hsl(0 0% 100% / 0.12),
+			inset 0 1px 0 hsl(0 0% 100% / 0.12);
 		pointer-events: none;
 	}
 	.tinted {

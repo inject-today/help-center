@@ -15,6 +15,8 @@ const { product } = Astro.props;
 const groups = await guidesByCategory(product);
 const total = groups.reduce((sum, group) => sum + group.guides.length, 0);
 const screenshot = screenshotFor(product);
+// "All versions" is what nearly every guide says, so it tells the reader nothing.
+const showApplies = (value?: string) => Boolean(value) && value !== 'All versions';
 ---
 
 <div class="hub not-content">
@@ -23,18 +25,8 @@ const screenshot = screenshotFor(product);
 	{
 		total > 0 ? (
 			<>
-				{groups.length > 1 && (
-					<nav class="jump" aria-label="Problem types">
-						{groups.map(({ category, guides }) => (
-							<a href={`#${category.id}`}>
-								{category.label}
-								<span class="it-meta">{guides.length}</span>
-							</a>
-						))}
-					</nav>
-				)}
 				{groups.map(({ category, guides }) => (
-					<section class="group" aria-labelledby={category.id}>
+					<section class="group" aria-labelledby={category.id} data-pagefind-ignore>
 						<h2 id={category.id}>{category.label}</h2>
 						<ul role="list">
 							{guides.map((guide) => (
@@ -45,9 +37,9 @@ const screenshot = screenshotFor(product);
 											{guide.data.description && (
 												<span class="guide-description">{guide.data.description}</span>
 											)}
-											{(guide.data.appliesTo || guide.data.verifiedOn) && (
+											{(showApplies(guide.data.appliesTo) || guide.data.verifiedOn) && (
 												<span class="guide-meta it-meta">
-													{guide.data.appliesTo && <span>{guide.data.appliesTo}</span>}
+													{showApplies(guide.data.appliesTo) && <span>{guide.data.appliesTo}</span>}
 													{guide.data.verifiedOn && (
 														<span>Verified {formatDate(guide.data.verifiedOn)}</span>
 													)}
@@ -70,7 +62,7 @@ const screenshot = screenshotFor(product);
 						</ul>
 					</section>
 				))}
-				<p class="more">
+				<p class="more" data-pagefind-ignore>
 					Fixed something that isn't listed? <a href="/contributing/">Write a guide</a> or{' '}
 					<a href={reportFixUrl(product)}>report the fix</a>.
 				</p>
@@ -96,8 +88,8 @@ const screenshot = screenshotFor(product);
 
 	{
 		screenshot && (
-			<figure class="shot">
-				<h2>What the real {product.name} looks like</h2>
+			<figure class="shot" data-pagefind-ignore>
+				<h2 id="real-product">What the real {product.name} looks like</h2>
 				<div class="frame">
 					<Image
 						src={screenshot}
@@ -116,7 +108,7 @@ const screenshot = screenshotFor(product);
 		)
 	}
 
-	<p class="note">
+	<p class="note" data-pagefind-ignore>
 		Inject.Today isn't affiliated with {product.name} and never hosts downloads.
 	</p>
 </div>
@@ -130,44 +122,11 @@ const screenshot = screenshotFor(product);
 
 	h2 {
 		margin: 0 0 0.875rem;
-		font-size: var(--sl-text-lg);
+		font-size: 1.3125rem;
 		font-weight: 600;
 		letter-spacing: -0.015em;
 		color: var(--sl-color-white);
 		scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
-	}
-
-	.jump {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem;
-		margin-bottom: -1rem;
-	}
-	.jump a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		block-size: 2rem;
-		padding: 0 0.75rem;
-		border-radius: var(--it-radius-sm);
-		background: var(--sl-color-gray-6);
-		box-shadow: inset 0 0 0 1px var(--it-edge);
-		font-size: var(--sl-text-sm);
-		font-weight: 550;
-		color: var(--sl-color-gray-1);
-		text-decoration: none;
-		transition:
-			color 150ms ease,
-			transform 160ms var(--it-ease-out);
-		-webkit-tap-highlight-color: transparent;
-	}
-	.jump a:active {
-		transform: scale(0.97);
-	}
-	@media (hover: hover) and (pointer: fine) {
-		.jump a:hover {
-			color: var(--sl-color-white);
-		}
 	}
 
 	.group ul {
@@ -221,12 +180,12 @@ const screenshot = screenshotFor(product);
 	}
 	.chevron {
 		flex-shrink: 0;
-		color: var(--sl-color-gray-4);
+		color: var(--sl-color-gray-3);
 		transition: transform 200ms var(--it-ease-out);
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.guide:hover {
-			background: var(--it-surface-raised);
+			background: color-mix(in oklab, var(--sl-color-white) 4%, var(--it-surface));
 		}
 		.guide:hover .chevron {
 			transform: translateX(2px);
@@ -301,9 +260,6 @@ const screenshot = screenshotFor(product);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.jump a:active {
-			transform: none;
-		}
 		.chevron,
 		.guide:hover .chevron {
 			transition: none;
