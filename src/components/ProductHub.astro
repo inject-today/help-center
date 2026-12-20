@@ -39,7 +39,9 @@ const showApplies = (value?: string) => Boolean(value) && value !== 'All version
 											)}
 											{(showApplies(guide.data.appliesTo) || guide.data.verifiedOn) && (
 												<span class="guide-meta it-meta">
-													{showApplies(guide.data.appliesTo) && <span>{guide.data.appliesTo}</span>}
+													{showApplies(guide.data.appliesTo) && (
+														<span>{guide.data.appliesTo!.replace(/^All versions \((.+)\)$/, '$1')}</span>
+													)}
 													{guide.data.verifiedOn && (
 														<span>Verified {formatDate(guide.data.verifiedOn)}</span>
 													)}
@@ -63,7 +65,7 @@ const showApplies = (value?: string) => Boolean(value) && value !== 'All version
 					</section>
 				))}
 				<p class="more" data-pagefind-ignore>
-					Fixed something that isn't listed? <a href="/contributing/">Write a guide</a> or{' '}
+					Fixed something that isn’t listed? <a href="/contributing/">Write a guide</a> or{' '}
 					<a href={reportFixUrl(product)}>report the fix</a>.
 				</p>
 			</>
@@ -109,7 +111,7 @@ const showApplies = (value?: string) => Boolean(value) && value !== 'All version
 	}
 
 	<p class="note" data-pagefind-ignore>
-		Inject.Today isn't affiliated with {product.name} and never hosts downloads.
+		Inject.Today isn’t affiliated with {product.name} and never hosts downloads.
 	</p>
 </div>
 

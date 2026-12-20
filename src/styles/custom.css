@@ -62,12 +62,11 @@
 	--sl-text-h2: 1.625rem;
 	--sl-text-h3: 1.25rem;
 	--sl-text-h4: 1.0625rem;
-	/* About 75 characters a line at the guide body size. */
-	--sl-content-width: 43rem;
 	--sl-menu-button-size: 2.75rem;
 	--sl-line-height: 1.7;
 	--sl-line-height-headings: 1.15;
-	--sl-content-width: 46rem;
+	/* About 80 characters a line at the guide body size. */
+	--sl-content-width: 40rem;
 }
 
 :root[data-theme='light'] {
@@ -221,14 +220,22 @@ site-search button[data-open-modal] {
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 }
-.sl-markdown-content ol > li > p:first-child > strong:first-child:has(+ br) {
+/* .step-lead is set by src/lib/markdown-guides.mjs on a step that opens with its title. */
+.sl-markdown-content .step-lead > strong:first-child {
 	display: block;
 	margin-bottom: 0.125rem;
 	font-size: 1.0625em;
 	letter-spacing: -0.01em;
 }
-.sl-markdown-content ol > li > p:first-child > strong:first-child + br {
+.sl-markdown-content .step-lead > strong:first-child + br {
 	display: none;
+}
+.sl-markdown-content code.nowrap {
+	white-space: nowrap;
+}
+.sl-markdown-content code {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 .sl-markdown-content kbd {
 	display: inline-block;
@@ -489,15 +496,27 @@ h1#_top {
 	color: var(--sl-color-gray-1);
 	box-shadow: none;
 }
-/* Centred and the same size as the search icon beside it. */
-.sl-menu-button {
-	display: grid;
-	place-items: center;
-	padding: 0;
+/* Centred and the same size as the search icon beside it. Only on narrow
+   screens: wider ones hide the button and show the sidebar instead. */
+@media (max-width: 49.99rem) {
+	.sl-menu-button {
+		display: grid;
+		place-items: center;
+		padding: 0;
+	}
+	.sl-menu-button svg {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
 }
-.sl-menu-button svg {
-	inline-size: 1.25rem;
-	block-size: 1.25rem;
+@media (pointer: coarse) {
+	.sidebar-content :is(a, summary) {
+		min-block-size: 2.75rem;
+	}
+	.sidebar-content a {
+		display: flex;
+		align-items: center;
+	}
 }
 @media (max-width: 49.99rem) {
 	site-search button[data-open-modal] {
@@ -537,5 +556,31 @@ main > .content-panel:last-child > .sl-container {
 @media (pointer: coarse) {
 	.it-action {
 		min-block-size: 2.75rem;
+	}
+}
+
+/* ---------- Search dialog ---------- */
+
+/* The site's own surfaces and corners, not Starlight's defaults. */
+@media (min-width: 50rem) {
+	site-search dialog {
+		border-color: var(--it-edge-strong);
+		border-radius: var(--it-radius-lg);
+		background: var(--it-surface);
+		box-shadow: var(--it-shadow-lift);
+	}
+}
+#starlight__search {
+	--sl-search-corners: var(--it-radius-sm);
+	--pagefind-ui-border-radius: var(--it-radius-sm);
+	--pagefind-ui-border: var(--it-edge-strong);
+}
+#starlight__search input:focus {
+	--pagefind-ui-border: var(--sl-color-gray-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sidebar-content .caret {
+		transition: none;
 	}
 }

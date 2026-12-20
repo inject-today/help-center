@@ -255,7 +255,7 @@ export function tally(statuses) {
 export function tallyLine({ updated, mixed, outdated }) {
 	return /** @type {[number, string][]} */ ([
 		[updated, 'updated'],
-		[mixed, 'partly'],
+		[mixed, 'partly updated'],
 		[outdated, 'not updated'],
 	])
 		.filter(([count]) => count > 0)

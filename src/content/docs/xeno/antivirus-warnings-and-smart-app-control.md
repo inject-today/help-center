@@ -21,6 +21,7 @@ While Xeno normally runs without disabling antivirus, Windows Security or Smart 
 2. **Disable Smart App Control (If Blocked by Windows)**  
    - Open **Windows Security** -> **App & browser control** -> **Smart App Control settings**.  
    - Click **Off** to disable it, then reinstall Xeno if required.  
+     *(Warning: on many versions of Windows 11, Smart App Control can't be turned back on without resetting Windows. Try a folder exclusion first.)*  
    **Verification:** Windows allows Xeno to launch without a Smart App Control block.
 
 ### Still not working?

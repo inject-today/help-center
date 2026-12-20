@@ -76,8 +76,6 @@ const officialLinks = product
 		</header>
 	) : product ? (
 		<div class="guide-title">
-			{/* Most people arrive here from a search; if the product isn't updated, that's their answer. */}
-			<StatusPanel product={product} variant="notice" />
 			<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
 				<a href={productHref(product)}>
 					<ProductIcon product={product} size={20} loading="eager" />
@@ -97,9 +95,15 @@ const officialLinks = product
 			</nav>
 			<h1 id={TITLE_ID}>{entry.data.title}</h1>
 			<p class="guide-meta it-meta" data-pagefind-ignore>
-				<StatusBadge slug={product.slug} wide />
+				{/* Named, so "Updated" can't be read as being about the guide. */}
+				<span class="meta-product">
+					{product.name} <StatusBadge slug={product.slug} wide />
+				</span>
 				{/* "Applies to All versions" says nothing, so it's left out. */}
-				{appliesTo && appliesTo !== 'All versions' && <span>Applies to {appliesTo}</span>}
+				{appliesTo && appliesTo !== 'All versions' && (
+					// "All versions (iOS)" means the guide is for iOS.
+					<span>Applies to {appliesTo.replace(/^All versions \((.+)\)$/, '$1')}</span>
+				)}
 				{verifiedOn && (
 					<span>
 						Verified{' '}
@@ -107,6 +111,9 @@ const officialLinks = product
 					</span>
 				)}
 			</p>
+			{/* Most people arrive here from a search; if the product isn't updated, that's their answer.
+			    It comes after the title, where "skip to content" lands. */}
+			<StatusPanel product={product} variant="notice" />
 		</div>
 	) : (
 		<Default />
@@ -219,6 +226,11 @@ const officialLinks = product
 	}
 	.crumbs svg {
 		color: var(--sl-color-gray-4);
+	}
+	.meta-product {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 	}
 	.guide-meta {
 		display: flex;

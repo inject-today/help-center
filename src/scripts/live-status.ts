@@ -168,6 +168,8 @@ function update(statuses: Record<string, Status>, roblox: Record<string, string>
 }
 
 if (badges.length > 0 || panels.length > 0 || boards.length > 0) {
+	// The build's status may already be old; say so before the fetch answers.
+	draw(true);
 	fetch('/api/status', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(4000) })
 		.then((response) => (response.ok ? response.json() : Promise.reject(new Error(`${response.status}`))))
 		.then((data) => {

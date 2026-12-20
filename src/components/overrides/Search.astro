@@ -28,6 +28,14 @@ const product = productForId(Astro.locals.starlightRoute.id);
 }
 
 <script>
+	// Pagefind replaces its message on every search, and screen readers often
+	// skip a live region that arrives already filled, so this one stays put.
+	const liveRegion = Object.assign(document.createElement('p'), { className: 'sr-only' });
+	liveRegion.setAttribute('role', 'status');
+	document.querySelector('site-search .dialog-frame')?.append(liveRegion);
+	const announce = (text: string) => {
+		if (liveRegion.textContent !== text) liveRegion.textContent = text;
+	};
 	const results = document.getElementById('starlight__search');
 	const frame = document.querySelector('site-search .dialog-frame');
 	const scope = document.querySelector<HTMLElement>('[data-search-scope]');
@@ -88,7 +96,7 @@ const product = productForId(Astro.locals.starlightRoute.id);
 			if (scope) sync();
 			const message = results.querySelector('.pagefind-ui__message');
 			// So screen readers hear "Searching…" and how many results there are.
-			message?.setAttribute('role', 'status');
+			announce(message?.textContent?.trim() ?? '');
 			const list = results.querySelector('.pagefind-ui__results');
 			if (message && !list) {
 				// Searching, so whatever changed is being looked up now.

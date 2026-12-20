@@ -100,10 +100,42 @@ function realArrows(tree) {
 	});
 }
 
+// A numbered step that opens with its title in bold ("1. **Reinstall Roblox**")
+// gets .step-lead, so every step title is set the same way whether or not the
+// author put a line break after it.
+function markStepTitles(tree) {
+	walk(tree, [], (node) => {
+		if (node.type !== 'list' || !node.ordered) return;
+		for (const item of node.children) {
+			const first = item.children?.[0];
+			if (first?.type !== 'paragraph' || first.children[0]?.type !== 'strong') continue;
+			// Only a title on its own line: "**Open Settings** and click…" is a sentence.
+			const rest = first.children.slice(1).filter((n) => !(n.type === 'text' && /^\s*$/.test(n.value)));
+			if (rest.length > 0 && rest[0].type !== 'break') continue;
+			first.data ??= {};
+			first.data.hProperties = { ...first.data.hProperties, className: ['step-lead'] };
+			item.spread = true;
+			node.spread = true;
+		}
+	});
+}
+
+// Short codes without spaces (a key like LUCID-XXXX-XXXX, a channel name)
+// read as one token, so they shouldn't break at their hyphens.
+function keepCodesWhole(tree) {
+	walk(tree, [], (node) => {
+		if (node.type !== 'inlineCode' || /\s/.test(node.value) || node.value.length > 32) return;
+		node.data ??= {};
+		node.data.hProperties = { ...node.data.hProperties, className: ['nowrap'] };
+	});
+}
+
 export function tidyGuide(tree) {
 	liftHeadings(tree);
 	splitVerification(tree);
 	loosenChecked(tree);
+	markStepTitles(tree);
+	keepCodesWhole(tree);
 	realArrows(tree);
 }
 
