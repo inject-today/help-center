@@ -22,7 +22,7 @@ Roblox is running as Administrator (blocking standard IPC), your ISP or custom D
 
 2. **Check Network, DNS & Endpoint Reachability**  
    - Disable any custom DNS changers you have active.  
-   - Confirm you can open [https://x3no.pages.dev/](https://x3no.pages.dev/) and [https://pastebin.com/](https://pastebin.com/) in your browser. If blocked by your ISP, connect with a reliable VPN such as [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
+   - Confirm you can open [Xeno's endpoint](https://x3no.pages.dev/) and [Pastebin](https://pastebin.com/) in your browser. If blocked by your ISP, connect with a reliable VPN such as [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
    **Verification:** Both domains load cleanly.
 
 3. **Fix `"Make sure Xeno is open"` / `localhost:3110` Errors**  

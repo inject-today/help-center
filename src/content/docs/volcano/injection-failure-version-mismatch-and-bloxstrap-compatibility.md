@@ -23,8 +23,11 @@ Roblox recently updated and Volcano's matching build isn't live yet, a custom la
    **Verification:** Roblox launches on the standard `LIVE` channel and Volcano attaches cleanly.
 
 3. **Benchmark Script Compatibility With sUNC**  
-   - If you want to verify executor function support, join the official sUNC test place (`133609342474444`) and execute `loadstring(game:HttpGet("https://script.sunc.su/"))()`.  
+   - If you want to verify executor function support, join the official sUNC test place (`133609342474444`) and execute:  
+     ```lua
+     loadstring(game:HttpGet("https://script.sunc.su/"))()
+     ```
    **Verification:** sUNC prints a results URL you can inspect in your browser.
 
 ### Still not working?
-Close all background `RobloxPlayerBeta.exe` processes in Task Manager (`Ctrl + Shift + Esc`), verify your Volcano folder exclusions, and relaunch Roblox before attaching.
+Close all background `RobloxPlayerBeta.exe` processes in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>), verify your Volcano folder exclusions, and relaunch Roblox before attaching.

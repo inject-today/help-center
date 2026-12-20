@@ -14,16 +14,16 @@ Madius requires a modern CPU supporting the `x86-64-v3` (or `x86-64-v4`) instruc
 
 ### Fix
 1. **Verify Hardware Requirements**  
-   - **CPU:** Must support the **`x86-64-v3`** or **`x86-64-v4`** instruction set (check the compatibility readout on [https://madius.dev/](https://madius.dev/)).  
+   - **CPU:** Must support the **`x86-64-v3`** or **`x86-64-v4`** instruction set (check the compatibility readout on the [official Madius website](https://madius.dev/)).  
    - **RAM:** **8 GB or more** on Windows 10 / Windows 11.  
    **Verification:** Your system meets the `x86-64-v3` and 8 GB RAM minimums.
 
 2. **Download & Purchase Only From Official Links**  
-   - **Official Website:** [https://madius.dev/](https://madius.dev/) *(sole official domain—avoid any mirrors)*  
-   - **Installer Download:** [https://madius.dev/api/download/installer](https://madius.dev/api/download/installer)  
-   - **Purchase Key:** [https://wyv.gg/product/madius](https://wyv.gg/product/madius)  
-   - **Luau API Docs:** [https://madius.dev/docs](https://madius.dev/docs)  
-   - **Official Discord:** [https://discord.gg/olemad](https://discord.gg/olemad)  
+   - **Official Website:** [Madius website](https://madius.dev/) *(sole official domain—avoid any mirrors)*  
+   - **Installer Download:** [Madius installer](https://madius.dev/api/download/installer)  
+   - **Purchase Key:** [Madius on Wyv](https://wyv.gg/product/madius)  
+   - **Luau API Docs:** [Madius docs](https://madius.dev/docs)  
+   - **Official Discord:** [Discord server](https://discord.gg/olemad)  
    **Verification:** You have the official installer from `madius.dev`.
 
 3. **Exclude Folder & Run Installer**  
@@ -32,4 +32,4 @@ Madius requires a modern CPU supporting the `x86-64-v3` (or `x86-64-v4`) instruc
    **Verification:** Madius opens and attaches cleanly.
 
 ### Still not working?
-Install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) if you see missing DLL errors, or open a ticket in [https://discord.gg/olemad](https://discord.gg/olemad).
+Install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) if you see missing DLL errors, or open a ticket in the [official Discord server](https://discord.gg/olemad).

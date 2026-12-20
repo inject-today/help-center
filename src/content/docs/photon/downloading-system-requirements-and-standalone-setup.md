@@ -14,7 +14,7 @@ Photon is packaged as a standalone Windows 10-11 binary that does not require ex
 
 ### Fix
 1. **Purchase & Download From Official Sources**  
-   - Official Website & Portal: [https://photons.solutions/](https://photons.solutions/)  
+   - Official Website & Portal: [Photon website](https://photons.solutions/)  
    - Pricing: `10€` Monthly (`3,000 Robux`) or `20€` Permanent (`6,000 Robux`) via crypto on the website, or Robux/giftcards/PayPal via ticket in [Photon Support](https://discord.gg/qEFNpjWG4P).  
    **Verification:** You have downloaded the standalone Photon file on Windows 10 or Windows 11.
 

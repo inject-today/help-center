@@ -1,12 +1,14 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import categories from './data/categories.json';
 
 const categoryIds = categories.map((c) => c.id) as [string, ...string[]];
 
 export const collections = {
+	// Our wording for Starlight's built-in labels (src/content/i18n/en.json).
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 	docs: defineCollection({
 		loader: docsLoader(),
 		schema: docsSchema({

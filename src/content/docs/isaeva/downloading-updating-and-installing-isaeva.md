@@ -18,7 +18,7 @@ Major Isaeva releases occasionally require a full web re-download from `isaeva.x
    **Verification:** The status page shows Isaeva is operational.
 
 2. **Download Only From `isaeva.xyz` (or Authorized Resellers)**  
-   - Download the latest Isaeva client directly from [https://isaeva.xyz/](https://isaeva.xyz/).  
+   - Download the latest Isaeva client directly from the [official Isaeva website](https://isaeva.xyz/).  
    - If you are updating from an older build and see web-redownload notes in `#updates`, close `Isaeva.exe`, remove the old folder, and extract a fresh copy from `isaeva.xyz` into an excluded folder.  
    **Verification:** The latest `Isaeva.exe` launches cleanly.
 

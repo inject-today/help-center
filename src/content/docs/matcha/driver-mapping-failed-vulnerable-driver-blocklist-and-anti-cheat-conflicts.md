@@ -14,13 +14,13 @@ Windows **Core Isolation**, Microsoft's **Vulnerable Driver Blocklist**, lingeri
 
 ### Fix
 1. **Perform a Full Windows Restart (Not Shutdown)**  
-   - Press `Win` -> Power icon -> **Restart** before attempting to map (`Shut down` leaves Fast Startup kernel state cached).  
+   - Press <kbd>Win</kbd> -> Power icon -> **Restart** before attempting to map (`Shut down` leaves Fast Startup kernel state cached).  
    - Ensure Pro users run the **Pro loader** and Standard users run the **Standard loader** from `#download`.  
    **Verification:** Windows performs a clean reboot.
 
 2. **Disable Core Isolation & Vulnerable Driver Blocklist**  
    - Search Start for **Core isolation** and turn **off** everything inside it.  
-   - Press `Win + R`, type `regedit`, navigate to `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\CI\Config`, and set `VulnerableDriverBlocklistEnable` to `0`. *(If unable to disable, delete the `RevocationList...` record inside that key.)*  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `regedit`, navigate to `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\CI\Config`, and set `VulnerableDriverBlocklistEnable` to `0`. *(If unable to disable, delete the `RevocationList...` record inside that key.)*  
    - **Restart your PC**, then run `map.exe` (with Roblox closed) and open `app.exe` in-game.  
    **Verification:** Driver mapping completes without blocklist errors.
 

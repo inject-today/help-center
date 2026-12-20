@@ -14,7 +14,7 @@ Opiumware is distributed as a macOS Terminal installer (`opiumwa.re`), with a fr
 
 ### Fix
 1. **Install Opiumware via Terminal**  
-   - Official website: [https://use.opiumware.today/](https://use.opiumware.today/) *(macOS 10.15+ only — Windows is not supported)*.  
+   - Official website: [Opiumware website](https://use.opiumware.today/) *(macOS 10.15+ only — Windows is not supported)*.  
    - Open **Terminal** and run:  
      ```bash
      curl -fsSL opiumwa.re | bash
@@ -37,4 +37,4 @@ Opiumware is distributed as a macOS Terminal installer (`opiumwa.re`), with a fr
    **Verification:** Native Silicon build unlocks in your Discord role channels.
 
 ### Still not working?
-If module installation fails during setup, see **Common macOS Errors (Error 279, Bad Access, Ports, and Modules)**.
+If module installation fails during setup, see [Common macOS errors (Error 279, Bad Access, ports, and modules)](/opiumware/common-macos-errors-error-279-bad-access-ports-and-modules/).

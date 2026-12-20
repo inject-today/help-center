@@ -17,7 +17,7 @@ CPU limiter throttling, missing runtime dependencies, Windows Exploit Protection
    - **Restart your PC** first.  
    - Open Madium **Settings** and raise the **CPU Limiter** (around **90%** works best for most systems).  
    - Turn **Auto Attach** **Off**.  
-   - Open Task Manager (`Ctrl + Shift + Esc`), locate `RobloxPlayerBeta.exe`, right-click -> **Go to details** -> right-click -> **Set priority** -> **High**.  
+   - Open Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>), locate `RobloxPlayerBeta.exe`, right-click -> **Go to details** -> right-click -> **Set priority** -> **High**.  
    **Verification:** FPS stabilizes and freezing stops.
 
 2. **Disable Conflicting Overlays**  
@@ -41,8 +41,8 @@ CPU limiter throttling, missing runtime dependencies, Windows Exploit Protection
    **Verification:** Crash rate drops after reboot.
 
 6. **Clear Madium `Workspace` and `Bin` Folders**  
-   - Close Madium and end `Loader.exe` in Task Manager (`Ctrl + Shift + Esc`) if locked.  
-   - Press `Win + R`, open `%appdata%\Madium`, and delete the `Workspace` and `Bin` folders.  
+   - Close Madium and end `Loader.exe` in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) if locked.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, open `%appdata%\Madium`, and delete the `Workspace` and `Bin` folders.  
    - Reopen Madium (or reinstall cleanly) and test again.  
    **Verification:** Fresh `Workspace` and `Bin` folders are created with no crashes.
 

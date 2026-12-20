@@ -24,8 +24,14 @@ Auto-Execute requires placing `.txt`/`.lua` files into the exact `Autoexecute` d
    **Verification:** Protection settings behave as configured.
 
 3. **FPS Unlock & Missing Leave Button Workarounds**  
-   - **FPS Unlocker:** Execute `loadstring(game:HttpGet("https://pastebin.com/raw/DW75YvwA"))()`  
-   - **Leave Game (if Leave button won't appear):** Run Infinite Yield via `loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()` and run `/leave`.  
+   - **FPS Unlocker:** Execute:  
+     ```lua
+     loadstring(game:HttpGet("https://pastebin.com/raw/DW75YvwA"))()
+     ```
+   - **Leave Game (if Leave button won't appear):** Run Infinite Yield via the script below, then run `/leave`:  
+     ```lua
+     loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+     ```
    **Verification:** FPS unlocks or `/leave` exits the experience cleanly.
 
 ### Still not working?

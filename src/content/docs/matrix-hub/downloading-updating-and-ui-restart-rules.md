@@ -14,7 +14,7 @@ Old download links were retired—every user must download strictly via the **Ge
 
 ### Fix
 1. **Download Using "Get Launcher" Only**  
-   - Visit [https://matrixhubs.shop/](https://matrixhubs.shop/) and click **Get Launcher** to download the latest build. *(Do not use old direct links.)*  
+   - Visit the [Matrix Hub shop](https://matrixhubs.shop/) and click **Get Launcher** to download the latest build. *(Do not use old direct links.)*  
    - Exclude your Matrix Hub folder in **Windows Security -> Virus & threat protection -> Manage settings -> Exclusions**.  
    **Verification:** The latest Matrix Hub launcher downloads cleanly into your excluded folder.
 

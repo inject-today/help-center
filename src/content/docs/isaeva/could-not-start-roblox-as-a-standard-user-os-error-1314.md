@@ -15,7 +15,7 @@ Isaeva runs with Administrator privileges and attempts to spawn Roblox as a stan
 
 ### Fix
 1. **Method 1 — Grant Token Privilege (Windows Pro / Enterprise)**  
-   - Press `Win + R`, type `secpol.msc`, and press Enter.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `secpol.msc`, and press Enter.  
    - Go to **Security Settings** -> **Local Policies** -> **User Rights Assignment**.  
    - Open **Replace a process level token** and **Adjust memory quotas for a process**, click **Add User or Group...**, add your active Windows user account (or `Administrators`), and click **Apply** -> **OK**.  
    - **Sign out and sign back in** (or restart your PC).  
@@ -28,9 +28,12 @@ Isaeva runs with Administrator privileges and attempts to spawn Roblox as a stan
    **Verification:** Roblox protocol handlers register under standard user scope.
 
 3. **Method 3 — 1-Click Explorer Shortcut Fallback (Windows Home)**  
-   - Right-click Desktop -> **New** -> **Shortcut**, paste `explorer.exe "roblox-player:1+launchmode:play"`, and name it **Roblox**.  
+   - Right-click Desktop -> **New** -> **Shortcut**, paste the following as the location, and name it **Roblox**:  
+     ```text
+     explorer.exe "roblox-player:1+launchmode:play"
+     ```
    - Ensure **"Run this program as an administrator"** is **unchecked** on `RobloxPlayerBeta.exe` (`%localappdata%\Roblox\Versions\<version>\`).  
    **Verification:** Launching Roblox through the shortcut avoids token elevation conflicts.
 
 ### Still not working?
-Update to the latest Isaeva build from [https://isaeva.xyz/](https://isaeva.xyz/) (recent builds include improved standard/elevated session handling).
+Update to the latest Isaeva build from the [official Isaeva website](https://isaeva.xyz/) (recent builds include improved standard/elevated session handling).

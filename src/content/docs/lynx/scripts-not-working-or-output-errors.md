@@ -14,13 +14,13 @@ Script failures typically stem from syntax/runtime errors inside the script, cal
 
 ### Fix
 1. **Inspect Script Output Logs**  
-   - Enable **Settings -> Client -> Output Redirection** inside Lynx to capture console output directly in Lynx, or press `F9` inside Roblox to view the Developer Console.  
+   - Enable **Settings -> Client -> Output Redirection** inside Lynx to capture console output directly in Lynx, or press <kbd>F9</kbd> inside Roblox to view the Developer Console.  
    - Look for error messages and exact line numbers.  
    **Verification:** You can see the specific error message and line number produced by the script.
 
 2. **Verify Function Compatibility**  
    - Scripts built exclusively for other executors sometimes rely on non-standard functions.  
-   - Open the [Lynx Documentation](https://getlynx.gg/docs/troubleshooting) and press `Ctrl + K` to search whether the missing function exists in Lynx. If it is unsupported, contact the script's author.  
+   - Open the [Lynx Documentation](https://getlynx.gg/docs/troubleshooting) and press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search whether the missing function exists in Lynx. If it is unsupported, contact the script's author.  
    **Verification:** You have confirmed whether the failing call is supported.
 
 3. **Check for Recent Game Updates**  

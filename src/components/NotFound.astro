@@ -1,0 +1,85 @@
+---
+// Body of the 404 page: a way back for someone who followed an old or mistyped link.
+import ProductCard from './ProductCard.astro';
+import site from '../data/site.json';
+import { featuredProducts } from '../lib/products';
+---
+
+<div class="not-found not-content">
+	<p class="lead">
+		The link may be old, or the guide was renamed. Search every guide, or start from your product.
+	</p>
+	<div class="actions">
+		<button class="it-action" data-variant="primary" type="button" data-search hidden>
+			<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+				<circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+				<path d="m10.5 10.5 3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"
+				></path>
+			</svg>
+			Search guides
+		</button>
+		<a class="it-action" href="/">All products</a>
+		<a class="it-action" href={site.discord}>Ask in Discord</a>
+	</div>
+
+	<section aria-labelledby="popular-heading">
+		<h2 id="popular-heading">Popular</h2>
+		<ul role="list">
+			{
+				featuredProducts.map((product) => (
+					<li>
+						<ProductCard product={product} />
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</div>
+
+<script>
+	// The search dialog is Starlight's; this button just opens it. It stays
+	// hidden until the dialog is ready, so it never does nothing when pressed.
+	const button = document.querySelector<HTMLButtonElement>('.not-found [data-search]');
+	const opener = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+	if (button && opener) {
+		const ready = () => (button.hidden = opener.disabled);
+		ready();
+		new MutationObserver(ready).observe(opener, { attributes: true, attributeFilter: ['disabled'] });
+		button.addEventListener('click', () => opener.click());
+	}
+</script>
+
+<style>
+	.not-found {
+		display: grid;
+		gap: 1.75rem;
+	}
+	.lead {
+		margin: 0;
+		max-inline-size: 34rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-lg);
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	h2 {
+		margin: 0 0 0.75rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		font-weight: 550;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.25rem 1rem;
+		/* Tiles have their own padding; line the icons up with the text above. */
+		margin: 0 -0.5rem;
+		padding: 0;
+		list-style: none;
+	}
+</style>

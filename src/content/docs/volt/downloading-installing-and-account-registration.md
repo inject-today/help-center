@@ -19,8 +19,8 @@ Volt requires Visual C++ and .NET runtimes to initialize, and keys must be regis
    **Verification:** Required runtimes are installed without errors.
 
 2. **Obtain a License Key & Download Volt**  
-   - Visit the official Volt website at [https://volt.rs/](https://volt.rs/) (previous domain `voltbz.net` redirects here automatically).  
-   - To view pricing or authorized resellers, go to [https://volt.rs/pricing](https://volt.rs/pricing), select **Start Now** on your desired plan, and choose **Buy from an authorized reseller** if needed. *(For bulk farmer keys, add balance via the site dashboard dropdown and purchase from the licenses page.)*  
+   - Visit the [official Volt website](https://volt.rs/) (previous domain `voltbz.net` redirects here automatically).  
+   - To view pricing or authorized resellers, go to the [Volt pricing page](https://volt.rs/pricing), select **Start Now** on your desired plan, and choose **Buy from an authorized reseller** if needed. *(For bulk farmer keys, add balance via the site dashboard dropdown and purchase from the licenses page.)*  
    **Verification:** You have a valid Volt license key and the official installer from `volt.rs`.
 
 3. **Register & Launch**  
@@ -30,4 +30,4 @@ Volt requires Visual C++ and .NET runtimes to initialize, and keys must be regis
    **Verification:** Volt authenticates cleanly and attaches to Roblox.
 
 ### Still not working?
-If Volt fails to connect during registration or download, enable a VPN (see **API Migration, Connection Issues, and VPN Fixes**).
+If Volt fails to connect during registration or download, enable a VPN (see [API migration, connection issues, and VPN fixes](/volt/api-migration-connection-issues-and-vpn-fixes/)).

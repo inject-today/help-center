@@ -18,7 +18,7 @@ Photon keys must be redeemed via the Buyer Access prompt, and switching Discord 
    **Verification:** Private buyer and fixes channels unlock in Discord.
 
 2. **Recover Access on a New Discord Account**  
-   - Log in to [https://photons.solutions/account](https://photons.solutions/account) and generate a **recovery code** to transfer/relink your Photon access to your new Discord account.  
+   - Log in to your [Photon account portal](https://photons.solutions/account) and generate a **recovery code** to transfer/relink your Photon access to your new Discord account.  
    **Verification:** Your account recovers cleanly on your new Discord.
 
 ### Still not working?

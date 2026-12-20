@@ -35,10 +35,10 @@ Velocity's download is hosted behind Work.ink (which blocks VPNs, proxies, and a
    **Verification:** Velocity extracts into a clean folder without files being deleted.
 
 4. **Complete the Key System**  
-   - Visit [https://getvelocity.llc/keysystem](https://getvelocity.llc/keysystem).  
+   - Visit the [official Velocity key system](https://getvelocity.llc/keysystem).  
    - If the 40-second task timer stalls, switch to **Chrome with no ad-blocker extensions** and **keep the task window open** until the timer completes.  
    - **Video Guides:** [Key System Guide 1](https://streamable.com/iv6ywg) · [Key System Guide 2](https://streamable.com/ivuvwk)  
    **Verification:** You receive a valid key and unlock execution inside Velocity.
 
 ### Still not working?
-If your key popup does not appear or setup files are missing, verify your Velocity folder exclusions and check the **UI Not Opening** guide. Only trust the official site [https://getvelocity.llc/](https://getvelocity.llc/)—sites ending in `.lol` are scams.
+If your key popup does not appear or setup files are missing, verify your Velocity folder exclusions and check the [UI Not Opening](/velocity/ui-not-opening-auto-updater-not-working/) guide. Only trust the [official Velocity website](https://getvelocity.llc/)—sites ending in `.lol` are scams.

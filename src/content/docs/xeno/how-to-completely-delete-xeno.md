@@ -14,7 +14,7 @@ You want to completely remove Xeno from your PC, or Windows displays `"This acti
 
 ### Fix
 1. **Terminate Any Running Xeno Process**  
-   - Open **Command Prompt as administrator** (or press `Win + R`) and run:  
+   - Open **Command Prompt as administrator** (or press <kbd>Win</kbd> + <kbd>R</kbd>) and run:  
      ```cmd
      taskkill /f /im Xeno.exe
      ```
@@ -26,7 +26,7 @@ You want to completely remove Xeno from your PC, or Windows displays `"This acti
      del /f /s /q %localappdata%\Xeno
      rmdir /s /q "%localappdata%\Xeno"
      ```
-   - Press `Win + R`, type `%appdata%`, press Enter, and delete the `Xeno` folder if it exists.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%appdata%`, press Enter, and delete the `Xeno` folder if it exists.  
    - Delete your main extracted Xeno folder as well.  
    **Verification:** All Xeno folders and executables are completely removed from your system.
 

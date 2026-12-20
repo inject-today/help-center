@@ -15,7 +15,7 @@ The Raknet networking option is disabled by default in Synapse Z's internal sett
 ### Fix
 1. Launch Roblox and inject Synapse Z.  
    **Verification:** Synapse Z is attached to the Roblox process.
-2. Open the **Synapse Z internal UI** by pressing the designated hotkey (default: `F1`, or try `Delete` / `Insert` if `F1` does not respond).  
+2. Open the **Synapse Z internal UI** by pressing the designated hotkey (default: <kbd>F1</kbd>, or try <kbd>Delete</kbd> / <kbd>Insert</kbd> if <kbd>F1</kbd> does not respond).  
    **Verification:** The internal UI overlay appears on screen.
 3. Navigate to the **Options** tab within the internal UI.  
    **Verification:** The Options panel is displayed.

@@ -1,6 +1,8 @@
 ---
 // Starlight's search, plus a switch on a product's pages so searching starts
-// with that product's guides. "All products" searches everything.
+// with that product's guides. "All products" searches everything, and so does
+// a search that finds nothing in the product. Enter opens the first result and
+// the arrow keys move between results.
 import Default from '@astrojs/starlight/components/Search.astro';
 import Segmented from '../Segmented.astro';
 import { productForId } from '../../lib/products';
@@ -20,18 +22,50 @@ const product = productForId(Astro.locals.starlightRoute.id);
 					{ value: 'all', label: 'All products' },
 				]}
 			/>
+			<p class="search-note" role="status" data-search-note></p>
 		</div>
 	)
 }
 
 <script>
-	const scope = document.querySelector<HTMLElement>('[data-search-scope]');
-	const frame = document.querySelector('site-search .dialog-frame');
+	// Pagefind replaces its message on every search, and screen readers often
+	// skip a live region that arrives already filled, so this one stays put.
+	const liveRegion = Object.assign(document.createElement('p'), { className: 'sr-only' });
+	liveRegion.setAttribute('role', 'status');
+	document.querySelector('site-search .dialog-frame')?.append(liveRegion);
+	const announce = (text: string) => {
+		if (liveRegion.textContent !== text) liveRegion.textContent = text;
+	};
 	const results = document.getElementById('starlight__search');
+	const frame = document.querySelector('site-search .dialog-frame');
+	const scope = document.querySelector<HTMLElement>('[data-search-scope]');
 
-	if (scope && frame && results) {
-		const name = scope.dataset.searchScope!;
-		let onlyThisProduct = true;
+	if (results && frame) {
+		const name = scope?.dataset.searchScope;
+		const note = scope?.querySelector<HTMLElement>('[data-search-note]');
+		const segmented = scope?.querySelector<HTMLElement>('[data-segmented]');
+		let onlyThisProduct = Boolean(scope);
+		// All products are searched because nothing in this one matched. Typing
+		// something new goes back to this product.
+		let widened = false;
+		// What was typed when that happened, so choosing the product again for
+		// the same words shows its "No results" instead of widening again.
+		let widenedFor: string | undefined;
+
+		// Pagefind swaps in a new message with each search: "Searching…" while it
+		// looks, then the count above the list. Together these tell whether the
+		// list on screen is for what's typed now.
+		let changed = false;
+		let seen: Element | null = null;
+		let openWhenReady = false;
+
+		const input = () => results.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+		// One link per page; the section under it stays reachable with Tab.
+		const pageLinks = () => [
+			...results.querySelectorAll<HTMLAnchorElement>(
+				'.pagefind-ui__result-inner > .pagefind-ui__result-title > .pagefind-ui__result-link'
+			),
+		];
 
 		// Pagefind draws a checkbox per product once it has loaded. Its panel is
 		// hidden (custom.css), and this keeps the current product's box in step
@@ -40,30 +74,171 @@ const product = productForId(Astro.locals.starlightRoute.id);
 			const box = [...results.querySelectorAll<HTMLInputElement>('input[name="product"]')].find(
 				(input) => input.value === name
 			);
-			if (box && box.checked !== onlyThisProduct) box.click();
+			if (!box || box.checked === onlyThisProduct) return false;
+			box.click();
+			changed = true;
+			return true;
 		};
 
-		frame.insertBefore(scope, frame.querySelector('.search-container'));
-		scope.hidden = false;
-		scope.addEventListener('segmentchange', (event) => {
-			onlyThisProduct = (event as CustomEvent<string>).detail === 'product';
-			sync();
+		const setScope = (product: boolean, widen = false) => {
+			onlyThisProduct = product;
+			widened = widen;
+			note!.textContent = widen ? `Nothing in ${name}. Showing all products.` : '';
+			// Keeps the "No results" it's moving away from out of sight until
+			// the wider search starts.
+			results.toggleAttribute('data-widening', sync() && widen);
+		};
+		// Moves the switch for a change nobody clicked; it jumps rather than slides.
+		const showScope = (value: 'product' | 'all') =>
+			segmented?.dispatchEvent(new CustomEvent('segmentset', { detail: value }));
+
+		const update = () => {
+			if (scope) sync();
+			const message = results.querySelector('.pagefind-ui__message');
+			// So screen readers hear "Searching…" and how many results there are.
+			announce(message?.textContent?.trim() ?? '');
+			// Pagefind starts a section's snippet with the section's own heading
+			// ("Cause. Your ISP…") right under that heading; drop the echo.
+			for (const nested of results.querySelectorAll('.pagefind-ui__result-nested')) {
+				const heading = nested.querySelector('.pagefind-ui__result-link')?.textContent?.trim();
+				const first = nested.querySelector('.pagefind-ui__result-excerpt')?.firstChild;
+				if (!heading || first?.nodeType !== Node.TEXT_NODE) continue;
+				const echo = `${heading}. `;
+				if (first.textContent?.startsWith(echo)) first.textContent = first.textContent.slice(echo.length);
+			}
+			const list = results.querySelector('.pagefind-ui__results');
+			if (message && !list) {
+				// Searching, so whatever changed is being looked up now.
+				changed = false;
+				results.removeAttribute('data-widening');
+				return;
+			}
+			if (!message || !list || changed) return;
+			if (message !== seen) {
+				seen = message;
+				const typed = input()?.value ?? '';
+				if (scope && onlyThisProduct && list.childElementCount === 0 && widenedFor !== typed) {
+					widenedFor = typed;
+					showScope('all');
+					setScope(false, true);
+					return;
+				}
+			}
+			// Results fill in one by one, so this waits for the first link.
+			if (openWhenReady) {
+				const first = pageLinks()[0];
+				if (first || list.childElementCount === 0) openWhenReady = false;
+				first?.click();
+			}
+		};
+		new MutationObserver(update).observe(results, { childList: true, subtree: true });
+
+		if (scope) {
+			frame.insertBefore(scope, frame.querySelector('.search-container'));
+			scope.hidden = false;
+			scope.addEventListener('segmentchange', (event) => {
+				setScope((event as CustomEvent<string>).detail === 'product');
+			});
+		}
+
+		results.addEventListener('input', (event) => {
+			if (!(event.target as Element).matches('.pagefind-ui__search-input')) return;
+			changed = true;
+			openWhenReady = false;
+			widenedFor = undefined;
+			if (widened) {
+				showScope('product');
+				setScope(true);
+			}
 		});
-		new MutationObserver(sync).observe(results, { childList: true, subtree: true });
+
+		results.addEventListener('keydown', (event) => {
+			if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+			const target = event.target as HTMLElement;
+			const inInput = target === input();
+
+			// Pagefind does nothing on Enter. Open the first result, as soon as
+			// the results are for what's typed.
+			if (event.key === 'Enter' && inInput) {
+				if (!(target as HTMLInputElement).value.trim()) return;
+				openWhenReady = true;
+				update();
+				return;
+			}
+
+			if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+			const down = event.key === 'ArrowDown';
+			const links = pageLinks();
+			let next: HTMLElement | null | undefined;
+			if (inInput) {
+				if (down) next = links[0];
+			} else {
+				const result = target.closest('.pagefind-ui__result');
+				if (!result) return;
+				const index = links.findIndex((link) => result.contains(link));
+				// From a section link, up goes to its own page first.
+				if (down) next = links[index + 1];
+				else next = links[index] === target ? (links[index - 1] ?? input()) : links[index];
+			}
+			if (!next) return;
+			event.preventDefault();
+			next.focus();
+		});
 	}
 </script>
 
 <style>
 	.search-scope {
 		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.search-scope[hidden] {
 		display: none;
+	}
+	/* Empty, it takes no room; it stays in the page so screen readers hear it change. */
+	.search-note {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.search-note:not(:empty) {
+		margin-top: 0.625rem;
 	}
 	/* Leave room for the Cancel button that sits at the top on small screens. */
 	@media (max-width: 49.99rem) {
 		.search-scope {
 			margin-inline-end: 5rem;
 		}
+	}
+
+	:global(#starlight__search[data-widening] .pagefind-ui__results-area) {
+		visibility: hidden;
+	}
+
+	/* One section per page is enough to show where the match is, and keeps the
+	   list short. The rest are hidden, so Tab and the arrows skip them too. */
+	/* The page's own title (#_top) only repeats the result's title, so the one
+	   shown is the first real section. */
+	:global(#starlight__search .pagefind-ui__result-nested) {
+		display: none;
+	}
+	:global(
+		#starlight__search
+			.pagefind-ui__result-nested:not(:has(a[href$='#_top'])):not(
+				.pagefind-ui__result-nested:not(:has(a[href$='#_top'])) ~ *
+			)
+	) {
+		display: block;
+		border-radius: 0 0 var(--sl-search-corners) var(--sl-search-corners);
+	}
+	:global(
+		#starlight__search
+			.pagefind-ui__result-nested:not(:has(a[href$='#_top'])):not(
+				.pagefind-ui__result-nested:not(:has(a[href$='#_top'])) ~ *
+			)::before
+	) {
+		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
 	}
 </style>

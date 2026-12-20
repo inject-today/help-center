@@ -31,10 +31,10 @@ Lucid will not operate if your Roblox installation is emulating Hyperion, contai
    **Verification:** A User Account Control (UAC) prompt appears and Lucid opens with elevated privileges.
 
 4. **Clear Local Lucid Cache (If Issue Persists)**  
-   - Press `Win + R`, type `%localappdata%`, and press Enter.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%`, and press Enter.  
    - Locate and delete the `Lucid` folder.  
    - Relaunch Lucid and attempt injection again.  
    **Verification:** Lucid generates a fresh local data folder and successfully attaches to Roblox.
 
 ### Still not working?
-Ensure your Roblox client is not on an unsupported channel such as `zbeta` (see the **Lucid Stopped Working After a Roblox Update** guide). If problems persist, open a support ticket with your Lucid build number, a short video or screenshot, and logs from `%localappdata%\Lucid\Logs\Interface`.
+Ensure your Roblox client is not on an unsupported channel such as `zbeta` (see the [Lucid stopped working after a Roblox update](/lucid/lucid-stopped-working-after-a-roblox-update-zbeta-channel-mismatch/) guide). If problems persist, open a support ticket with your Lucid build number, a short video or screenshot, and logs from `%localappdata%\Lucid\Logs\Interface`.

@@ -3,20 +3,28 @@
 // so adding a product never needs a hand-written page.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import ProductHub from '../../components/ProductHub.astro';
-import { products, type Product } from '../../lib/products';
+import { guidesByCategory } from '../../lib/guides';
+import { products, screenshotFor, type Product } from '../../lib/products';
 
 export function getStaticPaths() {
 	return products.map((product) => ({ params: { product: product.slug }, props: { product } }));
 }
 
 const { product } = Astro.props as { product: Product };
+
+// "On this page" lists the problem types, like a guide lists its sections.
+const groups = await guidesByCategory(product);
+const headings = groups.map(({ category }) => ({ depth: 2, slug: category.id, text: category.label }));
+if (screenshotFor(product)) {
+	headings.push({ depth: 2, slug: 'real-product', text: `What the real ${product.name} looks like` });
+}
 ---
 
 <StarlightPage
+	headings={headings}
 	frontmatter={{
 		title: product.name,
 		description: `Fixes and guides for ${product.name}${product.formerly ? ` (formerly ${product.formerly})` : ''}, written and checked by the community.`,
-		tableOfContents: false,
 		editUrl: false,
 	}}
 >

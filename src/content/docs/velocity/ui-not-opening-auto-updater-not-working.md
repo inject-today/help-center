@@ -31,8 +31,8 @@ Antivirus software deleted core files from Velocity's `Bin` folder (`erto3e4rort
    **Verification:** Velocity reaches its update server and opens its UI.
 
 4. **Clean Reinstall (If Auto-Updater Still Fails)**  
-   - Force close Velocity in Task Manager (`Ctrl + Shift + Esc`).  
-   - Delete your entire Velocity folder, turn antivirus off, redownload the latest archive from [https://getvelocity.llc/](https://getvelocity.llc/), extract with WinRAR/7-Zip, and launch.  
+   - Force close Velocity in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>).  
+   - Delete your entire Velocity folder, turn antivirus off, redownload the latest archive from the [official Velocity website](https://getvelocity.llc/), extract with WinRAR/7-Zip, and launch.  
    **Verification:** Velocity opens on the newest build cleanly.
 
 ### Still not working?

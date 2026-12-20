@@ -14,8 +14,8 @@ Serotonin keys must be redeemed on the official dashboard, Discord accounts can 
 
 ### Fix
 1. **Purchase, Redeem & Download From Official Sources**  
-   - Purchase with crypto at [https://serotonin.win/](https://serotonin.win/) (or contact an authorized `@Reseller` in the Serotonin Discord for other payment methods).  
-   - Redeem your key, link your Discord account, and download the latest loader from [https://www.serotonin.win/dashboard](https://www.serotonin.win/dashboard). *(Scripting docs are available at [serotonin-docs](https://serotonin-1.gitbook.io/serotonin-docs).)*  
+   - Purchase with crypto on the [official Serotonin website](https://serotonin.win/) (or contact an authorized `@Reseller` in the Serotonin Discord for other payment methods).  
+   - Redeem your key, link your Discord account, and download the latest loader from the [Serotonin dashboard](https://www.serotonin.win/dashboard). *(Scripting docs are available at [serotonin-docs](https://serotonin-1.gitbook.io/serotonin-docs).)*  
    - **If you see `"discord link failed"`:** Your Discord account is already bound to another Serotonin account (each Discord account can only be linked once).  
    **Verification:** Your key is redeemed on the dashboard and the latest loader is downloaded.
 

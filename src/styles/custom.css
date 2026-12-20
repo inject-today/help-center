@@ -49,10 +49,12 @@
 	/* Light comes from above: a bright top edge, a soft tinted shadow below. */
 	--it-shadow:
 		inset 0 1px 0 hsl(0 0% 100% / 0.05),
+		0 0 0 1px hsl(0 0% 100% / 0.05),
 		0 1px 2px hsl(228 40% 2% / 0.4),
 		0 12px 32px -16px hsl(228 40% 2% / 0.7);
 	--it-shadow-lift:
 		inset 0 1px 0 hsl(0 0% 100% / 0.07),
+		0 0 0 1px hsl(0 0% 100% / 0.06),
 		0 2px 4px hsl(228 40% 2% / 0.4),
 		0 20px 40px -18px hsl(228 40% 2% / 0.85);
 
@@ -60,9 +62,11 @@
 	--sl-text-h2: 1.625rem;
 	--sl-text-h3: 1.25rem;
 	--sl-text-h4: 1.0625rem;
+	--sl-menu-button-size: 2.75rem;
 	--sl-line-height: 1.7;
 	--sl-line-height-headings: 1.15;
-	--sl-content-width: 46rem;
+	/* About 80 characters a line at the guide body size. */
+	--sl-content-width: 40rem;
 }
 
 :root[data-theme='light'] {
@@ -97,9 +101,11 @@
 	--it-edge: hsl(228 20% 20% / 0.08);
 	--it-edge-strong: hsl(228 20% 20% / 0.14);
 	--it-shadow:
+		0 0 0 1px hsl(228 20% 20% / 0.07),
 		0 1px 2px hsl(228 30% 30% / 0.06),
 		0 12px 28px -18px hsl(228 30% 30% / 0.22);
 	--it-shadow-lift:
+		0 0 0 1px hsl(228 20% 20% / 0.09),
 		0 2px 4px hsl(228 30% 30% / 0.07),
 		0 22px 40px -20px hsl(228 30% 30% / 0.3);
 }
@@ -116,8 +122,10 @@ body {
 	background: color-mix(in oklab, var(--sl-color-white) 22%, transparent);
 }
 
+/* One focus ring everywhere, Starlight's own controls included. */
 :focus-visible {
-	outline-color: var(--sl-color-white);
+	outline: 2px solid var(--sl-color-white);
+	outline-offset: 2px;
 }
 
 /* ---------- Header: a translucent layer content scrolls under ---------- */
@@ -192,6 +200,58 @@ site-search button[data-open-modal] {
 .sl-markdown-content :is(p, li) {
 	text-wrap: pretty;
 }
+.sl-markdown-content {
+	font-size: 1.0625rem;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+	margin-top: 2.5rem;
+}
+
+/* Guide steps: the number and the step's bold title lead; the explanation and
+   bullets sit under the title, and each step has room around it. */
+.sl-markdown-content :is(ol, ul) {
+	padding-inline-start: 1.375rem;
+}
+.sl-markdown-content ol > li + li {
+	margin-top: 1.25rem;
+}
+.sl-markdown-content ol > li::marker {
+	color: var(--sl-color-white);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+/* .step-lead is set by src/lib/markdown-guides.mjs on a step that opens with its title. */
+.sl-markdown-content .step-lead > strong:first-child {
+	display: block;
+	margin-bottom: 0.125rem;
+	font-size: 1.0625em;
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content .step-lead > strong:first-child + br {
+	display: none;
+}
+/* Not on the narrowest phones, where a long path has to be allowed to wrap. */
+@media (min-width: 24rem) {
+	.sl-markdown-content code.nowrap {
+		white-space: nowrap;
+	}
+}
+.sl-markdown-content code {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.sl-markdown-content kbd {
+	display: inline-block;
+	padding: 0.15em 0.45em;
+	border-radius: 0.375rem;
+	background: var(--sl-color-bg-inline-code);
+	box-shadow:
+		inset 0 0 0 1px var(--it-edge-strong),
+		inset 0 -1px 0 var(--it-edge-strong);
+	color: var(--sl-color-white);
+	font: 500 0.8125em/1.3 var(--sl-font-mono);
+	white-space: nowrap;
+}
 .sl-markdown-content a:not(:where(.not-content *)) {
 	color: var(--sl-color-white);
 	text-decoration-color: color-mix(in oklab, var(--sl-color-white) 35%, transparent);
@@ -218,8 +278,8 @@ site-search button[data-open-modal] {
 .starlight-aside {
 	border: 0;
 	border-radius: var(--it-radius);
-	background: var(--it-surface);
-	box-shadow: var(--it-shadow);
+	background: color-mix(in oklab, var(--sl-color-asides-text-accent) 7%, var(--it-surface));
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sl-color-asides-text-accent) 22%, transparent);
 }
 .starlight-aside--note {
 	--sl-color-asides-text-accent: var(--sl-color-gray-2);
@@ -397,5 +457,150 @@ h1#_top {
 	.it-action:active,
 	.pagination-links a:active {
 		transform: none;
+	}
+}
+
+/* "Verification: …" at the end of a guide step (see src/lib/markdown-guides.mjs):
+   how the reader knows the step worked, set apart from the instructions. */
+.sl-markdown-content .verify {
+	position: relative;
+	padding: 0.5rem 0.875rem 0.5rem 2.25rem;
+	border-radius: var(--it-radius-sm);
+	background: color-mix(in oklab, var(--it-ok) 8%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--it-ok) 22%, transparent);
+	color: var(--sl-color-gray-1);
+	font-size: var(--sl-text-sm);
+	line-height: 1.6;
+}
+.sl-markdown-content .verify::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0.875rem;
+	inset-block-start: 0.75rem;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+	background: var(--it-ok);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.25 3.25L13 4.75' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
+.sl-markdown-content .verify strong {
+	color: var(--sl-color-white);
+	font-weight: 600;
+}
+
+/* ---------- Mobile header ---------- */
+
+/* The menu button matches the plain search icon beside it instead of
+   Starlight's filled circle, and both are comfortable thumb targets. */
+.sl-menu-button,
+:root[data-theme='light'] .sl-menu-button {
+	border-radius: var(--it-radius-sm);
+	background-color: transparent;
+	color: var(--sl-color-gray-1);
+	box-shadow: none;
+}
+/* Centred and the same size as the search icon beside it. Only on narrow
+   screens: wider ones hide the button and show the sidebar instead. */
+@media (max-width: 49.99rem) {
+	.sl-menu-button {
+		display: grid;
+		place-items: center;
+		padding: 0;
+	}
+	.sl-menu-button svg {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
+}
+@media (pointer: coarse) {
+	.sidebar-content :is(a, summary) {
+		min-block-size: 2.75rem;
+	}
+	.sidebar-content a {
+		display: flex;
+		align-items: center;
+	}
+}
+@media (max-width: 49.99rem) {
+	site-search button[data-open-modal] {
+		min-inline-size: 2.75rem;
+		min-block-size: 2.75rem;
+		justify-content: center;
+	}
+}
+
+/* ---------- Short pages ---------- */
+
+/* The footer sits at the bottom of the window, not halfway up it. */
+main {
+	display: flex;
+	flex-direction: column;
+	min-block-size: calc(100dvh - var(--sl-nav-height));
+}
+main > .content-panel:last-child {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+main > .content-panel:last-child > .sl-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	inline-size: 100%;
+}
+
+/* The search field shows focus with its own border; the global ring would double it. */
+#starlight__search input:focus-visible {
+	outline: none;
+}
+.pagination-links .link-title {
+	text-wrap: balance;
+}
+@media (pointer: coarse) {
+	.it-action {
+		min-block-size: 2.75rem;
+	}
+}
+
+/* ---------- Search dialog ---------- */
+
+/* The site's own surfaces and corners, not Starlight's defaults. */
+@media (min-width: 50rem) {
+	site-search dialog {
+		border-color: var(--it-edge-strong);
+		border-radius: var(--it-radius-lg);
+		background: var(--it-surface);
+		box-shadow: var(--it-shadow-lift);
+	}
+}
+#starlight__search {
+	--sl-search-corners: var(--it-radius-sm);
+	--pagefind-ui-border-radius: var(--it-radius-sm);
+	--pagefind-ui-border: var(--it-edge-strong);
+}
+#starlight__search input:focus {
+	--pagefind-ui-border: var(--sl-color-gray-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sidebar-content .caret {
+		transition: none;
+	}
+}
+
+/* Thumb-sized on touch screens, without changing how they look. */
+@media (pointer: coarse) {
+	.board .source {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		margin-block: -0.75rem;
+	}
+	.segmented :is(button, span) {
+		min-block-size: 2.75rem;
+	}
+	.header .wordmark {
+		padding-block: 0.8125rem;
+		margin-block: -0.8125rem;
 	}
 }

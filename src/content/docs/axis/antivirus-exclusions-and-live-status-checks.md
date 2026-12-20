@@ -19,8 +19,8 @@ Windows Defender flags executor binaries as heuristic false positives, or Axis i
    **Verification:** Axis files stay intact inside the excluded folder.
 
 2. **Check Live Service Status**  
-   - Visit [https://status.useaxis.cc/](https://status.useaxis.cc/) to confirm Axis is online before troubleshooting further.  
+   - Visit the [Axis status page](https://status.useaxis.cc/) to confirm Axis is online before troubleshooting further.  
    **Verification:** Status confirms whether Axis is operational.
 
 ### Still not working?
-Re-download a fresh copy from [https://useaxis.cc/download](https://useaxis.cc/download) into your excluded folder.
+Re-download a fresh copy from the [official Axis download page](https://useaxis.cc/download) into your excluded folder.

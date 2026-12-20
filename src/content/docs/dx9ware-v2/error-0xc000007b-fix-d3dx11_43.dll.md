@@ -14,7 +14,7 @@ A corrupted or mismatched `d3dx11_43.dll` file in `C:\Windows\System32` is preve
 
 ### Fix
 1. **Remove the Corrupted `d3dx11_43.dll` File**  
-   - Press `Win + R`, type `C:\Windows\System32`, and press Enter.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `C:\Windows\System32`, and press Enter.  
    - Locate `d3dx11_43.dll` and delete it.  
    **Verification:** `d3dx11_43.dll` is removed from `System32`.
 

@@ -25,4 +25,4 @@ Volcano uses standard code obfuscation and anti-tamper safeguards to prevent rev
    **Verification:** Volcano files remain intact and `VolcanoInstaller` runs without being deleted.
 
 ### Still not working?
-Temporarily turn **Real-time protection** off during download/extraction, extract fresh files from [https://volcano.wtf/](https://volcano.wtf/) into your excluded folder, and turn protection back on afterward.
+Temporarily turn **Real-time protection** off during download/extraction, extract fresh files from the [official Volcano website](https://volcano.wtf/) into your excluded folder, and turn protection back on afterward.

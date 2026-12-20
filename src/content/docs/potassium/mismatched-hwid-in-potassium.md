@@ -1,7 +1,7 @@
 ---
 title: Mismatched HWID (In Potassium)
 description: Resets your hardware ID registration within the Potassium licensing system.
-category: errors
+category: key-system
 appliesTo: All versions
 verifiedOn: 2026-11-19
 ---
@@ -17,13 +17,13 @@ Your machine's hardware ID has changed since you last authenticated (e.g., due t
 ## Fix
 
 1. Open the Potassium Discord bot and send the `/reset_hwid` command.
-**Verification:** The bot confirms that your HWID has been successfully reset.
+   **Verification:** The bot confirms that your HWID has been successfully reset.
 2. Relaunch Potassium and re-authenticate.
-**Verification:** Potassium opens and authenticates without the HWID mismatch error.
+   **Verification:** Potassium opens and authenticates without the HWID mismatch error.
 
-**CAUTION**
-
+:::caution
 HWID resets have a cooldown period. The Potassium support team will not bypass or accelerate this cooldown under any circumstances. Plan your hardware changes accordingly.
+:::
 
 ## Still not working?
 
