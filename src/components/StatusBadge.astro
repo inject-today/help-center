@@ -3,16 +3,21 @@
 // doesn't list the product. The browser refreshes it from /api/status.
 // Styles live in custom.css (.it-status), since the status panel builds the
 // same badge in the browser.
-import { getStatuses } from '../lib/status';
+import { checkedAt, getStatuses } from '../lib/status';
 import { STATE_LABEL } from '../lib/weao.js';
 
 interface Props {
 	slug: string;
 	/** Only show it when something is wrong, e.g. in a long list. */
 	quiet?: boolean;
+	/**
+	 * Has room to say "Last known: " when the status may be out of date.
+	 * Without it only the dot's outline shows that, and screen readers hear the words.
+	 */
+	wide?: boolean;
 }
 
-const { slug, quiet = false } = Astro.props;
+const { slug, quiet = false, wide = false } = Astro.props;
 const status = (await getStatuses())[slug];
 const hidden = !status || (quiet && status.state === 'updated');
 ---
@@ -21,14 +26,33 @@ const hidden = !status || (quiet && status.state === 'updated');
 	class="it-status"
 	data-live-status={slug}
 	data-quiet={quiet ? '' : undefined}
+	data-wide={wide ? '' : undefined}
 	data-state={status?.state}
+	data-checked={checkedAt}
 	hidden={hidden}
 >
-	<span class="it-status-dot" aria-hidden="true"></span><span data-label
-		>{status ? STATE_LABEL[status.state] : ''}</span
+	<span class="it-status-dot" aria-hidden="true"></span><span
+		><span data-known></span><span data-label>{status ? STATE_LABEL[status.state] : ''}</span></span
 	>
 </span>
 
 <script>
 	import '../scripts/live-status';
 </script>
+
+<style>
+	/* "Last known": only the dot's outline, since nobody has confirmed the color lately. */
+	:global(.it-status[data-stale] .it-status-dot) {
+		background: transparent;
+		box-shadow: inset 0 0 0 1.5px var(--tone);
+	}
+	/* Cards and rows have no room for the words. */
+	:global(.it-status:not([data-wide]) [data-known]) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+</style>

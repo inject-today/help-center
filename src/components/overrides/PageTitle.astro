@@ -6,6 +6,7 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 import HomeHero from '../HomeHero.astro';
 import ProductIcon from '../ProductIcon.astro';
 import StatusBadge from '../StatusBadge.astro';
+import StatusPanel from '../StatusPanel.astro';
 import { formatDate } from '../../lib/guides';
 import {
 	categoryFor,
@@ -75,6 +76,8 @@ const officialLinks = product
 		</header>
 	) : product ? (
 		<div class="guide-title">
+			{/* Most people arrive here from a search; if the product isn't updated, that's their answer. */}
+			<StatusPanel product={product} variant="notice" />
 			<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
 				<a href={productHref(product)}>
 					<ProductIcon product={product} size={20} loading="eager" />
@@ -93,17 +96,17 @@ const officialLinks = product
 				<span>{categoryFor(category).label}</span>
 			</nav>
 			<h1 id={TITLE_ID}>{entry.data.title}</h1>
-			{(appliesTo || verifiedOn) && (
-				<p class="guide-meta it-meta" data-pagefind-ignore>
-					{appliesTo && <span>Applies to {appliesTo}</span>}
-					{verifiedOn && (
-						<span>
-							Verified{' '}
-							<time datetime={verifiedOn.toISOString().slice(0, 10)}>{formatDate(verifiedOn)}</time>
-						</span>
-					)}
-				</p>
-			)}
+			<p class="guide-meta it-meta" data-pagefind-ignore>
+				<StatusBadge slug={product.slug} wide />
+				{/* "Applies to All versions" says nothing, so it's left out. */}
+				{appliesTo && appliesTo !== 'All versions' && <span>Applies to {appliesTo}</span>}
+				{verifiedOn && (
+					<span>
+						Verified{' '}
+						<time datetime={verifiedOn.toISOString().slice(0, 10)}>{formatDate(verifiedOn)}</time>
+					</span>
+				)}
+			</p>
 		</div>
 	) : (
 		<Default />
@@ -209,7 +212,18 @@ const officialLinks = product
 	.guide-meta {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.25rem 1.25rem;
 		margin: 0.875rem 0 0;
+	}
+	/* Nothing to say: no status from WEAO, and no version or date. (The badge's
+	   script tag lands in here too.) */
+	.guide-meta:not(:has(> :not([hidden], script))) {
+		display: none;
+	}
+	/* The badge keeps its own type, not the mono of the line around it. */
+	.guide-meta :global(.it-status) {
+		font-family: var(--__sl-font);
+		letter-spacing: normal;
 	}
 </style>

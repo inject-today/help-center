@@ -53,6 +53,12 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		setTitle(route, 'Inject.Today: help and fixes for Roblox executors', '');
 	}
 
+	if (route.id === 'terms' || route.id === 'privacy') {
+		// Nobody searches the help center for its legal pages, and their wording
+		// ("Roblox", "account", "banned") crowds out real answers.
+		route.entry.data.pagefind = false;
+	}
+
 	if (!product) {
 		route.sidebar = SITE_PAGES.map((page) =>
 			'pages' in page
