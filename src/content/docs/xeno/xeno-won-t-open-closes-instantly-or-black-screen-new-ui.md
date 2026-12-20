@@ -31,14 +31,14 @@ Missing or damaged runtime dependencies (Visual C++, .NET 8.0/10.0, WebView2, or
    **Verification:** Both scans complete and Windows reboots cleanly.
 
 3. **Reset Corrupted Xeno Folders (If Still Not Opening)**  
-   - Open Command Prompt as administrator (or `Win + R`) and run:  
+   - Open Command Prompt as administrator (or <kbd>Win</kbd> + <kbd>R</kbd>) and run:  
      ```cmd
      taskkill /f /im Xeno.exe
      rmdir /s /q "%localappdata%\Xeno"
      ```
-   - Press `Win + R`, type `%appdata%`, press Enter, and delete the `Xeno` folder if present.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%appdata%`, press Enter, and delete the `Xeno` folder if present.  
    - Relaunch Xeno.  
    **Verification:** Xeno opens and renders its UI normally.
 
 ### Still not working?
-Ensure Smart App Control or Windows Defender is not blocking Xeno (see **Antivirus Warnings and Smart App Control**).
+Ensure Smart App Control or Windows Defender is not blocking Xeno (see [Antivirus warnings and Smart App Control](/xeno/antivirus-warnings-and-smart-app-control/)).

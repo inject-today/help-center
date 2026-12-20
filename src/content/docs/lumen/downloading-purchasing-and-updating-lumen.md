@@ -14,8 +14,8 @@ Lumen is sold exclusively through its official storefront, and certain major upd
 
 ### Fix
 1. **Purchase & Download Only From Official Sources**  
-   - Purchase Lumen exclusively from [https://bloxproducts.com/#Lumen](https://bloxproducts.com/#Lumen).  
-   - Download the official Lumen client from [https://getlumen.net/](https://getlumen.net/) (official API/script docs are at [https://getlumen.net/docs](https://getlumen.net/docs)).  
+   - Purchase Lumen exclusively from the [Lumen page on BloxProducts](https://bloxproducts.com/#Lumen).  
+   - Download the official Lumen client from the [official Lumen website](https://getlumen.net/) (official API/script docs are in the [Lumen docs](https://getlumen.net/docs)).  
    **Verification:** You have a valid license key and the official Lumen download from `getlumen.net`.
 
 2. **Claim Your Discord Buyer Role**  
@@ -24,7 +24,7 @@ Lumen is sold exclusively through its official storefront, and certain major upd
 
 3. **Update or Reinstall After Releases**  
    - Normally, simply **restart Lumen** to pull the newest build.  
-   - If Lumen fails to auto-update or throws errors after a patch, close Lumen completely and **reinstall fresh from [https://getlumen.net/](https://getlumen.net/)**.  
+   - If Lumen fails to auto-update or throws errors after a patch, close Lumen completely and **reinstall fresh from the [official Lumen website](https://getlumen.net/)**.  
    **Verification:** Lumen launches on the latest supported release.
 
 ### Still not working?

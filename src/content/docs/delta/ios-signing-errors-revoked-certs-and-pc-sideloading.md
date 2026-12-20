@@ -19,7 +19,7 @@ Free enterprise certificates expire or get revoked/blacklisted by Apple (note: K
 
 2. **Fix KSign / ESign / Feather Signer Errors**  
    - **KSign stuck on `ready` / `unable to install`:** Open KSign **Settings -> Installation / Server & SSL** -> toggle between `Semi Local` and `Fully Local` -> press **Suspend** -> re-sign and install.  
-   - **`"error"` message on KSign / Feather:** Delete the existing Delta app from your home screen first, then re-sign and install the IPA (`https://docs.deltaexploits.gg/installation/ios?topic=installation`).  
+   - **`"error"` message on KSign / Feather:** Delete the existing Delta app from your home screen first, then re-sign and install the IPA (see the [Delta iOS installation docs](https://docs.deltaexploits.gg/installation/ios?topic=installation)).  
    - **ESign `"Can't Connect to 127.0.0.1"`:** Open ESign **Settings -> IPA Install Server** and switch to one of the 2 **Backup Servers** (check ping), or switch Wi-Fi / enable a VPN / switch to KSign.  
    **Verification:** The IPA signs and installs cleanly.
 

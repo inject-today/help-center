@@ -23,7 +23,7 @@ Initial setup requires downloading the installer package from the official porta
    **Verification:** The `C:\SynapseZ` folder appears in your Windows Defender exclusion list.
 
 2. **Download the Official Installer**  
-   - Go to the official download portal: [https://z.synapse.do/](https://z.synapse.do/)  
+   - Go to the [official Synapse Z download portal](https://z.synapse.do/)  
    - Click the download link to save the installer zip archive to your PC.  
    **Verification:** The downloaded `.zip` file is saved in your downloads folder or directly inside your excluded directory.
 
@@ -45,6 +45,6 @@ Initial setup requires downloading the installer package from the official porta
    **Verification:** Real-time protection is active, but your excluded folder remains untouched by scans.
 
 ### Still not working?
-- **Installer closes immediately:** Windows virtualization security (Core Isolation / Hyper-V) is blocking the driver. Check the **Installer Closes Instantly** guide to disable Memory Integrity and Hyper-V.
+- **Installer closes immediately:** Windows virtualization security (Core Isolation / Hyper-V) is blocking the driver. Check the [Installer Closes Instantly](/synapse-z/installer-closes-instantly/) guide to disable Memory Integrity and Hyper-V.
 - **Key says invalid or already used:** Ensure there are no extra leading or trailing spaces in the text box. If the key was already registered on another machine, your HWID may need to be reset via their support bot or portal.
 - **Files disappear right after extraction:** Your antivirus real-time protection deleted the files because the extraction target was not properly excluded. Re-check your Windows Defender exclusions list and extract again.

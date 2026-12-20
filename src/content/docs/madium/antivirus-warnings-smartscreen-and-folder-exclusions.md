@@ -18,7 +18,7 @@ Memory-injection utilities trigger heuristic false positives in browsers and Win
    **Verification:** Only Windows Security is active on the system.
 
 2. **Add Required Folder Exclusions**  
-   Open **Windows Security** (`Win + I` -> **Privacy & security** -> **Windows Security**) -> **Virus & threat protection** -> **Manage settings** -> scroll to **Exclusions** -> **Add or remove exclusions**. Click **+ Add an exclusion** -> **Folder** and add all three paths:  
+   Open **Windows Security** (<kbd>Win</kbd> + <kbd>I</kbd> -> **Privacy & security** -> **Windows Security**) -> **Virus & threat protection** -> **Manage settings** -> scroll to **Exclusions** -> **Add or remove exclusions**. Click **+ Add an exclusion** -> **Folder** and add all three paths:  
    - `C:\Users\%USERNAME%\Downloads`  
    - `%AppData%\Madium\Bin` *(If the `Madium` or `Bin` folder does not exist yet, add the Downloads and `%temp%` exclusions first and run `Madium-launcher` once, or manually create `Madium\Bin` inside `%appdata%` and then add the exclusion.)*  
    - `%temp%`  
@@ -41,4 +41,4 @@ Memory-injection utilities trigger heuristic false positives in browsers and Win
    **Verification:** Smart App Control reads "Off."
 
 ### Still not working?
-Check the **Madium Launcher Closing Instantly** guide to clear stale files from `Bin`, or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).
+Check the [Madium launcher closing instantly](/madium/madium-launcher-closing-instantly-or-connection-error-on-launch/) guide to clear stale files from `Bin`, or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).

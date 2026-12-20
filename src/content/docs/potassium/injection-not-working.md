@@ -16,20 +16,20 @@ Multiple factors can prevent injection, including antivirus interference, corrup
 
 ## Fix
 
-- **Disable Windows Defender and add the Potassium folder to exclusions.**
-Open **Windows Security** → **Virus & threat protection** → **Manage settings** → scroll to **Exclusions** → **Add or remove exclusions** → **Add an exclusion** → **Folder** → select your Potassium installation directory.
-**Verification:** Your Potassium folder appears in the exclusions list.
-- **Reinstall Roblox.**
-Uninstall Roblox completely via **Settings** → **Apps** → **Installed apps**, then download and install a fresh copy from [roblox.com](https://www.roblox.com/).
-**Verification:** Roblox launches cleanly with no remnants of the old installation.
-- **Clear your temporary files.**
-Press `Win + R`, type `%temp%`, and hit Enter. Select all files in the folder (`Ctrl + A`) and delete them. Skip any files that are currently in use.
-**Verification:** The `%temp%` directory is empty or contains only locked files.
-- **Clear your Roblox cache.**
-Press `Win + R`, type `%localappdata%\Roblox`, and hit Enter. Delete the `Logs` and any `cache` folders inside.
-**Verification:** The cache directories have been removed.
-- Relaunch Roblox, then relaunch Potassium and attempt injection.
-**Verification:** Potassium injects successfully and scripts execute within the game.
+1. **Disable Windows Defender and add the Potassium folder to exclusions.**  
+   Open **Windows Security** → **Virus & threat protection** → **Manage settings** → scroll to **Exclusions** → **Add or remove exclusions** → **Add an exclusion** → **Folder** → select your Potassium installation directory.
+   **Verification:** Your Potassium folder appears in the exclusions list.
+2. **Reinstall Roblox.**  
+   Uninstall Roblox completely via **Settings** → **Apps** → **Installed apps**, then download and install a fresh copy from [roblox.com](https://www.roblox.com/).
+   **Verification:** Roblox launches cleanly with no remnants of the old installation.
+3. **Clear your temporary files.**  
+   Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%temp%`, and hit Enter. Select all files in the folder (<kbd>Ctrl</kbd> + <kbd>A</kbd>) and delete them. Skip any files that are currently in use.
+   **Verification:** The `%temp%` directory is empty or contains only locked files.
+4. **Clear your Roblox cache.**  
+   Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%\Roblox`, and hit Enter. Delete the `Logs` and any `cache` folders inside.
+   **Verification:** The cache directories have been removed.
+5. Relaunch Roblox, then relaunch Potassium and attempt injection.
+   **Verification:** Potassium injects successfully and scripts execute within the game.
 
 ## Still not working?
 

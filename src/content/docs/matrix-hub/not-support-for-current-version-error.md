@@ -14,8 +14,8 @@ Roblox recently updated its client build, and either Matrix Hub is still pushing
 
 ### Fix
 1. **Check `#announce` & Follow Official Solution Page**  
-   - Check `#announce` in the Matrix Hub Discord ([https://matrixhub.xyz/discord.html](https://matrixhub.xyz/discord.html)) to confirm the latest Roblox version is supported.  
-   - Follow Matrix Hub's official troubleshooting page for this exact error: [https://matrixhub.xyz/how.html](https://matrixhub.xyz/how.html).  
+   - Check `#announce` in the [Matrix Hub Discord](https://matrixhub.xyz/discord.html) to confirm the latest Roblox version is supported.  
+   - Follow Matrix Hub's [official troubleshooting page](https://matrixhub.xyz/how.html) for this exact error.  
    **Verification:** Your Roblox version and Matrix Hub build match.
 
 2. **Restart Your PC & Relaunch**  

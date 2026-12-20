@@ -42,4 +42,4 @@ Desynchronized Windows system time breaks authentication/lease validation, or st
    **Verification:** Isaeva logs in and attaches cleanly without handshake or loop errors.
 
 ### Still not working?
-Check [https://isaeva.xyz/status](https://isaeva.xyz/status) to verify auth servers aren't under maintenance, and test with a VPN if your ISP filters `isaeva.xyz`.
+Check the [Isaeva status page](https://isaeva.xyz/status) to verify auth servers aren't under maintenance, and test with a VPN if your ISP filters `isaeva.xyz`.

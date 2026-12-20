@@ -15,7 +15,7 @@ Either Xeno is outdated (missing the latest CoreModule), or your installed Roblo
 
 ### Fix
 1. **Update Xeno to the Latest Release (Fixes `CoreModule` Error)**  
-   - Download the newest release of Xeno from [https://xeno.onl/](https://xeno.onl/) (previous versions will not work).  
+   - Download the newest release of Xeno from the [official Xeno website](https://xeno.onl/) (previous versions will not work).  
    - If you are already on the latest build and still see `"Could not find a CoreModule"`, reinstall Roblox and restart your PC.  
    **Verification:** Xeno launches on the current version and executes without CoreModule errors.
 

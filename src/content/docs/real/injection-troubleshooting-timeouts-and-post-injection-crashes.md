@@ -20,7 +20,7 @@ Common triggers include running an unstable Windows Insider build, Windows Defen
 
 2. **Temporarily Disable Real-Time Protection & Clear Stuck Processes**  
    - Open **Windows Security** -> **Virus & threat protection** -> **Manage settings** and toggle **Real-time protection** to **Off** for this repair. *(Re-enable it after Real opens and injects cleanly.)*  
-   - Open **Task Manager** (`Ctrl + Shift + Esc`), search for `Real`, and click **End task** on every Real process to clear hung auth/updater sessions.  
+   - Open **Task Manager** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>), search for `Real`, and click **End task** on every Real process to clear hung auth/updater sessions.  
    **Verification:** No Real processes are running and Defender won't block the repair.
 
 3. **Connect Cloudflare One Client**  

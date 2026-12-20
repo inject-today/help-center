@@ -22,7 +22,7 @@ Your router, ISP, filtered network path, or Windows Security (Real-time protecti
 2. **Download a Clean `RealSetup.exe`**  
    - Delete any older `RealSetup` files from your `Downloads` folder—do not reuse an installer that already failed.  
    - Visit the official [Download Real](https://projectreal.gg/download) page and download a fresh `RealSetup.exe`.  
-   - If your browser blocks the download, press `Ctrl + J` (or open Downloads from the browser menu) and select **Keep**, **Allow**, or **Download unverified file** strictly for the official file from `projectreal.gg`.  
+   - If your browser blocks the download, press <kbd>Ctrl</kbd> + <kbd>J</kbd> (or open Downloads from the browser menu) and select **Keep**, **Allow**, or **Download unverified file** strictly for the official file from `projectreal.gg`.  
    **Verification:** A fresh `RealSetup.exe` is saved in your `Downloads` folder.
 
 3. **Install & Connect Cloudflare One Client**  

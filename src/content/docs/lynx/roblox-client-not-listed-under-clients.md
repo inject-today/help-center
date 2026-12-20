@@ -24,7 +24,7 @@ Lynx's emulator loads automatically every time the game starts and cannot be dis
    **Verification:** Only the standalone web Roblox Player is installed.
 
 3. **Run Only One Lynx Instance**  
-   - If Lynx warns that its **client bridge is unavailable**, check Task Manager (`Ctrl + Shift + Esc`) and close every extra Lynx window/process so only a single instance is running.  
+   - If Lynx warns that its **client bridge is unavailable**, check Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) and close every extra Lynx window/process so only a single instance is running.  
    **Verification:** Only one Lynx process is open and the client bridge error clears.
 
 4. **Close Conflicting Tools & Overlays**  
@@ -33,7 +33,7 @@ Lynx's emulator loads automatically every time the game starts and cannot be dis
 
 5. **Restart Both Applications & Check Version Support**  
    - Close both Roblox and Lynx completely, reopen Lynx, launch Roblox, and join a game.  
-   - If Roblox recently updated, check the [Lynx Status Page](https://getlynx.gg/status) and follow the **Roblox Updated / Version Mismatch** guide to downgrade temporarily.  
+   - If Roblox recently updated, check the [Lynx Status Page](https://getlynx.gg/status) and follow the [Roblox updated / version mismatch](/lynx/roblox-updated-version-mismatch/) guide to downgrade temporarily.  
    **Verification:** Lynx lists your active Roblox client cleanly.
 
 ### Still not working?

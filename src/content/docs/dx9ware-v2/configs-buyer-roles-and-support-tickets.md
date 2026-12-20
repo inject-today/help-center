@@ -15,7 +15,7 @@ Configs must be placed in `%appdata%\dx9ware\Config` (or `AutoLoad` for startup)
 ### Fix
 1. **Import & Auto-Load Configs**  
    - Download the config and extract it (using WinRAR/7-Zip) into `%appdata%\dx9ware\Config`.  
-   - Inside DX9WARE (`F1`), go to **Setting -> Configs**, select your config, and click **Load Config**.  
+   - Inside DX9WARE (<kbd>F1</kbd>), go to **Setting -> Configs**, select your config, and click **Load Config**.  
    - To **auto-load** a config on startup, drag its folder from `%appdata%\dx9ware\Config` into `%appdata%\dx9ware\AutoLoad`.  
    **Verification:** Your config appears in the Configs tab and loads cleanly.
 
@@ -30,4 +30,4 @@ Configs must be placed in `%appdata%\dx9ware\Config` (or `AutoLoad` for startup)
    **Verification:** A private support ticket opens for staff review.
 
 ### Still not working?
-Check [https://docs.cultofintellect.com/DX9WARE/FAQ/errors/](https://docs.cultofintellect.com/DX9WARE/FAQ/errors/) for additional error codes before submitting a ticket.
+Check the [DX9WARE error docs](https://docs.cultofintellect.com/DX9WARE/FAQ/errors/) for additional error codes before submitting a ticket.

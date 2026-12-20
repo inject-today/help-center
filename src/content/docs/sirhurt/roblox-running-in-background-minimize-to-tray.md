@@ -20,7 +20,7 @@ Roblox's **Minimize to tray when closed** and **Launch on startup** settings kee
    **Verification:** Both toggles are disabled in Roblox Device Preferences.
 
 2. **Close Any Existing Tray Instance**  
-   - Check the bottom-right Windows system tray (or Task Manager via `Ctrl + Shift + Esc`) and exit any lingering Roblox instance before relaunching.  
+   - Check the bottom-right Windows system tray (or Task Manager via <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) and exit any lingering Roblox instance before relaunching.  
    **Verification:** Closing Roblox fully terminates `RobloxPlayerBeta.exe`.
 
 ### Still not working?

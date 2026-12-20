@@ -24,4 +24,4 @@ Your Roblox client is on a different build than the files currently in your SirH
    **Verification:** Launching Roblox through SirStrap places your client on a supported build and SirHurt attaches cleanly.
 
 ### Still not working?
-Ensure Roblox isn't silently running an older background instance in the system tray (see **Roblox Running in Background (Minimize to Tray)**).
+Ensure Roblox isn't silently running an older background instance in the system tray (see [Roblox running in background (minimize to tray)](/sirhurt/roblox-running-in-background-minimize-to-tray/)).

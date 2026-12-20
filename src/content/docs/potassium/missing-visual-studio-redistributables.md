@@ -1,7 +1,7 @@
 ---
 title: Missing Visual Studio Redistributables
 description: Resolves runtime errors caused by absent Visual C++ runtime libraries required by Potassium.
-category: crashes
+category: errors
 appliesTo: All versions
 verifiedOn: 2026-11-19
 ---
@@ -16,12 +16,12 @@ The Visual C++ Redistributable runtime libraries that Potassium depends on are n
 
 ## Fix
 
-- Navigate to the official [Microsoft Visual C++ Redistributable downloads page](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
-**Verification:** The Microsoft Learn page loads and displays download links for the latest supported redistributable packages.
-- Download and install **both** the x86 and x64 versions of the latest Visual C++ Redistributable.
-**Verification:** The installer completes without errors and reports a successful installation.
-- Restart your PC and relaunch Potassium.
-**Verification:** Potassium opens without any missing DLL errors.
+1. Navigate to the official [Microsoft Visual C++ Redistributable downloads page](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+   **Verification:** The Microsoft Learn page loads and displays download links for the latest supported redistributable packages.
+2. Download and install **both** the x86 and x64 versions of the latest Visual C++ Redistributable.
+   **Verification:** The installer completes without errors and reports a successful installation.
+3. Restart your PC and relaunch Potassium.
+   **Verification:** Potassium opens without any missing DLL errors.
 
 ## Still not working?
 

@@ -14,12 +14,12 @@ Some script obfuscators crash Roblox if specific functions are unsupported or if
 
 ### Fix
 1. **Rule Out Script Obfuscator Incompatibility**  
-   - Test attaching and executing a plain, unobfuscated script such as `print("test")` (check `F9` console).  
+   - Test attaching and executing a plain, unobfuscated script such as `print("test")` (check <kbd>F9</kbd> console).  
    - If `print("test")` works fine and only one specific script crashes Roblox, that script's obfuscator is incompatible with Solara.  
    **Verification:** You confirm whether the crash happens on all scripts or only an obfuscated script.
 
 2. **Collect & Submit the `.dmp` Crash Report (If Not an Obfuscator Issue)**  
-   - If Roblox froze and then closed on attachment or normal scripts, press `Win + R`, paste:  
+   - If Roblox froze and then closed on attachment or normal scripts, press <kbd>Win</kbd> + <kbd>R</kbd>, paste:  
      ```text
      %localappdata%\Roblox\logs\crashes\reports
      ```

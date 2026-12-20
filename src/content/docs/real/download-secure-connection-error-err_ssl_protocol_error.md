@@ -28,4 +28,4 @@ Your ISP, DNS provider, or local network firewall is interfering with or breakin
    **Verification:** `RealSetup.exe` downloads cleanly without `ERR_SSL_PROTOCOL_ERROR`.
 
 ### Still not working?
-Try switching browsers (e.g., Chrome, Edge, Firefox) or clearing your browser cache (`Ctrl + Shift + Delete`), then retry while Cloudflare One Client remains connected.
+Try switching browsers (e.g., Chrome, Edge, Firefox) or clearing your browser cache (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd>), then retry while Cloudflare One Client remains connected.

@@ -31,4 +31,4 @@ Three situations trigger this error:
    **Verification:** Solara reads the Roblox process cleanly without triggering a false version mismatch.
 
 ### Still not working?
-Close all background `RobloxPlayerBeta.exe` processes in Task Manager (`Ctrl + Shift + Esc`) and relaunch both Roblox and Solara cleanly.
+Close all background `RobloxPlayerBeta.exe` processes in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) and relaunch both Roblox and Solara cleanly.

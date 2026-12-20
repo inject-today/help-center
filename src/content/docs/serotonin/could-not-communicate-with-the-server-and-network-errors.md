@@ -14,7 +14,7 @@ Your ISP, local DNS, or router firewall is blocking or dropping connections to S
 
 ### Fix
 1. **Install & Enable Cloudflare WARP**  
-   - Go to [https://1.1.1.1/](https://1.1.1.1/), download **Cloudflare WARP** for Windows, and complete installation.  
+   - Go to the [Cloudflare 1.1.1.1 website](https://1.1.1.1/), download **Cloudflare WARP** for Windows, and complete installation.  
    - Turn Cloudflare WARP **On** (Connected) **before** launching Serotonin.  
    **Verification:** Cloudflare WARP shows Connected and Serotonin communicates with the server normally.
 

@@ -14,9 +14,9 @@ Lynx is distributed exclusively through `getlynx.gg` and its panel at `panel.get
 
 ### Fix
 1. **Purchase & Download Only From Official Links**  
-   - **Official Domain:** [https://getlynx.gg/](https://getlynx.gg/) *(never download Lynx from any other domain)*.  
-   - **Resellers (`$15` Lifetime):** [https://getlynx.gg/resellers](https://getlynx.gg/resellers)  
-   - **Download & Account Panel:** [https://panel.getlynx.gg/download](https://panel.getlynx.gg/download)  
+   - **Official Domain:** [Lynx website](https://getlynx.gg/) *(never download Lynx from any other domain)*.  
+   - **Resellers (`$15` Lifetime):** [Lynx reseller list](https://getlynx.gg/resellers)  
+   - **Download & Account Panel:** [Lynx panel downloads](https://panel.getlynx.gg/download)  
    - *(Note: Existing Cosmic accounts with an active subscription also work on Lynx.)*  
    **Verification:** You download the genuine Lynx build from `panel.getlynx.gg`.
 
@@ -29,4 +29,4 @@ Lynx is distributed exclusively through `getlynx.gg` and its panel at `panel.get
    **Verification:** Staff links your secondary device cleanly.
 
 ### Still not working?
-Check [https://getlynx.gg/docs](https://getlynx.gg/docs), [https://getlynx.gg/#faq](https://getlynx.gg/#faq), or [https://getlynx.gg/status](https://getlynx.gg/status) for current outage updates.
+Check the [Lynx docs](https://getlynx.gg/docs), the [Lynx FAQ](https://getlynx.gg/#faq), or the [Lynx status page](https://getlynx.gg/status) for current outage updates.

@@ -14,7 +14,7 @@ Serotonin enforces a **7-day cooldown** between self-serve HWID resets. While on
 
 ### Fix
 1. **Self-Serve HWID Reset**  
-   - Log in to [https://www.serotonin.win/dashboard](https://www.serotonin.win/dashboard) and click **Reset HWID**.  
+   - Log in to the [Serotonin dashboard](https://www.serotonin.win/dashboard) and click **Reset HWID**.  
    **Verification:** Your hardware binding clears so you can sign in on the new machine.
 
 2. **Request Manual Review or Support (No Ticket System)**  
@@ -22,5 +22,5 @@ Serotonin enforces a **7-day cooldown** between self-serve HWID resets. While on
    - If the **Reset HWID** button is missing (7-day cooldown active) or you need technical help, **DM developer `@Auti`** directly in the [Serotonin Discord](https://discord.gg/serotonin) with your **Serotonin username** and issue details.  
    **Verification:** `@Auti` reviews your HWID reset or support request directly.
 
-#### Still not working?
+### Still not working?
 Wait for the 7-day cooldown to expire if a manual override isn't urgent, and avoid running HWID spoofers while using Serotonin.

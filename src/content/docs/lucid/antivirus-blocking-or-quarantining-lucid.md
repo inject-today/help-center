@@ -27,5 +27,5 @@ Memory-injection tools trigger heuristic false positives in antivirus engines. A
    - Once you have confirmed the file came directly from the official Lucid release, restore it or add an exclusion for your dedicated Lucid folder under **Virus & threat protection** -> **Manage settings** -> **Exclusions**.  
    **Verification:** Lucid remains intact in its folder and opens normally.
 
-#### Still not working?
+### Still not working?
 If you suspect a persistent false positive on an official build, contact Lucid support with a screenshot of the Protection history alert and your Lucid build number.

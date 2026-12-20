@@ -25,7 +25,7 @@ Windows Defender or third-party antivirus quarantined a Volt `.dll`, required Vi
    **Verification:** Volt attaches cleanly to the live Roblox client without crashing.
 
 3. **Clean Reinstall (If Still Corrupted)**  
-   - Completely remove old Volt files (using Windows Installed Apps or an uninstaller like Revo Uninstaller if needed), then redownload a fresh copy from [https://volt.rs/](https://volt.rs/) into your excluded folder.  
+   - Completely remove old Volt files (using Windows Installed Apps or an uninstaller like Revo Uninstaller if needed), then redownload a fresh copy from the [official Volt website](https://volt.rs/) into your excluded folder.  
    **Verification:** A fresh install launches and injects cleanly.
 
 ### Still not working?

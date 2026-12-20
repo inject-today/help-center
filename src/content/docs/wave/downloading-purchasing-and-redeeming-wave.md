@@ -14,13 +14,13 @@ Wave distributes its official website and download links through its Discord bot
 
 ### Fix
 1. **Get the Official Download Link (`?download`)**  
-   - Join the official [Wave Discord](https://discord.com/invite/efbAgnJtDS).  
+   - Join the official [Wave Discord](https://discord.gg/rARhPpN7fY).  
    - Ensure **Direct Messages** and **Message Requests** are enabled for the server in your Discord privacy settings.  
    - Run `?download` to receive the official website and download links in your DMs from `@The Johnson` bot.  
    **Verification:** You receive the official Wave download link via DM.
 
 2. **Purchase a Key From Trusted Resellers**  
-   - Use only official resellers listed in `#official-resellers` (such as [rocheats.com](https://rocheats.com/), [komatssu.xyz](https://komatssu.xyz/), [robloxsupplyz.com](https://robloxsupplyz.com/product?id=wave-executor), [bloxproducts.com](https://bloxproducts.com/#Wave), [ashen.gg](https://ashen.gg/?ref=wave-srv), [angxlzz.store](https://angxlzz.store/), or [infinitycheats.gg](https://infinitycheats.gg/product?id=wave)).  
+   - Use only official resellers listed in `#official-resellers` (such as [rocheats.com](https://rocheats.com/), [robloxsupplyz.com](https://robloxsupplyz.com/product?id=wave-executor), [bloxproducts.com](https://bloxproducts.com/#Wave), [ashen.gg](https://ashen.gg/?ref=wave-srv), [angxlzz.store](https://angxlzz.store/), or [infinitycheats.gg](https://infinitycheats.gg/product?id=wave)).  
    - Website purchases create an email-authenticated account to view your orders.  
    **Verification:** You have your Wave license key ready.
 

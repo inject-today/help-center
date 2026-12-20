@@ -1,7 +1,7 @@
 ---
 title: Cannot Type in Script Editor
 description: Resolves an input bug in Isaeva where typing inside the script editor does not register text.
-category: wont-open
+category: other
 appliesTo: All versions
 verifiedOn: 2026-12-05
 ---
@@ -27,4 +27,4 @@ Windows Defender, third-party antivirus software, or Windows Smart App Control i
    **Verification:** You can type and paste Lua scripts normally inside the editor.
 
 ### Still not working?
-Install/repair all required runtimes (see **Missing Runtimes and Antivirus Exclusions**) or open a ticket in `#tickets` with a screenshot/video.
+Install/repair all required runtimes (see [Missing runtimes and antivirus exclusions](/isaeva/missing-runtimes-and-antivirus-exclusions/)) or open a ticket in `#tickets` with a screenshot/video.
