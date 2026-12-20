@@ -179,13 +179,12 @@ const { product, variant = 'tile' } = Astro.props;
 	.sub {
 		grid-area: sub;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0 0.5rem;
 		min-inline-size: 0;
 	}
 	.sub .it-meta {
-		overflow: hidden;
-		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 	.sub :global(.it-status) {

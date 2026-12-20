@@ -526,3 +526,16 @@ main > .content-panel:last-child > .sl-container {
 	flex-direction: column;
 	inline-size: 100%;
 }
+
+/* The search field shows focus with its own border; the global ring would double it. */
+#starlight__search input:focus-visible {
+	outline: none;
+}
+.pagination-links .link-title {
+	text-wrap: balance;
+}
+@media (pointer: coarse) {
+	.it-action {
+		min-block-size: 2.75rem;
+	}
+}

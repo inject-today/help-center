@@ -201,14 +201,26 @@ const product = productForId(Astro.locals.starlightRoute.id);
 
 	/* One section per page is enough to show where the match is, and keeps the
 	   list short. The rest are hidden, so Tab and the arrows skip them too. */
-	:global(#starlight__search .pagefind-ui__result-nested ~ .pagefind-ui__result-nested) {
+	/* The page's own title (#_top) only repeats the result's title, so the one
+	   shown is the first real section. */
+	:global(#starlight__search .pagefind-ui__result-nested) {
 		display: none;
 	}
-	/* That one is now the last: round its corners and end its tree line. */
-	:global(#starlight__search .pagefind-ui__result-nested:first-of-type) {
+	:global(
+		#starlight__search
+			.pagefind-ui__result-nested:not(:has(a[href$='#_top'])):not(
+				.pagefind-ui__result-nested:not(:has(a[href$='#_top'])) ~ *
+			)
+	) {
+		display: block;
 		border-radius: 0 0 var(--sl-search-corners) var(--sl-search-corners);
 	}
-	:global(#starlight__search .pagefind-ui__result-nested:first-of-type::before) {
+	:global(
+		#starlight__search
+			.pagefind-ui__result-nested:not(:has(a[href$='#_top'])):not(
+				.pagefind-ui__result-nested:not(:has(a[href$='#_top'])) ~ *
+			)::before
+	) {
 		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
 		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E");
 	}

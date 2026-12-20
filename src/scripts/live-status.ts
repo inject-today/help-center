@@ -28,8 +28,9 @@ let unreachable = false;
 
 /** Whether what an element shows may be out of date, from when it was checked (data-checked). */
 function staleness(element: HTMLElement): Staleness | undefined {
-	if (unreachable) return 'unreachable';
-	return Date.now() - Date.parse(element.dataset.checked ?? '') > STALE_AFTER ? 'old' : undefined;
+	// Recent enough is fine even if this refresh failed; only old data gets a warning.
+	if (Date.now() - Date.parse(element.dataset.checked ?? '') <= STALE_AFTER) return undefined;
+	return unreachable ? 'unreachable' : 'old';
 }
 
 function markStale(element: HTMLElement, stale: Staleness | undefined) {
