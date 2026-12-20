@@ -79,6 +79,18 @@ function splitVerification(tree) {
 	});
 }
 
+// In a "tight" list (no blank lines between steps) paragraphs render without
+// <p> tags, which would drop the .verify class; a step that has a check is
+// rendered as a loose list instead.
+function loosenChecked(tree) {
+	walk(tree, [], (node, ancestors) => {
+		if (node.type !== 'paragraph' || !node.data?.hProperties?.className?.includes('verify')) return;
+		for (const ancestor of ancestors) {
+			if (ancestor.type === 'list' || ancestor.type === 'listItem') ancestor.spread = true;
+		}
+	});
+}
+
 function realArrows(tree) {
 	walk(tree, [], (node, ancestors) => {
 		if (node.type !== 'text') return;
@@ -91,6 +103,7 @@ function realArrows(tree) {
 export function tidyGuide(tree) {
 	liftHeadings(tree);
 	splitVerification(tree);
+	loosenChecked(tree);
 	realArrows(tree);
 }
 
