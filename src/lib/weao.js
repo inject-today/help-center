@@ -30,7 +30,7 @@ export const WEAO_URL = 'https://weao.gg';
 /**
  * Why a status shown in the browser may no longer be true: /api/status didn't
  * answer, or what it had was old.
- * @typedef {'unreachable' | 'old'} Staleness
+ * @typedef {'checking' | 'unreachable' | 'old'} Staleness
  */
 
 /** @type {Record<State, string>} */
@@ -196,6 +196,8 @@ function noticeSummary(status, name) {
 
 /** @type {Record<Staleness, string>} */
 const STALE_REASON = {
+	// The page's own copy is old and the live check hasn't answered yet.
+	checking: 'Showing the last known status while we check.',
 	unreachable: "We couldn't reach WEAO just now.",
 	// The Worker only hands out an old answer when WEAO stopped answering it.
 	old: "WEAO hasn't answered in a while.",

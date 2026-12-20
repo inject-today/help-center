@@ -230,8 +230,11 @@ site-search button[data-open-modal] {
 .sl-markdown-content .step-lead > strong:first-child + br {
 	display: none;
 }
-.sl-markdown-content code.nowrap {
-	white-space: nowrap;
+/* Not on the narrowest phones, where a long path has to be allowed to wrap. */
+@media (min-width: 24rem) {
+	.sl-markdown-content code.nowrap {
+		white-space: nowrap;
+	}
 }
 .sl-markdown-content code {
 	-webkit-box-decoration-break: clone;
@@ -582,5 +585,22 @@ main > .content-panel:last-child > .sl-container {
 @media (prefers-reduced-motion: reduce) {
 	.sidebar-content .caret {
 		transition: none;
+	}
+}
+
+/* Thumb-sized on touch screens, without changing how they look. */
+@media (pointer: coarse) {
+	.board .source {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		margin-block: -0.75rem;
+	}
+	.segmented :is(button, span) {
+		min-block-size: 2.75rem;
+	}
+	.header .wordmark {
+		padding-block: 0.8125rem;
+		margin-block: -0.8125rem;
 	}
 }

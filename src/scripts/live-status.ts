@@ -25,11 +25,13 @@ const panels = document.querySelectorAll<HTMLElement>('[data-status-panel]');
 const boards = document.querySelectorAll<HTMLElement>('[data-status-board]');
 
 let unreachable = false;
+let checking = true;
 
 /** Whether what an element shows may be out of date, from when it was checked (data-checked). */
 function staleness(element: HTMLElement): Staleness | undefined {
 	// Recent enough is fine even if this refresh failed; only old data gets a warning.
 	if (Date.now() - Date.parse(element.dataset.checked ?? '') <= STALE_AFTER) return undefined;
+	if (checking) return 'checking';
 	return unreachable ? 'unreachable' : 'old';
 }
 
@@ -179,9 +181,11 @@ if (badges.length > 0 || panels.length > 0 || boards.length > 0) {
 				typeof data.checked === 'string' && !Number.isNaN(Date.parse(data.checked))
 					? data.checked
 					: new Date().toISOString();
+			checking = false;
 			update(data.products, data.roblox ?? {}, checked);
 		})
 		.catch(() => {
+			checking = false;
 			unreachable = true;
 			draw(true);
 		});

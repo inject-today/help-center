@@ -16,7 +16,12 @@ const groups = await guidesByCategory(product);
 const total = groups.reduce((sum, group) => sum + group.guides.length, 0);
 const screenshot = screenshotFor(product);
 // "All versions" is what nearly every guide says, so it tells the reader nothing.
-const showApplies = (value?: string) => Boolean(value) && value !== 'All versions';
+// Nor does "macOS" on a product that only runs on Mac.
+const onlyPlatform = product.platforms.length === 1 ? product.platforms[0].toLowerCase() : undefined;
+const showApplies = (value?: string) =>
+	Boolean(value) &&
+	value !== 'All versions' &&
+	value!.toLowerCase().replace(/^macos$/, 'mac') !== onlyPlatform;
 ---
 
 <div class="hub not-content">

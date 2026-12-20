@@ -97,6 +97,15 @@ const product = productForId(Astro.locals.starlightRoute.id);
 			const message = results.querySelector('.pagefind-ui__message');
 			// So screen readers hear "Searching…" and how many results there are.
 			announce(message?.textContent?.trim() ?? '');
+			// Pagefind starts a section's snippet with the section's own heading
+			// ("Cause. Your ISP…") right under that heading; drop the echo.
+			for (const nested of results.querySelectorAll('.pagefind-ui__result-nested')) {
+				const heading = nested.querySelector('.pagefind-ui__result-link')?.textContent?.trim();
+				const first = nested.querySelector('.pagefind-ui__result-excerpt')?.firstChild;
+				if (!heading || first?.nodeType !== Node.TEXT_NODE) continue;
+				const echo = `${heading}. `;
+				if (first.textContent?.startsWith(echo)) first.textContent = first.textContent.slice(echo.length);
+			}
 			const list = results.querySelector('.pagefind-ui__results');
 			if (message && !list) {
 				// Searching, so whatever changed is being looked up now.
