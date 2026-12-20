@@ -5,21 +5,22 @@
 import ProductIcon from './ProductIcon.astro';
 import StatusBadge from './StatusBadge.astro';
 import { productHref, products } from '../lib/products';
-import { getRobloxUpdates, getStatuses } from '../lib/status';
-import { ROBLOX_PLATFORMS, WEAO_URL, shortDate, tally } from '../lib/weao.js';
+import { checkedAt, getRobloxUpdates, getStatuses } from '../lib/status';
+import { ROBLOX_PLATFORMS, WEAO_URL, shortDate, tally, tallyLine } from '../lib/weao.js';
 
-/** Products listed by name; any beyond this are summed up as "+N more". */
-const MAX_ROWS = 4;
+/** Products listed by name until "Show N more" is pressed. */
+const MAX_ROWS = 3;
 
 const statuses = await getStatuses();
 const roblox = await getRobloxUpdates();
-const { total, updated, mixed, outdated, waiting } = tally(statuses);
-const shown = waiting.slice(0, MAX_ROWS);
+const counts = tally(statuses);
+const { total, updated, mixed, outdated, waiting } = counts;
+const hasRoblox = Object.keys(roblox).length > 0;
 // Every product gets a row, so the live status can show any of them. The ones
-// listed now come first, in order; the rest wait hidden.
+// that aren't updated come first, most urgent first; the rest wait hidden.
 const rows = [
-	...shown.map((slug) => products.find((p) => p.slug === slug)!),
-	...products.filter((p) => !shown.includes(p.slug)),
+	...waiting.map((slug) => products.find((p) => p.slug === slug)!),
+	...products.filter((p) => !waiting.includes(p.slug)),
 ];
 ---
 
@@ -28,36 +29,49 @@ const rows = [
 	aria-labelledby="board-heading"
 	data-status-board
 	data-max={MAX_ROWS}
+	data-checked={checkedAt}
+	data-has-more={waiting.length > MAX_ROWS ? '' : undefined}
+	data-has-details={waiting.length > 0 || hasRoblox ? '' : undefined}
 	hidden={total === 0}
 >
 	<div class="head">
-		<h2 id="board-heading">Right now</h2>
+		<h2 id="board-heading" data-board-title>Right now</h2>
 		<a class="source it-meta" href={WEAO_URL} target="_blank" rel="noopener noreferrer nofollow">
-			Status from WEAO
+			<span class="source-lead">Status from</span> WEAO · checked <time data-ago datetime={checkedAt}
+				>{shortDate(checkedAt)}</time
+			>
 		</a>
 	</div>
 
 	<p class="tally">
 		<strong data-count="updated">{updated}</strong>
-		<span>of <span data-count="total">{total}</span> updated for the latest Roblox</span>
+		<span>of <span data-count="total">{total}</span> <span data-claim>updated for the latest Roblox</span></span>
 	</p>
 	<div class="meter" aria-hidden="true">
 		<span data-segment="updated" style={`flex-grow: ${updated}`} hidden={!updated}></span>
 		<span data-segment="mixed" style={`flex-grow: ${mixed}`} hidden={!mixed}></span>
 		<span data-segment="outdated" style={`flex-grow: ${outdated}`} hidden={!outdated}></span>
 	</div>
+	<p class="breakdown it-meta" data-breakdown>{tallyLine(counts)}</p>
 
-	<ul class="waiting" role="list" aria-label="Not updated yet" data-rows>
+	<ul class="waiting" id="board-rows" role="list" aria-label="Not updated yet" data-rows>
 		{
-			rows.map((product) => (
-				<li data-board-row={product.slug} hidden={!shown.includes(product.slug)}>
-					<a href={productHref(product)}>
-						<ProductIcon product={product} size={30} />
-						<span class="name">{product.name}</span>
-						<StatusBadge slug={product.slug} />
-					</a>
-				</li>
-			))
+			rows.map((product) => {
+				const index = waiting.indexOf(product.slug);
+				return (
+					<li
+						data-board-row={product.slug}
+						data-extra={index >= MAX_ROWS ? '' : undefined}
+						hidden={index < 0}
+					>
+						<a href={productHref(product)}>
+							<ProductIcon product={product} size={30} />
+							<span class="name">{product.name}</span>
+							<StatusBadge slug={product.slug} />
+						</a>
+					</li>
+				);
+			})
 		}
 	</ul>
 	<p class="all-clear" data-all-clear hidden={waiting.length > 0}>
@@ -65,11 +79,29 @@ const rows = [
 			<span class="it-status-dot" aria-hidden="true"></span>Everything is updated
 		</span>
 	</p>
-	<a class="more it-meta" href="#all-heading" data-more hidden={waiting.length <= MAX_ROWS}>
-		+<span data-more-count>{Math.max(0, waiting.length - MAX_ROWS)}</span> more
-	</a>
+	{
+		/* Shows the rest in place and at once: it's a list, not a reveal. Below
+		   60rem the board sits under the finder and only shows the counts, so
+		   there the same button shows the products and Roblox's dates. */
+	}
+	<button
+		class="more it-meta"
+		type="button"
+		aria-expanded="false"
+		aria-controls="board-rows board-roblox"
+		data-more
+	>
+		<span class="wide-only">
+			<span class="when-closed">Show <span data-more-count>{Math.max(0, waiting.length - MAX_ROWS)}</span> more</span>
+			<span class="when-open">Show less</span>
+		</span>
+		<span class="narrow-only">
+			<span class="when-closed">Show details</span>
+			<span class="when-open">Hide details</span>
+		</span>
+	</button>
 
-	<div class="roblox" data-roblox hidden={Object.keys(roblox).length === 0}>
+	<div class="roblox" id="board-roblox" data-roblox hidden={!hasRoblox}>
 		<p class="it-meta">Roblox last updated</p>
 		<dl>
 			{
@@ -85,6 +117,17 @@ const rows = [
 		</dl>
 	</div>
 </section>
+
+<script>
+	for (const board of document.querySelectorAll<HTMLElement>('[data-status-board]')) {
+		const button = board.querySelector<HTMLButtonElement>('[data-more]')!;
+		button.addEventListener('click', () => {
+			const open = button.getAttribute('aria-expanded') !== 'true';
+			button.setAttribute('aria-expanded', String(open));
+			board.toggleAttribute('data-expanded', open);
+		});
+	}
+</script>
 
 <style>
 	.board {
@@ -157,6 +200,10 @@ const rows = [
 	[data-segment='outdated'] {
 		background: var(--it-bad);
 	}
+	/* The meter in words, so it isn't color alone. */
+	.breakdown {
+		margin: -0.5rem 0 0;
+	}
 
 	ul {
 		display: flex;
@@ -202,11 +249,32 @@ const rows = [
 	.all-clear .it-status {
 		font-size: var(--sl-text-sm);
 	}
+	/* Collapsed, it names the first few products that aren't updated. */
+	.board:not([data-expanded]) [data-extra] {
+		display: none;
+	}
 	.more {
+		display: none;
 		align-self: flex-start;
-		margin-top: -0.5rem;
-		text-decoration: none;
+		/* A hit area taller than the text, without the space it would take. */
+		margin-block: -1.125rem -0.625rem;
+		padding: 0.625rem 0;
+		border: 0;
+		background: none;
+		line-height: inherit;
+		text-align: start;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
 		transition: color 150ms ease;
+	}
+	.more:focus-visible {
+		outline: 2px solid var(--sl-color-white);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
+	}
+	.more[aria-expanded='true'] .when-closed,
+	.more:not([aria-expanded='true']) .when-open {
+		display: none;
 	}
 
 	.roblox {
@@ -238,6 +306,38 @@ const rows = [
 		font-size: 0.75rem;
 		font-variant-numeric: tabular-nums;
 		color: var(--sl-color-gray-1);
+	}
+
+	@media (min-width: 60rem) {
+		.board[data-has-more] .more {
+			display: block;
+		}
+		.narrow-only {
+			display: none;
+		}
+	}
+	/* Under the finder: the counts, and the rest behind "Show details". */
+	@media (max-width: 59.99rem) {
+		.board {
+			gap: 0.875rem;
+		}
+		.board:not([data-expanded]) :is(.waiting, .all-clear, .roblox) {
+			display: none;
+		}
+		.board[data-has-details] .more {
+			display: block;
+			order: 1;
+			margin-block: -0.625rem;
+		}
+		.wide-only {
+			display: none;
+		}
+	}
+	/* Keeps the source on the heading's line on a phone. */
+	@media (max-width: 30rem) {
+		.source-lead {
+			display: none;
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {

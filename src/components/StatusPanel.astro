@@ -2,29 +2,56 @@
 // What a product's status means for someone who came here because it won't
 // work: is it them, or is it waiting on an update? Hidden when WEAO doesn't
 // list the product. The browser refreshes it from /api/status.
-import { getStatuses } from '../lib/status';
-import { statusPanelHtml } from '../lib/weao.js';
-import type { Product } from '../lib/products';
+//
+// The notice variant is the slim one above a guide: a sentence and a link to
+// the product, shown only while the product isn't fully updated.
+import { checkedAt, getStatuses } from '../lib/status';
+import { statusNoticeHtml, statusPanelHtml } from '../lib/weao.js';
+import { productHref, type Product } from '../lib/products';
 
 interface Props {
 	product: Product;
+	variant?: 'panel' | 'notice';
 }
 
-const { product } = Astro.props;
+const { product, variant = 'panel' } = Astro.props;
 const status = (await getStatuses())[product.slug];
+const href = productHref(product);
+// Shared by both variants. data-status is what the browser rewords as the
+// "last known" status when it can't reach /api/status.
+const data = {
+	'data-status-panel': product.slug,
+	'data-name': product.name,
+	'data-state': status?.state,
+	'data-status': status && JSON.stringify(status),
+	'data-checked': checkedAt,
+	'data-pagefind-ignore': '',
+};
 ---
 
-<section
-	class="status-panel"
-	aria-labelledby="status-heading"
-	data-status-panel={product.slug}
-	data-pagefind-ignore
-	data-name={product.name}
-	hidden={!status}
->
-	<h2 id="status-heading" class="sr-only">Status</h2>
-	<div data-status-body set:html={status ? statusPanelHtml(status, product.name) : ''} />
-</section>
+{
+	variant === 'notice' ? (
+		<aside
+			class="status-notice"
+			aria-label={`${product.name} status`}
+			data-variant="notice"
+			data-only-problems
+			data-href={href}
+			hidden={!status || status.state === 'updated'}
+			{...data}
+		>
+			<div data-status-body set:html={status ? statusNoticeHtml(status, product.name, href) : ''} />
+		</aside>
+	) : (
+		<section class="status-panel" aria-labelledby="status-heading" hidden={!status} {...data}>
+			<h2 id="status-heading" class="sr-only">Status</h2>
+			<div
+				data-status-body
+				set:html={status ? statusPanelHtml(status, product.name, { checked: checkedAt }) : ''}
+			/>
+		</section>
+	)
+}
 
 <script>
 	import '../scripts/live-status';
@@ -104,6 +131,61 @@ const status = (await getStatuses())[product.slug];
 		.status-panel :global(.status-listings .it-meta) {
 			grid-column: 1 / -1;
 			margin-top: -0.25rem;
+		}
+	}
+
+	/* Notice: a tinted strip in the status's color, lighter than the panel so
+	   it doesn't compete with the guide it sits above. */
+	.status-notice {
+		--tone: var(--it-warn);
+		display: flex;
+		gap: 0.625rem;
+		margin-bottom: 1rem;
+		padding: 0.625rem 0.875rem;
+		border-radius: var(--it-radius-sm);
+		background: color-mix(in oklab, var(--tone) 7%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 22%, transparent);
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+		color: var(--sl-color-gray-1);
+	}
+	.status-notice[data-state='outdated'] {
+		--tone: var(--it-bad);
+	}
+	.status-notice[hidden] {
+		display: none;
+	}
+	/* The badge's dot, on the first line of text. */
+	.status-notice::before {
+		content: '';
+		flex-shrink: 0;
+		inline-size: 0.4375rem;
+		block-size: 0.4375rem;
+		margin-top: 0.55em;
+		border-radius: 50%;
+		background: var(--tone);
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--tone) 20%, transparent);
+	}
+	.status-notice[data-stale]::before {
+		background: transparent;
+		box-shadow: inset 0 0 0 1.5px var(--tone);
+	}
+	.status-notice :global(p) {
+		margin: 0;
+		text-wrap: pretty;
+	}
+	.status-notice :global(a) {
+		color: var(--sl-color-white);
+		font-weight: 550;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--sl-color-white) 35%, transparent);
+		text-underline-offset: 0.2em;
+		white-space: nowrap;
+		transition: text-decoration-color 150ms ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.status-notice :global(a:hover) {
+			text-decoration-color: currentColor;
 		}
 	}
 </style>

@@ -4,7 +4,14 @@
 import { products } from './products';
 import { WEAO_API, WEAO_VERSIONS_API, robloxUpdates, summarize, type Status } from './weao.js';
 
-export type { State, Status } from './weao.js';
+export type { Staleness, State, Status } from './weao.js';
+
+/**
+ * When this build asked WEAO, as an ISO date (near enough: the build's start).
+ * Pages carry it as data-checked, so the browser can say how old the status
+ * is when it can't get a newer one.
+ */
+export const checkedAt = new Date().toISOString();
 
 let statuses: Promise<Record<string, Status>> | undefined;
 let roblox: Promise<Record<string, string>> | undefined;

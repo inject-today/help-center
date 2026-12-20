@@ -55,6 +55,14 @@ const { label, options } = Astro.props;
 		};
 		placeNow();
 		new ResizeObserver(placeNow).observe(group);
+
+		// Set from code, such as search widening itself when it finds nothing:
+		// it jumps too, since nobody clicked, and sends no segmentchange.
+		group.addEventListener('segmentset', (event) => {
+			const value = (event as CustomEvent<string>).detail;
+			for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.value === value));
+			placeNow();
+		});
 	}
 </script>
 
