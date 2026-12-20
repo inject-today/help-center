@@ -18,7 +18,7 @@ Stale attach state in the current Roblox session, unstable network state, or cor
    **Verification:** Scripts execute without crashing the Roblox client.
 
 2. **Reinstall Xeno Cleanly**  
-   - If crashes continue across multiple scripts, delete your Xeno folder, download a fresh copy from the [official Xeno website](https://xeno.onl/), and re-extract.  
+   - If crashes continue across multiple scripts, delete your Xeno folder, download a fresh copy from the [official Xeno website](https://www.xeno.onl/home), and re-extract.  
    **Verification:** A fresh Xeno installation attaches and executes cleanly.
 
 ### Still not working?

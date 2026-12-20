@@ -24,4 +24,4 @@ While Xeno normally runs without disabling antivirus, Windows Security or Smart 
    **Verification:** Windows allows Xeno to launch without a Smart App Control block.
 
 ### Still not working?
-Delete the Xeno folder, turn Real-time protection off temporarily, and extract a fresh download from the [official Xeno website](https://xeno.onl/).
+Delete the Xeno folder, turn Real-time protection off temporarily, and extract a fresh download from the [official Xeno website](https://www.xeno.onl/home).
