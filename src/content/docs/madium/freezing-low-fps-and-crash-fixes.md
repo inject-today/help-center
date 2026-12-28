@@ -40,6 +40,10 @@ CPU limiter throttling, missing runtime dependencies, Windows Exploit Protection
    - Disable **Control Flow Guard (CFG)** and **Data Execution Prevention (DEP)**, then **restart your PC**.  
    **Verification:** Crash rate drops after reboot.
 
+:::caution
+To turn these protections back on later, open **Windows Security -> App & browser control -> Exploit protection settings**, set **Control flow guard (CFG)** and **Data Execution Prevention (DEP)** back to **Use default (On)** (or uncheck **Override system settings** under **Program settings**), then restart your PC.
+:::
+
 6. **Clear Madium `Workspace` and `Bin` Folders**  
    - Close Madium and end `Loader.exe` in Task Manager (`Ctrl + Shift + Esc`) if locked.  
    - Press `Win + R`, open `%appdata%\Madium`, and delete the `Workspace` and `Bin` folders.  
