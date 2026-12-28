@@ -19,7 +19,7 @@ Initial setup requires downloading the installer package from the official porta
    - Open **Windows Security** then **Virus & threat protection** then **Manage settings** (under Virus & threat protection settings).  
    - Scroll down to **Exclusions** and click **Add or remove exclusions**.  
    - Click **Add an exclusion** then select **Folder** then choose the folder you just created (`C:\SynapseZ`).  
-   - *(Optional)* Temporarily toggle **Real-time protection** to **Off** while downloading to prevent browser download blocks.  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** The `C:\SynapseZ` folder appears in your Windows Defender exclusion list.
 
 2. **Download the Official Installer**  
@@ -39,10 +39,6 @@ Initial setup requires downloading the installer package from the official porta
    - When the client opens, locate the key entry prompt/box.  
    - Paste your purchased license key into the field and click **Redeem** (or **Activate** / **Submit**).  
    **Verification:** The client validates your key, completes any initial dependency setups, and loads the main interface.
-
-5. **Re-enable Real-Time Protection**  
-   - Return to **Windows Security** then **Virus & threat protection** and toggle **Real-time protection** back to **On**.  
-   **Verification:** Real-time protection is active, but your excluded folder remains untouched by scans.
 
 ### Still not working?
 - **Installer closes immediately:** Windows virtualization security (Core Isolation / Hyper-V) is blocking the driver. Check the **Installer Closes Instantly** guide to disable Memory Integrity and Hyper-V.
