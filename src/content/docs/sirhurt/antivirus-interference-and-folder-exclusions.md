@@ -18,8 +18,8 @@ Because SirHurt injects into the Roblox process, several antivirus engines flag 
    - Click **Add an exclusion** -> **Folder** -> select the extracted SirHurt directory (e.g., on your Desktop).  
    **Verification:** Your SirHurt folder appears in the exclusions list.
 
-2. **Temporarily Disable Active Antivirus (If Testing Further)**  
-   - If a third-party antivirus is installed or injection still stalls, temporarily disable Real-time protection while using SirHurt and restore any quarantined files from **Protection history**.  
+2. **Re-extract Into the Excluded Folder**  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** All SirHurt files remain intact in the folder and injection proceeds cleanly.
 
 ### Still not working?
