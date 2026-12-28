@@ -22,5 +22,9 @@ Windows Defender real-time scanning quarantines Matcha binaries as false positiv
    *(Warning: On Windows 11, Smart App Control cannot be turned back on without resetting/reinstalling Windows.)*  
    **Verification:** Windows no longer blocks Matcha on startup.
 
+:::caution
+Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+:::
+
 ### Still not working?
-Temporarily turn off **Real-time protection** while extracting a fresh download from `#download` into your excluded folder.
+Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.
