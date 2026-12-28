@@ -25,7 +25,12 @@ Free enterprise certificates expire or get revoked/blacklisted by Apple (note: K
 
 3. **If All Certs Are Revoked or Your Device Is Blacklisted**  
    - **PC Sideloading (Reliable):** Install [iTunes](https://www.apple.com/ca/itunes/) (Windows), then sideload the Delta IPA via [Sideloadly](https://sideloadly.io/) or [SideStore](https://sidestore.io/) (refresh every 7 days on a free Apple ID).  
-   - **Private Certificate:** Purchase a 1-year private cert from [muacert.com](https://muacert.com/) (~$4/yr).  
+   - **Private Certificate:** Purchase a 1-year private cert from [muacert.com](https://muacert.com/) (~$4/yr).
+
+     :::caution
+     Third-party certificate sellers can be revoked by Apple without a refund.
+     :::
+
    - **Blacklist Cache Removal (Advanced):** [Lara](https://github.com/rooootdev/lara) (iOS 17.0-26.0.x, excluding M5 & A19) or [Omega](https://github.com/jailbreakdotparty/Omega) (PC required), or factory reset without restoring a normal backup.  
    **Verification:** Delta launches without `"Integrity cannot be verified"` or instant crashes.
 
