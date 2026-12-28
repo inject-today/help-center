@@ -14,8 +14,13 @@ Windows Defender, third-party antivirus software, or Windows Smart App Control i
 
 ### Fix
 1. **Disable Antivirus & Smart App Control Temporarily**  
-   - Open **Windows Security** -> **Virus & threat protection** -> **Manage settings** and toggle **Real-time protection** to **Off** (or ensure your Isaeva folder is excluded).  
-   - Open **Windows Security** -> **App & browser control** -> **Smart App Control settings** and set it to **Off**.  
+   - Add your Isaeva folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Open **Windows Security** -> **App & browser control** -> **Smart App Control settings** and set it to **Off**.
+
+   :::caution
+   Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+   :::
+
    **Verification:** Neither Defender nor Smart App Control is blocking Isaeva's UI components.
 
 2. **Run Repair Files in Isaeva Settings**  
