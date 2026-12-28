@@ -18,10 +18,9 @@ Madius requires a modern CPU supporting the `x86-64-v3` (or `x86-64-v4`) instruc
    - **RAM:** **8 GB or more** on Windows 10 / Windows 11.  
    **Verification:** Your system meets the `x86-64-v3` and 8 GB RAM minimums.
 
-2. **Download & Purchase Only From Official Links**  
+2. **Download Only From Official Links**  
    - **Official Website:** [https://madius.dev/](https://madius.dev/) *(sole official domain—avoid any mirrors)*  
-   - **Installer Download:** [https://madius.dev/api/download/installer](https://madius.dev/api/download/installer)  
-   - **Purchase Key:** [https://wyv.gg/product/madius](https://wyv.gg/product/madius)  
+   - **Installer Download:** [https://madius.dev/api/download/installer](https://madius.dev/api/download/installer) *(Madius's official download gate goes through `work.ink`)*  
    - **Luau API Docs:** [https://madius.dev/docs](https://madius.dev/docs)  
    - **Official Discord:** [https://discord.gg/olemad](https://discord.gg/olemad)  
    **Verification:** You have the official installer from `madius.dev`.
