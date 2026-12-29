@@ -20,7 +20,7 @@ Another application with a kernel-level driver is actively running and conflicti
 **Verification:** You have identified which conflicting software is present.
 2. For **Riot Vanguard**: Right-click the Vanguard icon in your system tray and select **Exit Vanguard**. Restart your PC.
 For **FACEIT Anti-Cheat**: Open the FACEIT client, navigate to settings, and disable the anti-cheat. Restart your PC.
-For **Kaspersky**: Temporarily disable Kaspersky protection or uninstall it.
+For **Kaspersky** (or other antivirus): Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.
 For **Delta Force**: Uninstall the game or its anti-cheat component, then restart your PC.
 **Verification:** The conflicting software's driver is no longer loaded (verify by checking the system tray and Task Manager for related processes).
 3. Relaunch Potassium after the restart.
