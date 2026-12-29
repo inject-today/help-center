@@ -13,8 +13,8 @@ Roblox displays a **black screen** on launch, crashes immediately when Velocity 
 Antivirus deletion of the injector DLL, Windows Fullscreen Optimizations conflicting with rendering hooks, corrupted Roblox client files, or damaged Windows system files.
 
 ### Fix
-1. **Disable Antivirus & Exclude the Velocity Folder**  
-   - Add your entire Velocity directory to Windows Security exclusions (this is the #1 cause of injection crashes, as Defender deletes the injector DLL).  
+1. **Exclude the Velocity Folder in Windows Security**  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** No files are quarantined when Velocity injects.
 
 2. **Disable Fullscreen Optimizations (Fixes Inject Crashes & Black Screen)**  
@@ -41,6 +41,10 @@ Antivirus deletion of the injector DLL, Windows Fullscreen Optimizations conflic
 
 5. **Last Resort — Control Flow Guard (Not Recommended)**  
    Only if every step above fails: search Start for **Exploit protection**, set **Control flow guard (CFG)** to **Off by default**, and restart. *(This lowers system exploit protection, so revert it if it does not help.)*
+
+:::caution
+Disabling Control Flow Guard lowers system-wide exploit protection. To turn it back on, go to **Windows Security -> App & browser control -> Exploit protection settings**, set **Control flow guard (CFG)** back to **"Use default (On)"**, and restart your PC.
+:::
 
 ### Still not working?
 Open a support ticket on the [Velocity Support Panel](https://getvelocity.llc/panel) and attach your `sfc /scannow` scan results.
