@@ -13,9 +13,8 @@ Windows Defender quarantines a Xeno component, or Windows Smart App Control bloc
 While Xeno normally runs without disabling antivirus, Windows Security or Smart App Control can occasionally trigger heuristic false positives or block unsigned binaries.
 
 ### Fix
-1. **Check Real-Time Protection (If Files Are Flagged)**  
-   - Open **Windows Security** -> **Virus & threat protection** -> **Manage settings**.  
-   - Temporarily toggle **Real-time protection** to **Off** (or add your Xeno folder under **Exclusions**).  
+1. **Add Folder Exclusion (If Files Are Flagged)**  
+   Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** Xeno files are no longer quarantined.
 
 2. **Disable Smart App Control (If Blocked by Windows)**  
@@ -23,5 +22,9 @@ While Xeno normally runs without disabling antivirus, Windows Security or Smart 
    - Click **Off** to disable it, then reinstall Xeno if required.  
    **Verification:** Windows allows Xeno to launch without a Smart App Control block.
 
+:::caution
+Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+:::
+
 ### Still not working?
-Delete the Xeno folder, turn Real-time protection off temporarily, and extract a fresh download from [https://xeno.onl/](https://xeno.onl/).
+Delete the Xeno folder. Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it from [https://xeno.onl/](https://xeno.onl/).
