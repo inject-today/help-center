@@ -31,5 +31,9 @@ Windows Exploit Protection's **Control Flow Guard (CFG)** blocks the modified ex
 6. Click **Apply**, then **restart your computer** for the policy to take effect.  
    **Verification:** After rebooting, patched Roblox launches normally through Madium.
 
+:::caution
+To turn Control Flow Guard (CFG) back on later, go to **Windows Security -> App & browser control -> Exploit protection settings -> Program settings**, select the Roblox executable, uncheck **Override system settings** (or set **Control flow guard (CFG)** back to **On**), and restart your PC.
+:::
+
 ### Still not working?
 Also disable **DEP (Data Execution Prevention)** under the same Exploit Protection settings (see the **Freezing, Low FPS, and Crash Fixes** guide).
