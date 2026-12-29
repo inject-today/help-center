@@ -14,7 +14,8 @@ Background software or antivirus interferes with HWID generation, your Windows c
 
 ### Fix
 1. **"Free Key Is Locked to a Different Device"**  
-   - Disable background hooking software and antivirus tools that interfere with Velocity's HWID check, then try again.  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Close any background hooking software that interferes with Velocity's HWID check, then try again.  
    **Verification:** Velocity validates your free key on the current device.
 
 2. **"Timestamp Error"**  
