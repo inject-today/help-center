@@ -1,27 +1,26 @@
 ---
 title: Downloading Xeno and Bypassing Blocked Sites
-description: Walks through downloading Xeno from xeno.onl/method and resolving ISP or regional blocks with WARP or a web proxy.
+description: Walks through downloading Xeno from www.xeno.onl and resolving ISP or regional blocks with Cloudflare WARP.
 category: getting-started
 appliesTo: All versions
 verifiedOn: 2026-12-04
 ---
 
 ### Symptom
-You cannot access `xeno.onl` or `xeno.now`, or the download page fails to progress to the Xeno download.
+You cannot access `www.xeno.onl`, or the download page fails to progress to the Xeno download.
 
 ### Cause
-Your ISP or regional network is blocking Xeno's domains, or ad blockers/pop-ups are interfering with the download method steps.
+Your ISP or regional network is blocking Xeno's domain, or ad blockers/pop-ups are interfering with the download steps.
 
 ### Fix
-1. **Bypass Network Blocks (If `xeno.onl` / `xeno.now` Won't Load)**  
-   - Connect through [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/) (recommended), **or**  
-   - Access the site through a web proxy such as [Proxyium](https://proxyium.com/).  
-   **Verification:** [https://xeno.onl/](https://xeno.onl/) or [https://xeno.now/](https://xeno.now/) loads properly.
+1. **Bypass Network Blocks (If `www.xeno.onl` Won't Load)**  
+   - Connect through [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
+   **Verification:** [https://www.xeno.onl/](https://www.xeno.onl/) loads properly.
 
-2. **Complete the Download Method**  
-   - Follow the official [Xeno Download Tutorial](https://xeno.onl/tutorial) or visit [https://xeno.onl/method](https://xeno.onl/method).  
-   - Complete one method, close any pop-up ads, wait roughly **60 seconds** (depending on the chosen method), and download Xeno.  
+2. **Download from the Official Site**  
+   - Visit the official download site at [https://www.xeno.onl/](https://www.xeno.onl/).  
+   - Complete any required download steps, close any pop-up ads, wait roughly **60 seconds** if prompted, and download Xeno.  
    **Verification:** The Xeno archive finishes downloading cleanly.
 
 ### Still not working?
-Disable ad-blocking extensions temporarily on `xeno.onl/method` or test in an Incognito window.
+Disable ad-blocking extensions temporarily on `www.xeno.onl` or test in an Incognito window.
