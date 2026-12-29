@@ -1,6 +1,6 @@
 ---
 title: Downloading, Initial Setup, and Interface Basics
-description: Covers DX9WARE initial setup, purchasing, toggling the F1 menu, and enabling ESP and Aimbot properly.
+description: Covers DX9WARE initial setup, toggling the F1 menu, and enabling ESP and Aimbot properly.
 category: getting-started
 appliesTo: All versions
 verifiedOn: 2026-12-06
@@ -13,8 +13,8 @@ You are installing DX9WARE for the first time, or you injected successfully but 
 DX9WARE requires its initial setup steps to be completed before loading, uses <kbd>F1</kbd> as the default menu toggle, and requires **Team ESP** in Free-For-All games without standard Roblox teams.
 
 ### Fix
-1. **Purchase & Complete Initial Setup**  
-   - Purchase DX9WARE (`$15` lifetime) from the [official DX9WARE page](https://cultofintellect.com/dx9ware) or [dashboard.cultofintellect.com](https://dashboard.cultofintellect.com/).  
+1. **Complete Initial Setup**  
+   - Download and manage your DX9WARE account from [dashboard.cultofintellect.com](https://dashboard.cultofintellect.com/).  
    - Follow every step in the official [DX9WARE Initial Setup Guide](https://docs.cultofintellect.com/dx9ware/initial-setup) before launching.  
    **Verification:** Initial setup completes and DX9WARE injects cleanly.
 

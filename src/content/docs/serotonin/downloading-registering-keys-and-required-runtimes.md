@@ -20,7 +20,7 @@ Serotonin keys must be redeemed on the official dashboard, Discord accounts can 
    **Verification:** Your key is redeemed on the dashboard and the latest loader is downloaded.
 
 2. **Install Required Runtimes**  
-   - Install the [Visual C++ Redistributable All-in-One Package](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/).  
+   - Install the Visual C++ Redistributable from Microsoft's official [Latest supported Visual C++ Redistributable downloads](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) page (direct installers: [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe) / [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)).  
    - Install the [DirectX End-User Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=35) *(uncheck Bing Bar during setup)*.  
    - Restart your PC if prompted.  
    **Verification:** Both runtime packages install cleanly.

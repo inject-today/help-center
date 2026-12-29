@@ -25,13 +25,13 @@ Corrupted files inside `%localappdata%\Madium\bin`, outdated script files in `%l
    - Press <kbd>Win</kbd> + <kbd>R</kbd>, paste `%localappdata%\Madium\`, press Enter, and delete the `workspace` folder.  
    **Verification:** Relaunching Madium recreates a clean `workspace` and scripts load properly.
 
-3. **Full Clean Reset (`DeleteMadium.bat` + Clean Roblox Versions)**  
+3. **Full Clean Reset (Clean Madium + Clean Roblox Versions)**  
    If execution still fails:  
    - Close `Madium.exe`, `Loader.exe`, and `RobloxPlayerBeta.exe` in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>).  
    - Run the Madium **Uninstall** option from the installer (if present).  
    - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%\Roblox\Versions`, and delete all contents inside `Versions`.  
-   - Download [DeleteMadium.bat](https://gofile.io/d/ZcvzeJXi) and run it as administrator (it preserves your `Scripts` and `Config` folders while wiping corrupted Madium files).  
-   - Restart your PC, ensure Real-time protection is off or excluded, redownload Madium (accepting all prompts so it fetches the right Roblox version and Madium files), run the Bootstrapper as Administrator, and launch Roblox via the button at the top right next to **Run**.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%\Madium`, press Enter, and delete everything inside except `Scripts` and `Config` (or download `DeleteMadium.bat` from `#downloads` in the official Madium Discord).  
+   - Restart your PC. Add your Madium folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it (accepting all prompts so it fetches the right Roblox version and Madium files), run the Bootstrapper as Administrator, and launch Roblox via the button at the top right next to **Run**.  
    **Verification:** Madium downloads fresh client files, launches Roblox, and executes scripts cleanly.
 
 ### Still not working?

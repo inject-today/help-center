@@ -22,7 +22,7 @@ Low free RAM, background apps/overlays competing for memory, heavy in-game graph
 2. **Collect Crash Logs for Support**  
    - **iOS:** Open **Settings** -> search **Analytics & Improvements** -> **Analytics Data** -> locate the latest `roblox` crash file -> tap **Share**.  
    - **Android (Built-in):** Open [ZArchiver](https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver) and check the `Delta/crashes` folder.  
-   - **Android (LogFox):** Install [LogFox v2.0.6](https://github.com/F0x1d/LogFox/releases/tag/v2.0.6) (via Root, ADB, or Shizuku — [USB Debugging Guide](https://www.youtube.com/watch?v=XOaRBr8hOg4) · [Text Guide](https://rentry.co/delta-logs)).  
+   - **Android (LogFox):** Install [LogFox v2.0.6](https://github.com/F0x1d/LogFox/releases/tag/v2.0.6) (via Root, ADB, or Shizuku — [USB Debugging Guide](https://www.youtube.com/watch?v=XOaRBr8hOg4) · [Delta Docs](https://docs.deltaexploits.gg/)).  
    **Verification:** You have the crash log file ready to share in `#support`.
 
 ### Still not working?

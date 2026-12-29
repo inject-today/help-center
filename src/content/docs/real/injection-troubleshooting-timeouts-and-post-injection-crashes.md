@@ -18,8 +18,8 @@ Common triggers include running an unstable Windows Insider build, Windows Defen
    - If your PC is enrolled in an Insider preview channel, return to a stable Windows release—Insider builds alter system internals that Real does not support.  
    **Verification:** Windows is running a standard stable build.
 
-2. **Temporarily Disable Real-Time Protection & Clear Stuck Processes**  
-   - Open **Windows Security** -> **Virus & threat protection** -> **Manage settings** and toggle **Real-time protection** to **Off** for this repair. *(Re-enable it after Real opens and injects cleanly.)*  
+2. **Add Folder Exclusion & Clear Stuck Processes**  
+   - Add your Real folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    - Open **Task Manager** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>), search for `Real`, and click **End task** on every Real process to clear hung auth/updater sessions.  
    **Verification:** No Real processes are running and Defender won't block the repair.
 
@@ -42,7 +42,6 @@ Common triggers include running an unstable Windows Insider build, Windows Defen
 
 6. **Inject After Roblox Is Fully Loaded**  
    - Once your character is loaded into the game, return to Real and click **Inject**.  
-   - Re-enable Windows Defender Real-time protection afterward.  
    **Verification:** Real attaches without timeouts or post-injection crashes.
 
 ### Still not working?

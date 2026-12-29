@@ -20,16 +20,16 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.5",
-    "@astrojs/starlight": "0.43.3",
+    "@astrojs/starlight": "0.43.4",
     "@fontsource-variable/geist": "5.3.1",
     "@fontsource-variable/geist-mono": "5.3.1",
-    "astro": "7.5.0",
+    "astro": "7.5.3",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "playwright-core": "1.66.1",
     "starlight-links-validator": "0.27.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

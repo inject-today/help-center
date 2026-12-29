@@ -61,4 +61,12 @@ Windows virtualization-based security features (Core Isolation, Hyper-V, Device 
 4. Approve the UAC prompt if one appears. Restart your PC.
    **Verification:** After reboot, the Synapse Z installer runs successfully.
 
+:::caution
+To re-enable these security features once finished:
+- Re-enable **Core Isolation / Memory integrity** in **Windows Security -> Device security -> Core isolation details**.
+- Re-enable **VBS** via Registry (`EnableVirtualizationBasedSecurity` = `1`) or **Group Policy** if modified.
+- Re-enable **Hypervisor** via `bcdedit /set hypervisorlaunchtype auto` in an elevated Command Prompt.
+- Set **Control flow guard (CFG)** back to **Use default (On)** in **Windows Security -> App & browser control -> Exploit protection settings**, then restart your PC.
+:::
+
 Ensure no other kernel-level anti-cheat or security software is running (e.g., Riot Vanguard, FACEIT). These can conflict with the same system components Synapse Z requires. Disable or uninstall them and try again.

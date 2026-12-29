@@ -27,9 +27,8 @@ Active VPNs block `"checking key"` connections, ad blockers prevent key-system t
    - If the `502` error persists on the key system web page, switch browsers or enable [Cloudflare 1.1.1.1](https://one.one.one.one/) or [ProtonVPN](https://play.google.com/store/apps/details?id=ch.protonvpn.android&hl=en) only while that page loads, then turn the VPN back off before Delta checks your key (see step 1).  
    **Verification:** The key link caches and opens cleanly.
 
-3. **Reset HWID or Buy 30-Day Ad-Free Keys**  
+3. **Reset HWID**  
    - **Platoboost HWID Reset:** [Platoboost reset page](https://auth.platoboost.app/reset)  
-   - **Official 30-Day Keys (Android/iOS):** [Delta shop](https://shop.deltaexploits.gg/)  
    **Verification:** Your key activates on your current device.
 
 ### Still not working?

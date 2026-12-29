@@ -15,12 +15,10 @@ Windows Defender or a third-party antivirus is blocking Wave's startup process, 
 ### Fix
 1. **Before troubleshooting, test if it is a visual glitch.** Try executing a simple script (e.g., `print("test")`) to see if the executor is actually functional despite showing "Initializing..."  
    **Verification:** If the script executes, the display is a cosmetic bug — no further action is needed.
-2. If scripts do not execute, open **Windows Security** -> **Virus & threat protection** -> **Manage settings** and disable **Real-time protection**. Also disable any third-party antivirus software.  
-   **Verification:** All active antivirus protections are temporarily disabled.
+2. Add your Wave folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   **Verification:** The Wave folder is listed in Exclusions and contains a freshly extracted copy of Wave.
 3. Close Wave completely, then right-click `Wave.exe` and select **Run as administrator**.  
    **Verification:** Wave launches past the "Initializing..." screen and reaches the main interface.
-4. After confirming the fix, re-enable your antivirus and add the Wave installation folder as an exclusion.  
-   **Verification:** Wave initializes normally with antivirus re-enabled.
 
 ### Still not working?
 Ensure all required dependencies are installed (.NET 8.0/6.0 runtimes and Visual C++ redistributables). Missing runtimes can also cause initialization hangs.

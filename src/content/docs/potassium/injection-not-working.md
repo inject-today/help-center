@@ -16,9 +16,9 @@ Multiple factors can prevent injection, including antivirus interference, corrup
 
 ## Fix
 
-1. **Disable Windows Defender and add the Potassium folder to exclusions.**  
-   Open **Windows Security** → **Virus & threat protection** → **Manage settings** → scroll to **Exclusions** → **Add or remove exclusions** → **Add an exclusion** → **Folder** → select your Potassium installation directory.
-   **Verification:** Your Potassium folder appears in the exclusions list.
+1. **Add the Potassium folder to your exclusions.**  
+   Open **Windows Security** → **Virus & threat protection** → **Manage settings** → scroll to **Exclusions** → **Add or remove exclusions** → **Add an exclusion** → **Folder** → select your Potassium installation directory. Then extract a fresh download into it.
+   **Verification:** Your Potassium folder appears in the exclusions list and contains the freshly extracted files.
 2. **Reinstall Roblox.**  
    Uninstall Roblox completely via **Settings** → **Apps** → **Installed apps**, then download and install a fresh copy from [roblox.com](https://www.roblox.com/).
    **Verification:** Roblox launches cleanly with no remnants of the old installation.

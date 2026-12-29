@@ -23,4 +23,4 @@ Windows security protections, missing system configuration from the Initial Setu
    **Verification:** DX9WARE loads its driver without throwing `C0000603`.
 
 ### Still not working?
-Uninstall any conflicting third-party antivirus (Malwarebytes, Avast, Norton, McAfee, Bitdefender, Kaspersky), then open a support ticket in the Cult of Intellect Discord using `/ticket create` in `#bot`.
+Add your DX9WARE V2 folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it. If the issue persists, open a support ticket in the Cult of Intellect Discord using `/ticket create` in `#bot`.

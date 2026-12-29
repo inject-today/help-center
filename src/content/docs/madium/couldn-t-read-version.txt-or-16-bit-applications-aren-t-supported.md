@@ -16,7 +16,7 @@ You are running an outdated Madium installer whose download endpoint or binary p
 1. Delete your old Madium installer completely and do not reuse it.  
    **Verification:** The old installer executable is removed.
 
-2. Download the current Madium installer using one of the official links below:  
+2. Download the current Madium installer using one of the official links below (**Madium's official downloads go through `work.ink` / `LootLabs`**):  
    - [Madium Installer (Work.ink)](https://work.ink/2nLR/madium-install)  
    - [Madium Installer (LootLabs)](https://links.lootlabs.gg/s?aCJ9SB8v)  
    **Verification:** A fresh installer downloads without errors.

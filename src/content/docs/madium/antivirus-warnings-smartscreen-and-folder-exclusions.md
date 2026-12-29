@@ -13,9 +13,9 @@ Your browser blocks the Madium download as malicious, Windows Security quarantin
 Memory-injection utilities trigger heuristic false positives in browsers and Windows Defender. Third-party antivirus suites and Windows Smart App Control aggressively block or delete unsigned loader binaries unless proper exclusions are set.
 
 ### Fix
-1. **Use Windows Security Only**  
-   Uninstall any third-party antivirus software (e.g., McAfee, Norton, Avast, Kaspersky), as running multiple antivirus suites causes unresolvable file locks. Windows Security can remain enabled once exclusions are configured.  
-   **Verification:** Only Windows Security is active on the system.
+1. **Add Folder Exclusions in Windows Security**  
+   Add your Madium folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   **Verification:** Your Madium folder is excluded in Windows Security.
 
 2. **Add Required Folder Exclusions**  
    Open **Windows Security** (<kbd>Win</kbd> + <kbd>I</kbd> -> **Privacy & security** -> **Windows Security**) -> **Virus & threat protection** -> **Manage settings** -> scroll to **Exclusions** -> **Add or remove exclusions**. Click **+ Add an exclusion** -> **Folder** and add all three paths:  
@@ -37,7 +37,12 @@ Memory-injection utilities trigger heuristic false positives in browsers and Win
 
 4. **Disable Smart App Control (If Prompted)**  
    - Open **Windows Security** -> **App & browser control** -> **Smart App Control settings**.  
-   - Toggle it to **Off** and confirm the prompt. *(Note: On some Windows builds, Smart App Control cannot be turned back on without resetting Windows.)*  
+   - Toggle it to **Off** and confirm the prompt.  
+
+   :::caution
+   Once Smart App Control is off, many versions of Windows 11 won't let you turn it back on without a reset.
+   :::
+
    **Verification:** Smart App Control reads "Off."
 
 ### Still not working?

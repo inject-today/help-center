@@ -23,6 +23,10 @@ ISP/network filtering breaks response payloads, Windows Defender quarantines ext
    - Scroll to **Control flow guard (CFG)**, check **Override system settings**, toggle to **Off**, click **Apply**, and **restart your PC**.  
    **Verification:** Roblox launches cleanly alongside Madius.
 
+:::caution
+To turn Control Flow Guard (CFG) back on later, open **Windows Security -> App & browser control -> Exploit protection settings** (and **Program settings** for `RobloxPlayerBeta.exe`), set **Control flow guard (CFG)** back to **Use default (On)** or uncheck **Override system settings**, then restart your PC.
+:::
+
 3. **Prevent Antivirus Deletions**  
    - Exclude your Madius directory in **Windows Security -> Virus & threat protection -> Exclusions** and avoid running conflicting third-party antiviruses.  
    **Verification:** Madius files stay intact on disk.
