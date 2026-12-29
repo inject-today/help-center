@@ -25,4 +25,4 @@ The Visual C++ Redistributable runtime libraries that Potassium depends on are n
 
 ## Still not working?
 
-If the error persists after installing the latest redistributables, try installing the [Visual C++ Redistributable All-in-One package](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/) which bundles every version from 2008 through the latest release. Restart your PC after installation and try again.
+If the error persists after installing the latest redistributables, download and reinstall **both** the [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe) and [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) packages directly from Microsoft's official [Latest supported Visual C++ Redistributable downloads](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) page (or use **Repair** if they are already installed). Restart your PC after installation and try again.
