@@ -42,3 +42,7 @@ Missing or damaged runtime dependencies (Visual C++, .NET 8.0/10.0, WebView2, or
 
 ### Still not working?
 Ensure Smart App Control or Windows Defender is not blocking Xeno (see **Antivirus Warnings and Smart App Control**).
+
+:::caution
+Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+:::
