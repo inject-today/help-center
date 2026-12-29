@@ -27,4 +27,4 @@ The Visual C++ 2015–2022 Redistributable packages are missing, or the `luau-ls
    **Verification:** Luau-LSP autocomplete loads without errors.
 
 ### Still not working?
-Run the full [VC++ All-in-One Package](https://techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one) and reboot Windows.
+Install the latest packages from [Microsoft's Latest Supported Visual C++ Redistributable page](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (direct downloads: [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe) / [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe)) and reboot Windows.
