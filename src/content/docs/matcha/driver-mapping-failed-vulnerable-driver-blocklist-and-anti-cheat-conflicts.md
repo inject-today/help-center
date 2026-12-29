@@ -24,9 +24,14 @@ Windows **Core Isolation**, Microsoft's **Vulnerable Driver Blocklist**, lingeri
    - **Restart your PC**, then run `map.exe` (with Roblox closed) and open `app.exe` in-game.  
    **Verification:** Driver mapping completes without blocklist errors.
 
-3. **Uninstall Conflicting Anti-Cheats & Antiviruses**  
-   - Completely **uninstall** **Riot Vanguard**, **FACEIT**, **Kaspersky**, **Avast**, **Malwarebytes**, and **McAfee**—merely disabling them is not enough.  
-   - If you hit a Device Nal error, ensure Kaspersky is deleted and run [NalFix](https://github.com/VollRagm/NalFix/releases/tag/1.0).  
+:::caution
+When you are done, turn these protections back on: open **Windows Security -> Device security -> Core isolation details**, toggle **Memory integrity** and **Microsoft Vulnerable Driver Blocklist** back **On** (or set `VulnerableDriverBlocklistEnable` back to `1` in `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\CI\Config`), and restart your PC.
+:::
+
+3. **Resolve Conflicting Anti-Cheats & Antivirus Exclusions**  
+   - Completely **uninstall** **Riot Vanguard** and **FACEIT**—merely disabling them is not enough.  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - If you hit a Device Nal error, run [NalFix](https://github.com/VollRagm/NalFix/releases/tag/1.0).  
    **Verification:** No conflicting kernel drivers are active.
 
 ### Still not working?
