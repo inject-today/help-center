@@ -14,9 +14,13 @@ Your router, ISP, filtered network path, or Windows Security (Real-time protecti
 
 ### Fix
 1. **Prepare Windows Security Temporarily**  
-   - Open **Windows Security** -> **Virus & threat protection** -> **Manage settings** and toggle **Real-time protection** to **Off** for the duration of the install.  
+   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    - Open **App & browser control** -> **Smart App Control settings** and turn it **Off** if Windows blocks `RealSetup.exe`.  
-   - *(Remember to turn Real-time protection back on after Real opens successfully.)*  
+
+   :::caution
+   Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+   :::
+
    **Verification:** Windows Security allows unsigned setup binaries to run temporarily.
 
 2. **Download a Clean `RealSetup.exe`**  
@@ -35,7 +39,6 @@ Your router, ISP, filtered network path, or Windows Security (Real-time protecti
    - Open the newly downloaded `RealSetup.exe` while Cloudflare One Client remains connected.  
    - If Windows SmartScreen displays a warning, click **More info** -> **Run anyway** (only for the official file from `projectreal.gg`).  
    - Click the blue **Download** button and wait until Real opens.  
-   - Turn Windows Defender Real-time protection back **On** once Real launches.  
    **Verification:** Real finishes installing and launches to its main interface.
 
 ### Still not working?
