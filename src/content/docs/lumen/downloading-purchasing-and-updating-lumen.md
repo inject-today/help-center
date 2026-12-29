@@ -1,6 +1,6 @@
 ---
 title: Downloading, Purchasing, and Updating Lumen
-description: Covers purchasing Lumen from BloxProducts, claiming your buyer role, and reinstalling cleanly after major updates.
+description: Covers getting Lumen from the official site, claiming your buyer role, and reinstalling cleanly after major updates.
 category: getting-started
 appliesTo: All versions
 verifiedOn: 2026-12-05
@@ -10,16 +10,15 @@ verifiedOn: 2026-12-05
 You are setting up Lumen for the first time, need to redeem a buyer role, or Lumen fails to auto-update after a release.
 
 ### Cause
-Lumen is sold exclusively through its official storefront, and certain major updates or missed auto-updates require a fresh reinstall directly from `getlumen.net`.
+Lumen should only be obtained through its official site, and certain major updates or missed auto-updates require a fresh reinstall directly from `getlumen.net`.
 
 ### Fix
-1. **Purchase & Download Only From Official Sources**  
-   - Purchase Lumen exclusively from [https://bloxproducts.com/#Lumen](https://bloxproducts.com/#Lumen).  
-   - Download the official Lumen client from [https://getlumen.net/](https://getlumen.net/) (official API/script docs are at [https://getlumen.net/docs](https://getlumen.net/docs)).  
+1. **Download Only From Official Sources**  
+   - Obtain the official Lumen client from [https://getlumen.net/](https://getlumen.net/) (official API/script docs are at [https://getlumen.net/docs](https://getlumen.net/docs)).  
    **Verification:** You have a valid license key and the official Lumen download from `getlumen.net`.
 
 2. **Claim Your Discord Buyer Role**  
-   - After purchasing, head to `#commands` in the Lumen Discord and run `/whitelist` with your purchase details.  
+   - After obtaining a key, head to `#commands` in the Lumen Discord and run `/whitelist` with your purchase details.  
    **Verification:** Your buyer role is granted in the server.
 
 3. **Update or Reinstall After Releases**  
