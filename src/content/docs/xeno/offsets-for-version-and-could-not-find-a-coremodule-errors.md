@@ -11,18 +11,18 @@ verifiedOn: 2026-12-04
 - Or the debug console prints `"Could not find a CoreModule"` and scripts fail to execute.
 
 ### Cause
-Either Xeno is outdated (missing the latest CoreModule), or your installed Roblox build does not match the version currently listed in Xeno's supported versions manifest.
+Either Xeno is outdated (missing the latest CoreModule), or your installed Roblox build does not match the Windows Roblox version supported by the current Xeno release.
 
 ### Fix
 1. **Update Xeno to the Latest Release (Fixes `CoreModule` Error)**  
-   - Download the newest release of Xeno from [https://xeno.onl/](https://xeno.onl/) (previous versions will not work).  
+   - Download the newest release of Xeno from [https://www.xeno.onl/](https://www.xeno.onl/) (previous versions will not work).  
    - If you are already on the latest build and still see `"Could not find a CoreModule"`, reinstall Roblox and restart your PC.  
    **Verification:** Xeno launches on the current version and executes without CoreModule errors.
 
 2. **Verify Supported Roblox Version (Fixes `Offsets for version` Error)**  
-   - Open [Xeno's Supported Versions](https://x3no.pages.dev/supportedVersions.json) and compare it with the current Windows Roblox version listed on [weao.xyz](https://weao.xyz/).  
-   - If Xeno is updated for that build, go to [weao.xyz](https://weao.xyz/), right-click the **Windows Version** hash, and download the matching Roblox build.  
-   **Verification:** Your Roblox version matches Xeno's supported list and attaches without offset errors.
+   - Check the current supported Windows Roblox version listed on [https://weao.xyz/](https://weao.xyz/).  
+   - If Xeno is updated for that build, right-click the **Windows Version** hash on [weao.xyz](https://weao.xyz/) and download the matching Roblox build (or update Xeno from [https://www.xeno.onl/](https://www.xeno.onl/)).  
+   **Verification:** Your Roblox version matches the supported Windows Roblox version and attaches without offset errors.
 
 ### Still not working?
-If Xeno's supported versions JSON does not yet list the newest Roblox build, wait for Xeno to push an update.
+If [weao.xyz](https://weao.xyz/) shows that Xeno has not yet updated for the newest Roblox build, wait for Xeno to push an update.
