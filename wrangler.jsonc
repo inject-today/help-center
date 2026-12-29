@@ -17,6 +17,8 @@
 	"workers_dev": true,
 	"preview_urls": true,
 	// Pull requests get their own preview (Workers Builds runs `wrangler preview` for them).
-	"previews": {}
-	// Going live: add  "routes": [{ "pattern": "inject.today", "custom_domain": true }]
+	"previews": {},
+	// The site's address. Merge only after the inject.today redirect rule and
+	// apex A/AAAA records are deleted in Cloudflare (see MAINTAINING.md).
+	"routes": [{ "pattern": "inject.today", "custom_domain": true }]
 }
