@@ -14,7 +14,7 @@ Running `VolcanoInstaller` without administrator permissions, extracting archive
 
 ### Fix
 1. **Download Only From the Official Website**  
-   - Visit [https://volcano.wtf/](https://volcano.wtf/) to download the latest `VolcanoInstaller`.  
+   - Visit the [official Volcano website](https://volcano.wtf/) to download the latest `VolcanoInstaller`.  
    - *(Note: Volcano transitioned back to a free product; any previously issued licenses remain valid.)*  
    **Verification:** You have the official `VolcanoInstaller` from `volcano.wtf`.
 
@@ -28,4 +28,4 @@ Running `VolcanoInstaller` without administrator permissions, extracting archive
    **Verification:** Volcano launches on the newest supported release.
 
 ### Still not working?
-If `VolcanoInstaller` fails to connect or closes immediately, check the **Failed to Fetch Update / ISP Blocking** and **Antivirus False Positives & Anti-Tamper Warnings** guides.
+If `VolcanoInstaller` fails to connect or closes immediately, check the [Failed to Fetch Update / ISP Blocking](/volcano/failed-to-fetch-update-or-isp-blocking-volcanowtf/) and [Antivirus False Positives & Anti-Tamper Warnings](/volcano/antivirus-false-positives-and-anti-tamper-warnings/) guides.

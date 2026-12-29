@@ -30,4 +30,4 @@ Two common causes trigger this:
    **Verification:** The Legacy UI opens and allows script execution.
 
 ### Still not working?
-Confirm your antivirus did not quarantine the `bin` folder immediately after extraction (see **Antivirus Interference and Folder Exclusions**).
+Confirm your antivirus did not quarantine the `bin` folder immediately after extraction (see [Antivirus interference and folder exclusions](/sirhurt/antivirus-interference-and-folder-exclusions/)).

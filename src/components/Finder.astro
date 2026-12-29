@@ -2,7 +2,10 @@
 // The home page search box: suggests products as you type, and hands
 // anything else over to the site-wide guide search.
 import ProductIcon from './ProductIcon.astro';
-import { platformsLabel, productHref, products } from '../lib/products';
+import { platformsLabel, productHref, products, repoUrl } from '../lib/products';
+
+// For a product the site doesn't cover yet.
+const requestUrl = `${repoUrl}/issues/new?${new URLSearchParams({ template: 'fix-report.yml', product: 'Other / not listed' })}`;
 
 const searchIcon =
 	'M21.7 20.3 18 16.6A8.5 8.5 0 1 0 16.6 18l3.7 3.7a1 1 0 0 0 1.4-1.4ZM4.5 10.5a6 6 0 1 1 6 6 6 6 0 0 1-6-6Z';
@@ -62,6 +65,14 @@ const searchIcon =
 					Search all guides for <q data-query-echo></q>
 				</span>
 			</li>
+			<li id="finder-request" role="option" aria-selected="false" data-option data-request data-href={requestUrl} hidden>
+				<span class="guides-icon" aria-hidden="true">
+					<svg viewBox="0 0 16 16" width="15" height="15">
+						<path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+					</svg>
+				</span>
+				<span class="option-name">Not covered yet? Ask for it to be added</span>
+			</li>
 		</ul>
 	</div>
 </div>
@@ -76,9 +87,10 @@ const searchIcon =
 		const panel = finder.querySelector<HTMLElement>('[data-panel]')!;
 		const listbox = panel.querySelector<HTMLElement>('[role="listbox"]')!;
 		const guides = finder.querySelector<HTMLElement>('[data-guides]')!;
+		const request = finder.querySelector<HTMLElement>('[data-request]')!;
 		const echo = finder.querySelector<HTMLElement>('[data-query-echo]')!;
 		// A renamed product still answers to its old name.
-		const products = [...finder.querySelectorAll<HTMLElement>('[data-option]:not([data-guides])')].map(
+		const products = [...finder.querySelectorAll<HTMLElement>('[data-option]:not([data-guides], [data-request])')].map(
 			(option) => {
 				const names = [option.dataset.name, option.dataset.formerly].filter((n): n is string => !!n);
 				return {
@@ -137,7 +149,10 @@ const searchIcon =
 			}
 			echo.textContent = raw;
 			guides.toggleAttribute('data-alone', matches.length === 0);
-			visible = [...matches.map((m) => m.option), guides];
+			request.hidden = matches.length > 0;
+			// Clear the old highlight while `visible` still lists the row it's on.
+			setActive(-1);
+			visible = [...matches.map((m) => m.option), guides, ...(request.hidden ? [] : [request])];
 			panel.hidden = false;
 			input.setAttribute('aria-expanded', 'true');
 			setActive(0);

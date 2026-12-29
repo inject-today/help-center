@@ -15,7 +15,7 @@ Your installed Roblox client version does not match the build Madium expects, or
 ### Fix
 1. **Method 1 — Wipe & Reinstall Roblox Versions**  
    - Close all Roblox and Madium processes completely.  
-   - Press `Win + R`, type `%localappdata%\Roblox\Versions`, and hit Enter.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%\Roblox\Versions`, and hit Enter.  
    - Delete every folder inside `Versions`.  
    - Reinstall Roblox cleanly (or let Madium install the supported Roblox build using its UI) and retry injection.  
    **Verification:** Only the supported Roblox version folder remains and Madium injects without version errors.

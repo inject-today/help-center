@@ -14,7 +14,7 @@ Background software or antivirus interferes with HWID generation, your Windows c
 
 ### Fix
 1. **"Free Key Is Locked to a Different Device"**  
-   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Add your Velocity folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    - Close any background hooking software that interferes with Velocity's HWID check, then try again.  
    **Verification:** Velocity validates your free key on the current device.
 
@@ -24,7 +24,7 @@ Background software or antivirus interferes with HWID generation, your Windows c
    **Verification:** The timestamp error disappears and the key activates.
 
 3. **Clear or Change a Saved License Key**  
-   - Press `Win + R`, type `regedit`, and press Enter (click Yes on UAC).  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `regedit`, and press Enter (click Yes on UAC).  
    - Navigate to `HKEY_CURRENT_USER\Software\Velocity`.  
    - Double-click **LicenseKey**, clear the **Value data** field completely, and click **OK**.  
    **Verification:** Next time Velocity opens, it prompts you for a fresh key.
@@ -34,4 +34,4 @@ Background software or antivirus interferes with HWID generation, your Windows c
    **Verification:** Staff resets your HWID binding so you can activate on your new machine.
 
 ### Still not working?
-Double-check that your key came strictly from [https://getvelocity.llc/keysystem](https://getvelocity.llc/keysystem) and contact support via the [Velocity Support Panel](https://getvelocity.llc/panel).
+Double-check that your key came strictly from the [official Velocity key system](https://getvelocity.llc/keysystem) and contact support via the [Velocity Support Panel](https://getvelocity.llc/panel).

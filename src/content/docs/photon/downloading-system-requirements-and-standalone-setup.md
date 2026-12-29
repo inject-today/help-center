@@ -14,7 +14,7 @@ Photon is packaged as a standalone Windows 10-11 binary that does not require ex
 
 ### Fix
 1. **Download From Official Sources**  
-   - Official Website & Portal: [https://photons.solutions/](https://photons.solutions/)  
+   - Official Website & Portal: [Photon website](https://photons.solutions/)  
    **Verification:** You have downloaded the standalone Photon file on Windows 10 or Windows 11.
 
 2. **Exclude Folder & Launch**  

@@ -6,6 +6,7 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 import HomeHero from '../HomeHero.astro';
 import ProductIcon from '../ProductIcon.astro';
 import StatusBadge from '../StatusBadge.astro';
+import StatusPanel from '../StatusPanel.astro';
 import { formatDate } from '../../lib/guides';
 import {
 	categoryFor,
@@ -19,6 +20,8 @@ import {
 // Same id as Starlight's own title, which the skip link and table of contents point at.
 const TITLE_ID = '_top';
 
+const isDiscord = (href?: string) => !href || /^https:\/\/(www\.)?(discord\.gg|discord\.com)\//.test(href);
+
 const { id, entry } = Astro.locals.starlightRoute;
 const product = productForId(id);
 const isHome = id === '';
@@ -28,7 +31,8 @@ const { appliesTo, verifiedOn, category } = entry.data;
 const officialLinks = product
 	? [
 			{ label: 'Website', href: product.links.website },
-			{ label: 'Discord', href: product.links.discord },
+			// Some "Discord" links lead to another chat service; say what it is.
+			{ label: isDiscord(product.links.discord) ? 'Discord' : 'Community', href: product.links.discord },
 		].filter((link) => link.href)
 	: [];
 ---
@@ -72,7 +76,7 @@ const officialLinks = product
 		</header>
 	) : product ? (
 		<div class="guide-title">
-			<nav class="crumbs" aria-label="Breadcrumb">
+			<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
 				<a href={productHref(product)}>
 					<ProductIcon product={product} size={20} loading="eager" />
 					{product.name}
@@ -90,17 +94,26 @@ const officialLinks = product
 				<span>{categoryFor(category).label}</span>
 			</nav>
 			<h1 id={TITLE_ID}>{entry.data.title}</h1>
-			{(appliesTo || verifiedOn) && (
-				<p class="guide-meta it-meta">
-					{appliesTo && <span>Applies to {appliesTo}</span>}
-					{verifiedOn && (
-						<span>
-							Verified{' '}
-							<time datetime={verifiedOn.toISOString().slice(0, 10)}>{formatDate(verifiedOn)}</time>
-						</span>
-					)}
-				</p>
-			)}
+			<p class="guide-meta it-meta" data-pagefind-ignore>
+				{/* Named, so "Updated" can't be read as being about the guide. */}
+				<span class="meta-product">
+					{product.name} <StatusBadge slug={product.slug} wide />
+				</span>
+				{/* "Applies to All versions" says nothing, so it's left out. */}
+				{appliesTo && appliesTo !== 'All versions' && (
+					// "All versions (iOS)" means the guide is for iOS.
+					<span>Applies to {appliesTo.replace(/^All versions \((.+)\)$/, '$1')}</span>
+				)}
+				{verifiedOn && (
+					<span>
+						Verified{' '}
+						<time datetime={verifiedOn.toISOString().slice(0, 10)}>{formatDate(verifiedOn)}</time>
+					</span>
+				)}
+			</p>
+			{/* Most people arrive here from a search; if the product isn't updated, that's their answer.
+			    It comes after the title, where "skip to content" lands. */}
+			<StatusPanel product={product} variant="notice" />
 		</div>
 	) : (
 		<Default />
@@ -135,7 +148,8 @@ const officialLinks = product
 		position: absolute;
 		inset-inline-start: -8rem;
 		inset-block-start: -8rem;
-		inline-size: 28rem;
+		/* Never wider than the screen, so narrow phones don't scroll sideways. */
+		inline-size: min(28rem, calc(100vw + 6rem));
 		block-size: 21rem;
 		z-index: -1;
 		background: radial-gradient(
@@ -172,6 +186,16 @@ const officialLinks = product
 		gap: 0.5rem;
 		margin-top: 0.25rem;
 	}
+	/* On wider screens the official links sit beside the name, not under it. */
+	@media (min-width: 50rem) {
+		.product-hero {
+			grid-template-columns: auto 1fr auto;
+		}
+		.product-hero-links {
+			grid-column: auto;
+			margin-top: 0;
+		}
+	}
 
 	/* Guide */
 	.guide-title {
@@ -203,10 +227,26 @@ const officialLinks = product
 	.crumbs svg {
 		color: var(--sl-color-gray-4);
 	}
+	.meta-product {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
 	.guide-meta {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.25rem 1.25rem;
 		margin: 0.875rem 0 0;
+	}
+	/* Nothing to say: no status from WEAO, and no version or date. (The badge's
+	   script tag lands in here too.) */
+	.guide-meta:not(:has(> :not([hidden], script))) {
+		display: none;
+	}
+	/* The badge keeps its own type, not the mono of the line around it. */
+	.guide-meta :global(.it-status) {
+		font-family: var(--__sl-font);
+		letter-spacing: normal;
 	}
 </style>

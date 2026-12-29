@@ -24,4 +24,8 @@ MacSploit requires macOS **System Integrity Protection (SIP)** to be enabled to 
    **Verification:** Scripts placed in `Macsploit Automatic Execution` run automatically on attach.
 
 ### Still not working?
-Re-run the Main Branch installer (`curl -s "https://api.macsploit.dev/main/install.sh" | bash </dev/tty`) to pull the latest patched build.
+Re-run the Main Branch installer in Terminal to pull the latest patched build:
+
+```bash
+curl -s "https://api.macsploit.dev/main/install.sh" | bash </dev/tty
+```

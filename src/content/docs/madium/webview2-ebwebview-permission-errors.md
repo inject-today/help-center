@@ -14,7 +14,7 @@ Windows user permissions are restricting Madium from reading or writing to its l
 
 ### Fix
 1. **Grant User Profile Folder Access (Try First)**  
-   - Press `Win + E` to open File Explorer.  
+   - Press <kbd>Win</kbd> + <kbd>E</kbd> to open File Explorer.  
    - Click the address bar, type `C:\Users\%USERNAME%\`, and press Enter.  
    - If Windows prompts you for access permission, click **Allow** or **Continue**.  
    - Restart Madium.  

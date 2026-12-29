@@ -1,7 +1,7 @@
 ---
 title: Antivirus Exclusions, CFG, and Connection Errors
 description: Fixes "Error decoding response body", Roblox launch blocks (CFG), and Defender quarantines for Madius.
-category: wont-open
+category: antivirus
 appliesTo: All versions
 verifiedOn: 2026-12-06
 ---
@@ -32,4 +32,4 @@ To turn Control Flow Guard (CFG) back on later, open **Windows Security -> App &
    **Verification:** Madius files stay intact on disk.
 
 ### Still not working?
-Ensure your CPU supports `x86-64-v3` and open a ticket in [https://discord.gg/olemad](https://discord.gg/olemad) if issues persist.
+Ensure your CPU supports `x86-64-v3` and open a ticket in the [official Discord server](https://discord.gg/olemad) if issues persist.

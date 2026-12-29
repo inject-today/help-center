@@ -17,15 +17,15 @@ Potassium was launched from a desktop shortcut, the Start menu, or a pinned task
 ## Fix
 
 1. Locate the folder where you extracted the Potassium `.zip` archive.
-**Verification:** You can see the full set of Potassium files (executable, DLLs, configuration files) in the directory.
+   **Verification:** You can see the full set of Potassium files (executable, DLLs, configuration files) in the directory.
 2. Ensure the `.zip` has been fully extracted — do not run the executable from inside the compressed archive.
-**Verification:** The folder is a normal directory on your filesystem, not a compressed archive view.
+   **Verification:** The folder is a normal directory on your filesystem, not a compressed archive view.
 3. Open the folder in File Explorer and double-click the Potassium executable directly from within that folder.
-**Verification:** Potassium launches without the path error.
+   **Verification:** Potassium launches without the path error.
 
-**WARNING**
-
+:::caution
 **Do not create shortcuts** to the Potassium executable. Always navigate to the installation folder and launch the `.exe` directly from File Explorer.
+:::
 
 ## Still not working?
 

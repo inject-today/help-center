@@ -14,7 +14,7 @@ A previous Real session failed to shut down cleanly and remained hung in the bac
 
 ### Fix
 1. **Close All Stuck Real Processes in Task Manager**  
-   - Press `Ctrl + Shift + Esc` to open **Task Manager**.  
+   - Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open **Task Manager**.  
    - Search for `Real`, select every listed Real process, and click **End task** on each one.  
    **Verification:** No `Real` processes remain running in Task Manager.
 

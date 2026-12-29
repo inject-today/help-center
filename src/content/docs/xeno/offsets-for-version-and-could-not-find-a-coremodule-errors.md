@@ -15,13 +15,13 @@ Either Xeno is outdated (missing the latest CoreModule), or your installed Roblo
 
 ### Fix
 1. **Update Xeno to the Latest Release (Fixes `CoreModule` Error)**  
-   - Download the newest release of Xeno from [https://www.xeno.onl/](https://www.xeno.onl/) (previous versions will not work).  
+   - Download the newest release of Xeno from the [official Xeno website](https://www.xeno.onl/home) (previous versions will not work).  
    - If you are already on the latest build and still see `"Could not find a CoreModule"`, reinstall Roblox and restart your PC.  
    **Verification:** Xeno launches on the current version and executes without CoreModule errors.
 
 2. **Verify Supported Roblox Version (Fixes `Offsets for version` Error)**  
-   - Check the current supported Windows Roblox version listed on [https://weao.xyz/](https://weao.xyz/).  
-   - If Xeno is updated for that build, right-click the **Windows Version** hash on [weao.xyz](https://weao.xyz/) and download the matching Roblox build (or update Xeno from [https://www.xeno.onl/](https://www.xeno.onl/)).  
+   - Check the current supported Windows Roblox version listed on [weao.xyz](https://weao.xyz/).  
+   - If Xeno is updated for that build, right-click the **Windows Version** hash on [weao.xyz](https://weao.xyz/) and download the matching Roblox build (or update Xeno from the [official Xeno website](https://www.xeno.onl/home)).  
    **Verification:** Your Roblox version matches the supported Windows Roblox version and attaches without offset errors.
 
 ### Still not working?

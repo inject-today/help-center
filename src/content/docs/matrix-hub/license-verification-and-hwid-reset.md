@@ -15,12 +15,12 @@ Matrix Hub requires your license key to be verified with an email address before
 ### Fix
 1. **Verify Your License**  
    - In `#verify-license` on the Matrix Hub Discord, click **Verify License**, enter your **license key** and a **valid email address** (this email is required for HWID resets), and click **Submit**.  
-   - **If the Discord bot is down:** Use the official web fallback at [https://matrixhub.xyz/verify.html](https://matrixhub.xyz/verify.html).  
+   - **If the Discord bot is down:** Use the official web fallback on the [Matrix Hub verify page](https://matrixhub.xyz/verify.html).  
    **Verification:** Your license key is bound to your email address.
 
 2. **Reset Your HWID**  
    - In `#reset-hwid` on Discord, enter your **license key**, enter your **verified email**, and confirm your email again.  
-   - **If the Discord bot is down:** Use the official web fallback at [https://matrixhub.xyz/reset.html](https://matrixhub.xyz/reset.html).  
+   - **If the Discord bot is down:** Use the official web fallback on the [Matrix Hub HWID reset page](https://matrixhub.xyz/reset.html).  
    **Verification:** Your HWID clears so you can log in on your current device.
 
 ### Still not working?

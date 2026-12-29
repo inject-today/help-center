@@ -15,10 +15,10 @@ Your ISP or regional network is blocking Xeno's domain, or ad blockers/pop-ups a
 ### Fix
 1. **Bypass Network Blocks (If `www.xeno.onl` Won't Load)**  
    - Connect through [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
-   **Verification:** [https://www.xeno.onl/](https://www.xeno.onl/) loads properly.
+   **Verification:** The [official Xeno website](https://www.xeno.onl/home) loads properly.
 
 2. **Download from the Official Site**  
-   - Visit the official download site at [https://www.xeno.onl/](https://www.xeno.onl/).  
+   - Open the [official Xeno website](https://www.xeno.onl/home).  
    - Complete any required download steps, close any pop-up ads, wait roughly **60 seconds** if prompted, and download Xeno.  
    **Verification:** The Xeno archive finishes downloading cleanly.
 

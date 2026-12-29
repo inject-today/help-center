@@ -1,5 +1,5 @@
 ---
-title: Downloading, Purchasing, and Updating Lumen
+title: Downloading and Updating Lumen
 description: Covers getting Lumen from the official site, claiming your buyer role, and reinstalling cleanly after major updates.
 category: getting-started
 appliesTo: All versions
@@ -14,7 +14,7 @@ Lumen should only be obtained through its official site, and certain major updat
 
 ### Fix
 1. **Download Only From Official Sources**  
-   - Obtain the official Lumen client from [https://getlumen.net/](https://getlumen.net/) (official API/script docs are at [https://getlumen.net/docs](https://getlumen.net/docs)).  
+   - Get the official Lumen client from the [official Lumen website](https://getlumen.net/) (official API/script docs are in the [Lumen docs](https://getlumen.net/docs)).  
    **Verification:** You have a valid license key and the official Lumen download from `getlumen.net`.
 
 2. **Claim Your Discord Buyer Role**  
@@ -23,7 +23,7 @@ Lumen should only be obtained through its official site, and certain major updat
 
 3. **Update or Reinstall After Releases**  
    - Normally, simply **restart Lumen** to pull the newest build.  
-   - If Lumen fails to auto-update or throws errors after a patch, close Lumen completely and **reinstall fresh from [https://getlumen.net/](https://getlumen.net/)**.  
+   - If Lumen fails to auto-update or throws errors after a patch, close Lumen completely and **reinstall fresh from the [official Lumen website](https://getlumen.net/)**.  
    **Verification:** Lumen launches on the latest supported release.
 
 ### Still not working?

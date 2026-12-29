@@ -24,11 +24,11 @@ Active VPNs block `"checking key"` connections, ad blockers prevent key-system t
    - **iOS:** Open **Settings -> Apps -> Delta (or Roblox) -> Document Storage** and switch from `iCloud Drive` to **`On My iPhone`**.  
    - **Android (ColorOS):** Hold Roblox icon -> **App info -> Storage usage -> Clear cache**.  
    - **Android (OneUI):** Hold Roblox icon -> **`i` button -> Storage -> Clear cache**.  
-   - If the `502` error persists on the web page, switch browsers or enable [Cloudflare 1.1.1.1](https://one.one.one.one/) or [ProtonVPN](https://play.google.com/store/apps/details?id=ch.protonvpn.android&hl=en).  
+   - If the `502` error persists on the key system web page, switch browsers or enable [Cloudflare 1.1.1.1](https://one.one.one.one/) or [ProtonVPN](https://play.google.com/store/apps/details?id=ch.protonvpn.android&hl=en) only while that page loads, then turn the VPN back off before Delta checks your key (see step 1).  
    **Verification:** The key link caches and opens cleanly.
 
 3. **Reset HWID**  
-   - **Platoboost HWID Reset:** [https://auth.platoboost.app/reset](https://auth.platoboost.app/reset)  
+   - **Platoboost HWID Reset:** [Platoboost reset page](https://auth.platoboost.app/reset)  
    **Verification:** Your key activates on your current device.
 
 ### Still not working?

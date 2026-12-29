@@ -14,9 +14,9 @@ Unofficial/spoofed builds circulate widely and steal keys or trigger bans. Addit
 
 ### Fix
 1. **Download Only From Official Delta Sources**  
-   - **Official Website:** [https://deltaexploits.gg/](https://deltaexploits.gg/) (mirror: [https://deltaexploits.dev/](https://deltaexploits.dev/))  
+   - **Official Website:** [Delta website](https://deltaexploits.gg/) (mirror: [Delta mirror site](https://deltaexploits.dev/))  
    - **Android:** [deltaexploits.gg/delta-executor-android](https://deltaexploits.gg/delta-executor-android)  
-   - **iOS:** [deltaexploits.gg/delta-executor-ios](https://deltaexploits.gg/delta-executor-ios) · Direct/Alt: [https://delta.bz/](https://delta.bz/) · [https://ios.deltaexploits.gg/](https://ios.deltaexploits.gg/)  
+   - **iOS:** [deltaexploits.gg/delta-executor-ios](https://deltaexploits.gg/delta-executor-ios) · Direct/Alt: [Delta direct install page](https://delta.bz/)  
    - **Docs & Searchable Support:** [docs.deltaexploits.gg](https://docs.deltaexploits.gg/) · [deltasupport.lol](https://www.deltasupport.lol/)  
    - **Official Discord:** [discord.gg/deltax](https://discord.gg/deltax) · [Delta Community](https://discord.com/invite/deltacommunity)  
    **Verification:** Your APK/IPA comes strictly from official Delta domains.

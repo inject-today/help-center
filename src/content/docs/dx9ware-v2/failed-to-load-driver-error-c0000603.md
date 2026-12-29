@@ -15,7 +15,7 @@ Windows security protections, missing system configuration from the Initial Setu
 
 ### Fix
 1. **Complete Every Initial Setup Step**  
-   - Carefully follow all steps in the [DX9WARE Initial Setup Guide](https://cultofintellect.com/docs/Products/DX9WARE/FAQ/SI/Initialsetup.html), including antivirus exclusions and Windows security settings.  
+   - Carefully follow all steps in the [DX9WARE Initial Setup Guide](https://docs.cultofintellect.com/dx9ware/initial-setup), including antivirus exclusions and Windows security settings.  
    **Verification:** Every prerequisite step in the setup guide is applied.
 
 2. **Restart Your PC**  
@@ -23,4 +23,4 @@ Windows security protections, missing system configuration from the Initial Setu
    **Verification:** DX9WARE loads its driver without throwing `C0000603`.
 
 ### Still not working?
-Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it. If the issue persists, open a support ticket in the Cult of Intellect Discord using `/ticket create` in `#bot`.
+Add your DX9WARE V2 folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it. If the issue persists, open a support ticket in the Cult of Intellect Discord using `/ticket create` in `#bot`.

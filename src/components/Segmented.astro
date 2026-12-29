@@ -55,6 +55,14 @@ const { label, options } = Astro.props;
 		};
 		placeNow();
 		new ResizeObserver(placeNow).observe(group);
+
+		// Set from code, such as search widening itself when it finds nothing:
+		// it jumps too, since nobody clicked, and sends no segmentchange.
+		group.addEventListener('segmentset', (event) => {
+			const value = (event as CustomEvent<string>).detail;
+			for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.value === value));
+			placeNow();
+		});
 	}
 </script>
 
@@ -126,10 +134,21 @@ const { label, options } = Astro.props;
 			transition: none;
 		}
 	}
+	/* On phones the control spans the width, with equal, thumb-sized segments. */
 	@media (max-width: 30rem) {
+		.segmented {
+			display: grid;
+			inline-size: 100%;
+		}
+		.row {
+			display: grid;
+			grid-auto-columns: 1fr;
+			grid-auto-flow: column;
+		}
 		button,
 		span {
-			padding: 0 0.625rem;
+			block-size: 2.5rem;
+			padding: 0 0.5rem;
 		}
 	}
 </style>

@@ -22,8 +22,8 @@ Roblox is running as Administrator (blocking standard IPC), your ISP or custom D
 
 2. **Check Network, DNS & Site Reachability**  
    - Disable any custom DNS changers you have active.  
-   - Verify you can reach [https://www.xeno.onl/](https://www.xeno.onl/) in your browser. If blocked by your ISP, connect with [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
-   **Verification:** [https://www.xeno.onl/](https://www.xeno.onl/) loads cleanly.
+   - Confirm you can open the [official Xeno website](https://www.xeno.onl/home) in your browser. If blocked by your ISP, connect with [Cloudflare WARP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).  
+   **Verification:** The Xeno website loads cleanly.
 
 3. **Fix `"Make sure Xeno is open"` / `localhost:3110` Errors**  
    - If you are using a third-party VPN that blocks local loopback traffic, disconnect it (or exclude `localhost:3110`) so the Roblox client can reach Xeno's local server at `http://localhost:3110`.  

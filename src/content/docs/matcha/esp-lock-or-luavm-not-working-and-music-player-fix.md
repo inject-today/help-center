@@ -18,7 +18,7 @@ Corrupted `.init` configuration files in `C:\matcha\configurations`, stale files
 1. **Fix Non-Working ESP / Lock / Misc Features**  
    - Open `C:\matcha\configurations` and delete all `.init` files inside.  
    - Re-login through the loader and create a new configuration.  
-   - Confirm your Roblox client is on the `LIVE` build (see **Not LIVE Channel** guide) and that the game isn't blocking features with a custom anti-cheat.  
+   - Confirm your Roblox client is on the `LIVE` build (see the [Not LIVE channel](/matcha/not-live-channel-unable-to-retrieve-data-and-esp-out-of-place/) guide) and that the game isn't blocking features with a custom anti-cheat.  
    **Verification:** ESP and Lock render and track targets properly.
 
 2. **Fix LuaVM Not Executing**  

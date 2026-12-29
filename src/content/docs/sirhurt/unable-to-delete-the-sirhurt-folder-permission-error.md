@@ -36,4 +36,4 @@ One or more files inside the SirHurt directory (such as `sirhurt.dll`) have lock
    **Verification:** The SirHurt folder is completely removed.
 
 ### Still not working?
-Close any active `RobloxPlayerBeta.exe` or SirHurt processes in Task Manager (`Ctrl + Shift + Esc`) or reboot Windows first so no active process holds a file lock on the DLL.
+Close any active `RobloxPlayerBeta.exe` or SirHurt processes in Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) or reboot Windows first so no active process holds a file lock on the DLL.

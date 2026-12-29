@@ -23,7 +23,7 @@ Windows Smart App Control is actively blocking Wave from executing or loading it
    **Verification:** The toggle or selector shows Smart App Control as disabled.
 
 :::caution
-Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+Once Smart App Control is off, many versions of Windows 11 won't let you turn it back on without a reset.
 :::
 5. Force close Wave (check Task Manager for any lingering processes) and relaunch it.  
    **Verification:** Wave launches without the internal error.

@@ -13,7 +13,7 @@ Roblox closes or crashes immediately after Wave injects, or during script execut
 Antivirus software is interfering with Wave's injection process, or Wave lacks sufficient permissions to properly attach to the Roblox process.
 
 ### Fix
-1. Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+1. Add your Wave folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** The Wave folder is listed in Exclusions and contains a freshly extracted copy of Wave.
 2. Close both Roblox and Wave entirely.
 3. Right-click `Wave.exe` and select **Run as administrator**. Launch Roblox afterward.  

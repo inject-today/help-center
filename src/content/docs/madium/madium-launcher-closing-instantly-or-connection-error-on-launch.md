@@ -14,9 +14,9 @@ Either Windows Defender is silently terminating/quarantining files in `%AppData%
 
 ### Fix
 **Case A — Launcher Closes Without a Red "Connection Error":**
-1. Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
-   **Verification:** The product's folder is listed under Exclusions and contains the freshly extracted files.
-2. Close Roblox and Madium completely (verify in Task Manager). Press `Win + R`, type `%AppData%\Madium\Bin`, press Enter, and delete all files inside.  
+1. Add your Madium folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   **Verification:** Your Madium folder is listed under Exclusions and contains the freshly extracted files.
+2. Close Roblox and Madium completely (verify in Task Manager). Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%AppData%\Madium\Bin`, press Enter, and delete all files inside.  
    **Verification:** The `Bin` directory is empty.
 3. Restart your PC. Launch Roblox first, then launch `Madium-launcher` with **Auto Attach** turned off, and inject.  
    **Verification:** The launcher opens cleanly and stays open.
@@ -35,4 +35,4 @@ Either Windows Defender is silently terminating/quarantining files in `%AppData%
    **Verification:** Relaunching Madium connects without the red Connection error.
 
 ### Still not working?
-Run the clean reset steps in the **Execution Not Working & Clean Reset Guide** or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).
+Run the clean reset steps in the [Execution not working & clean reset guide](/madium/execution-not-working-clean-reset-guide/) or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).

@@ -7,7 +7,7 @@ verifiedOn: 2026-12-05
 ---
 
 ### Symptom
-Matcha opens with no UI when pressing `INSERT`, displays `"Visual Engine not found"`, or fails with `D3DCOMPILER_43.dll` / `VCRuntime was not found`.
+Matcha opens with no UI when pressing <kbd>Insert</kbd>, displays `"Visual Engine not found"`, or fails with `D3DCOMPILER_43.dll` / `VCRuntime was not found`.
 
 ### Cause
 Missing or corrupted Visual C++ Redistributables, missing DirectX runtime components, or pending Windows system updates (`IT Administrator` / permission errors).
@@ -23,8 +23,8 @@ Missing or corrupted Visual C++ Redistributables, missing DirectX runtime compon
    **Verification:** DirectX setup completes without errors.
 
 3. **Install Pending Windows Updates & Restart**  
-   - Press `Win`, type `Windows Update`, install any pending updates, and **restart your PC**.  
-   **Verification:** Pressing `INSERT` displays the Matcha UI cleanly without DLL or Visual Engine errors.
+   - Press <kbd>Win</kbd>, type `Windows Update`, install any pending updates, and **restart your PC**.  
+   **Verification:** Pressing <kbd>Insert</kbd> displays the Matcha UI cleanly without DLL or Visual Engine errors.
 
 ### Still not working?
 If you still see no UI after trying every staff/community fix, delete `C:\matcha` and rerun the loader (or verify no overlay/antivirus is blocking rendering).

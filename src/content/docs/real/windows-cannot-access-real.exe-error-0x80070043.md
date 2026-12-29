@@ -14,7 +14,7 @@ Your current Windows user account lacks the local Administrator permissions that
 
 ### Fix
 1. **Open User Accounts (`netplwiz`)**  
-   - Press `Win + R`, type `netplwiz`, and click **OK**.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `netplwiz`, and click **OK**.  
    **Verification:** The Windows User Accounts dialog opens.
 
 2. **Edit Your Active User's Group Membership**  

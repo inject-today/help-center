@@ -19,11 +19,11 @@ Initial setup requires downloading the installer package from the official porta
    - Open **Windows Security** then **Virus & threat protection** then **Manage settings** (under Virus & threat protection settings).  
    - Scroll down to **Exclusions** and click **Add or remove exclusions**.  
    - Click **Add an exclusion** then select **Folder** then choose the folder you just created (`C:\SynapseZ`).  
-   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Add your Synapse Z folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** The `C:\SynapseZ` folder appears in your Windows Defender exclusion list.
 
 2. **Download the Official Installer**  
-   - Go to the official download portal: [https://z.synapse.do/](https://z.synapse.do/)  
+   - Go to the [official Synapse Z download portal](https://z.synapse.do/)  
    - Click the download link to save the installer zip archive to your PC.  
    **Verification:** The downloaded `.zip` file is saved in your downloads folder or directly inside your excluded directory.
 
@@ -41,6 +41,6 @@ Initial setup requires downloading the installer package from the official porta
    **Verification:** The client validates your key, completes any initial dependency setups, and loads the main interface.
 
 ### Still not working?
-- **Installer closes immediately:** Windows virtualization security (Core Isolation / Hyper-V) is blocking the driver. Check the **Installer Closes Instantly** guide to disable Memory Integrity and Hyper-V.
+- **Installer closes immediately:** Windows virtualization security (Core Isolation / Hyper-V) is blocking the driver. Check the [Installer Closes Instantly](/synapse-z/installer-closes-instantly/) guide to disable Memory Integrity and Hyper-V.
 - **Key says invalid or already used:** Ensure there are no extra leading or trailing spaces in the text box. If the key was already registered on another machine, your HWID may need to be reset via their support bot or portal.
 - **Files disappear right after extraction:** Your antivirus real-time protection deleted the files because the extraction target was not properly excluded. Re-check your Windows Defender exclusions list and extract again.

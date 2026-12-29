@@ -21,7 +21,7 @@ Matcha requires Visual C++ and DirectX runtimes to render its overlay, and KeyAu
    **Verification:** All three runtimes finish installing cleanly.
 
 2. **Download & Extract Matcha**  
-   - Official website: [https://matcha-latte.win/](https://matcha-latte.win/) · Official docs: [https://huoadf.github.io/matcha-docs/](https://huoadf.github.io/matcha-docs/)  
+   - Official website: [Matcha website](https://matcha-latte.win/) · Official docs: [Matcha docs](https://huoadf.github.io/matcha-docs/)  
    - Download Matcha from `#download` ([Pixeldrain](https://pixeldrain.com/u/qv2aRU5p)), extract all files into a dedicated folder (e.g., `C:\matcha`), and launch the loader from the extracted folder.  
    **Verification:** Matcha files are extracted outside of any `.zip` archive.
 
@@ -33,4 +33,4 @@ Matcha requires Visual C++ and DirectX runtimes to render its overlay, and KeyAu
    **Verification:** Your account registers cleanly and logs into Matcha.
 
 ### Still not working?
-Press `INSERT` in-game to toggle the UI (customizable under **Options -> Menu Key**). If the UI fails to render, see **UI Not Showing, D3DCOMPILER_43.dll, and Visual Engine Errors**.
+Press <kbd>Insert</kbd> in-game to toggle the UI (customizable under **Options -> Menu Key**). If the UI fails to render, see [UI not showing, D3DCOMPILER_43.dll, and Visual Engine errors](/matcha/ui-not-showing-d3dcompiler_43dll-and-visual-engine-errors/).

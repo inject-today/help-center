@@ -14,7 +14,7 @@ While Xeno normally runs without disabling antivirus, Windows Security or Smart 
 
 ### Fix
 1. **Add Folder Exclusion (If Files Are Flagged)**  
-   Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   Add your Xeno folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** Xeno files are no longer quarantined.
 
 2. **Disable Smart App Control (If Blocked by Windows)**  
@@ -23,8 +23,8 @@ While Xeno normally runs without disabling antivirus, Windows Security or Smart 
    **Verification:** Windows allows Xeno to launch without a Smart App Control block.
 
 :::caution
-Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+Once Smart App Control is off, many versions of Windows 11 won't let you turn it back on without a reset.
 :::
 
 ### Still not working?
-Delete the Xeno folder. Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it from [https://xeno.onl/](https://xeno.onl/).
+Delete the Xeno folder. Add your Xeno folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download from the [official Xeno website](https://www.xeno.onl/home) into it.

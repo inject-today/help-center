@@ -36,4 +36,4 @@ To turn Control Flow Guard (CFG) back on later, go to **Windows Security -> App 
 :::
 
 ### Still not working?
-Also disable **DEP (Data Execution Prevention)** under the same Exploit Protection settings (see the **Freezing, Low FPS, and Crash Fixes** guide).
+Also disable **DEP (Data Execution Prevention)** under the same Exploit Protection settings (see the [Freezing, low FPS, and crash fixes](/madium/freezing-low-fps-and-crash-fixes/) guide).

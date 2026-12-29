@@ -25,4 +25,4 @@ Volcano uses standard code obfuscation and anti-tamper safeguards to prevent rev
    **Verification:** Volcano files remain intact and `VolcanoInstaller` runs without being deleted.
 
 ### Still not working?
-Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.
+Add your Volcano folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download from the [official Volcano website](https://volcano.wtf/) into it.

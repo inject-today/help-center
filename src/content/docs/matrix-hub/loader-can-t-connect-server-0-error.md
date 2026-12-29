@@ -16,7 +16,7 @@ Your current Matrix Hub loader build is outdated or no longer compatible with th
 ### Fix
 1. **Delete the Old Loader & Redownload**  
    - Close any open Matrix Hub processes and delete your outdated loader.  
-   - Go to [https://matrixhubs.shop/](https://matrixhubs.shop/), click **Get Launcher**, and download the latest build.  
+   - Go to the [Matrix Hub shop](https://matrixhubs.shop/), click **Get Launcher**, and download the latest build.  
    **Verification:** Launching the fresh loader connects to the server without error `0`.
 
 ### Still not working?

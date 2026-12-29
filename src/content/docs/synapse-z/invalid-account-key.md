@@ -16,12 +16,12 @@ The local authentication file (`auth_v2.syn`) has become corrupted, expired, or 
 
 ## Fix
 
-- Press `Win + R`, type `%localappdata%`, and hit Enter.
-**Verification:** The Local AppData folder opens in File Explorer.
-- Locate the file named `auth_v2.syn` and delete it.
-**Verification:** The `auth_v2.syn` file no longer exists in the directory.
-- Relaunch Synapse Z. It will prompt you to re-authenticate.
-**Verification:** Synapse Z authenticates successfully and loads the main interface.
+1. Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%`, and hit Enter.
+   **Verification:** The Local AppData folder opens in File Explorer.
+2. Locate the file named `auth_v2.syn` and delete it.
+   **Verification:** The `auth_v2.syn` file no longer exists in the directory.
+3. Relaunch Synapse Z. It will prompt you to re-authenticate.
+   **Verification:** Synapse Z authenticates successfully and loads the main interface.
 
 ## Still not working?
 

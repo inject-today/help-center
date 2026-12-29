@@ -26,4 +26,4 @@ Low free RAM, background apps/overlays competing for memory, heavy in-game graph
    **Verification:** You have the crash log file ready to share in `#support`.
 
 ### Still not working?
-Search [https://www.deltasupport.lol/](https://www.deltasupport.lol/) for your specific error message or post your crash log in the Delta Community support forum.
+Search the [Delta support site](https://www.deltasupport.lol/) for your specific error message or post your crash log in the Delta Community support forum.

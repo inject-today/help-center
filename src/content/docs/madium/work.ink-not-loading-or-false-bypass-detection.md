@@ -21,8 +21,8 @@ Work.ink blocks traffic coming from active VPNs/proxies, aggressive ad blockers,
 2. **PC Browser Workarounds (If No Mobile Data Is Available)**  
    - **Turn off your VPN or Proxy** completely and refresh the page (the most common cause).  
    - **Disable all ad blockers** (uBlock Origin, AdBlock, Brave Shields, etc.) for the site.  
-   - **Clear cookies and cached files** (`Ctrl + Shift + Delete` -> Time range: **All time** -> check Cookies and Cached images and files -> Clear data).  
-   - Try **Incognito / Private mode** (`Ctrl + Shift + N`), disable other browser extensions temporarily, or switch to a different browser (Chrome, Edge, Firefox).  
+   - **Clear cookies and cached files** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd> -> Time range: **All time** -> check Cookies and Cached images and files -> Clear data).  
+   - Try **Incognito / Private mode** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>), disable other browser extensions temporarily, or switch to a different browser (Chrome, Edge, Firefox).  
    **Verification:** The Work.ink page progresses cleanly to the destination link.
 
 ### Still not working?

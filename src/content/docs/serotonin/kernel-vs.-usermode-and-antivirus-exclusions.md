@@ -26,4 +26,4 @@ Kernel mode loads a kernel driver that requires a clean Windows restart if cache
    **Verification:** Defender no longer interferes with the loader.
 
 ### Still not working?
-Re-download the latest loader from [https://www.serotonin.win/dashboard](https://www.serotonin.win/dashboard) and verify all VC++ / DirectX runtimes are installed.
+Re-download the latest loader from the [Serotonin dashboard](https://www.serotonin.win/dashboard) and verify all VC++ / DirectX runtimes are installed.

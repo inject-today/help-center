@@ -19,7 +19,7 @@ An incomplete update or Windows Defender / firewall quarantine removed `mMCc2BoD
    **Verification:** Security software no longer removes Lumen files.
 
 2. **Reinstall Completely From `getlumen.net`**  
-   - Delete your broken Lumen folder and download a fresh copy directly from [https://getlumen.net/](https://getlumen.net/) into your excluded folder.  
+   - Delete your broken Lumen folder and download a fresh copy directly from the [official Lumen website](https://getlumen.net/) into your excluded folder.  
    **Verification:** `mMCc2BoDiSDK64.dll` is present and Lumen launches without system errors.
 
 ### Still not working?

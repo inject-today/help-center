@@ -25,4 +25,4 @@ You are running an outdated Madium installer whose download endpoint or binary p
    **Verification:** Madium retrieves `version.txt` cleanly and installs without the 16-bit application error.
 
 ### Still not working?
-If Work.ink refuses to load or flags a false bypass error, follow the **Work.ink Not Loading or False Bypass Detection** guide.
+If Work.ink refuses to load or flags a false bypass error, follow the [Work.ink not loading or false bypass detection](/madium/workink-not-loading-or-false-bypass-detection/) guide.

@@ -1,5 +1,5 @@
 ---
-title: Purchasing, Redeeming Keys, and Account Recovery
+title: Redeeming Keys and Account Recovery
 description: Covers key redemption on KeyAuth, /relink and /getrole commands, and Severe's strict recovery policy.
 category: key-system
 appliesTo: All versions

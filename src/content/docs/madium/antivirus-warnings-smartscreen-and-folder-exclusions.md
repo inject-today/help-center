@@ -14,11 +14,11 @@ Memory-injection utilities trigger heuristic false positives in browsers and Win
 
 ### Fix
 1. **Add Folder Exclusions in Windows Security**  
-   Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
-   **Verification:** The product folder is excluded in Windows Security.
+   Add your Madium folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   **Verification:** Your Madium folder is excluded in Windows Security.
 
 2. **Add Required Folder Exclusions**  
-   Open **Windows Security** (`Win + I` -> **Privacy & security** -> **Windows Security**) -> **Virus & threat protection** -> **Manage settings** -> scroll to **Exclusions** -> **Add or remove exclusions**. Click **+ Add an exclusion** -> **Folder** and add all three paths:  
+   Open **Windows Security** (<kbd>Win</kbd> + <kbd>I</kbd> -> **Privacy & security** -> **Windows Security**) -> **Virus & threat protection** -> **Manage settings** -> scroll to **Exclusions** -> **Add or remove exclusions**. Click **+ Add an exclusion** -> **Folder** and add all three paths:  
    - `C:\Users\%USERNAME%\Downloads`  
    - `%AppData%\Madium\Bin` *(If the `Madium` or `Bin` folder does not exist yet, add the Downloads and `%temp%` exclusions first and run `Madium-launcher` once, or manually create `Madium\Bin` inside `%appdata%` and then add the exclusion.)*  
    - `%temp%`  
@@ -40,10 +40,10 @@ Memory-injection utilities trigger heuristic false positives in browsers and Win
    - Toggle it to **Off** and confirm the prompt.  
 
    :::caution
-   Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+   Once Smart App Control is off, many versions of Windows 11 won't let you turn it back on without a reset.
    :::
 
    **Verification:** Smart App Control reads "Off."
 
 ### Still not working?
-Check the **Madium Launcher Closing Instantly** guide to clear stale files from `Bin`, or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).
+Check the [Madium launcher closing instantly](/madium/madium-launcher-closing-instantly-or-connection-error-on-launch/) guide to clear stale files from `Bin`, or open a ticket in the [Madium Discord Server](https://discord.gg/olemad).

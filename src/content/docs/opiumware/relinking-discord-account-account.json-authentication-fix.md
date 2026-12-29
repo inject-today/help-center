@@ -19,7 +19,10 @@ Your Discord account link is cached locally inside `~/Opiumware/account.json`.
      ```bash
      rm -f ~/Opiumware/account.json
      ```
-   - Re-run the Opiumware installer (`curl -fsSL opiumwa.re | bash`) to re-authenticate and link your Discord account.  
+   - Re-run the Opiumware installer to re-authenticate and link your Discord account:  
+     ```bash
+     curl -fsSL opiumwa.re | bash
+     ```
    **Verification:** Opiumware prompts for fresh Discord linking and authenticates cleanly.
 
 ### Still not working?

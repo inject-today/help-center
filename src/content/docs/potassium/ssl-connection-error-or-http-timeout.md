@@ -16,11 +16,10 @@ Your internet connection or ISP is interfering with Potassium's ability to estab
 
 ## Fix
 
-1. **Fix**
-2. Download and install [Cloudflare WARP (1.1.1.1)](https://one.one.one.one/), a free VPN/DNS service.
-**Verification:** The Cloudflare WARP application is installed and shows a connected status.
-3. Enable WARP and relaunch Potassium.
-**Verification:** Potassium connects to its servers without SSL or timeout errors.
+1. Download and install [Cloudflare WARP (1.1.1.1)](https://one.one.one.one/), a free VPN/DNS service.
+   **Verification:** The Cloudflare WARP application is installed and shows a connected status.
+2. Enable WARP and relaunch Potassium.
+   **Verification:** Potassium connects to its servers without SSL or timeout errors.
 
 **Alternative VPNs** (if Cloudflare WARP does not resolve the issue):
 

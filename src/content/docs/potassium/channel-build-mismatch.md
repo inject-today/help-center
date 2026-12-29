@@ -16,15 +16,16 @@ The installed Roblox client version does not match the build version required by
 
 ## Fix
 
-- Head over to the[RDD Platform](https://rdd.weao.gg/), find the row of exploit buttons, and click **Potassium**. Once the other options disappear and the version prompt appears, click the **Download version-xxxxxx** button.
-    - _Verification:_ The download will start or prompt you to save the `.zip` file to your computer.
-- Press your **Windows Key + R** shortcut, type `%localappdata%\Roblox\Versions` into the run box, and hit enter. Look for your old, mismatched version folder starting with `version-` and delete it entirely so the folder is clean.
-    - _Verification:_ The old folder is completely gone from your file explorer window.
-- Find the file you just downloaded. It will have a long name starting with `WEAO-LIVE-WindowsPlayer-`. Right-click it, hit rename, and delete everything in front of the word `version` so the name starts strictly with `version-` followed by the hash code.
-    - _Verification:_ The name begins precisely with `version-` and has no extra wrapper text attached to the front.
-- If your download is zipped, right-click and extract it into a normal folder. Take that clean, renamed `version-xxxxxx` folder and drag it right into your `%localappdata%\Roblox\Versions` directory.
-    - _Verification:_ Start up Roblox and attach Potassium; the channel build mismatch error will be gone, and the tool will run normally.
-- **Video Guide:** [Downgrading/Installing latest version guide on YouTube](https://www.youtube.com/watch?v=fqQgB24vlDw).
+1. Head over to the [RDD Platform](https://rdd.weao.gg/), find the row of exploit buttons, and click **Potassium**. Once the other options disappear and the version prompt appears, click the **Download version-xxxxxx** button.
+   **Verification:** The download will start or prompt you to save the `.zip` file to your computer.
+2. Press your <kbd>Win</kbd> + <kbd>R</kbd> shortcut, type `%localappdata%\Roblox\Versions` into the run box, and hit enter. Look for your old, mismatched version folder starting with `version-` and delete it entirely so the folder is clean.
+   **Verification:** The old folder is completely gone from your file explorer window.
+3. Find the file you just downloaded. It will have a long name starting with `WEAO-LIVE-WindowsPlayer-`. Right-click it, hit rename, and delete everything in front of the word `version` so the name starts strictly with `version-` followed by the hash code.
+   **Verification:** The name begins precisely with `version-` and has no extra wrapper text attached to the front.
+4. If your download is zipped, right-click and extract it into a normal folder. Take that clean, renamed `version-xxxxxx` folder and drag it right into your `%localappdata%\Roblox\Versions` directory.
+   **Verification:** Start up Roblox and attach Potassium; the channel build mismatch error will be gone, and the tool will run normally.
+
+**Video Guide:** [Downgrading/Installing latest version guide on YouTube](https://www.youtube.com/watch?v=fqQgB24vlDw).
 
 ## Still not working?
 

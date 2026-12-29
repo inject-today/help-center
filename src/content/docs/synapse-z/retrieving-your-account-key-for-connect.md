@@ -13,7 +13,7 @@ You need to find your Synapse Z account key to use the `/connect` command but do
 The account key is stored locally in an authentication file and must be retrieved manually.
 
 ### Fix
-1. Press `Win + R`, type `%localappdata%`, and hit Enter.  
+1. Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%`, and hit Enter.  
    **Verification:** The Local AppData folder opens in File Explorer.
 2. Locate the file named `auth_v2.syn`.  
    **Verification:** The `auth_v2.syn` file is visible in the directory.

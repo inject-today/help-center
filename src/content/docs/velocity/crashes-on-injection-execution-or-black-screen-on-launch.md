@@ -14,7 +14,7 @@ Antivirus deletion of the injector DLL, Windows Fullscreen Optimizations conflic
 
 ### Fix
 1. **Exclude the Velocity Folder in Windows Security**  
-   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Add your Velocity folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    **Verification:** No files are quarantined when Velocity injects.
 
 2. **Disable Fullscreen Optimizations (Fixes Inject Crashes & Black Screen)**  
@@ -27,8 +27,11 @@ Antivirus deletion of the injector DLL, Windows Fullscreen Optimizations conflic
    - Download [Fishstrap](https://www.fishstrap.app/).  
    - Open Fishstrap **Settings -> Deployment** -> enable **Force Roblox Reinstallation** -> **Save**.  
    - Join a game via `roblox.com`, wait until loaded, then inject Velocity in-game (retry 2–3 times if needed).  
-   - Test with `print("velocity print test")` and press `F9` in Roblox to verify output. *(If execution hangs, force-close Roblox via `taskkill /im robloxplayerbeta.exe /f` in Command Prompt.)*  
-   **Verification:** Print output appears in the `F9` console without crashing.
+   - Test with `print("velocity print test")` and press <kbd>F9</kbd> in Roblox to verify output. *(If execution hangs, force-close Roblox by running this in Command Prompt:)*  
+     ```cmd
+     taskkill /im robloxplayerbeta.exe /f
+     ```
+   **Verification:** Print output appears in the <kbd>F9</kbd> console without crashing.
 
 4. **Repair Corrupted Windows System Files (`sfc /scannow`)**  
    If Roblox still crashes immediately after executing or injecting:  

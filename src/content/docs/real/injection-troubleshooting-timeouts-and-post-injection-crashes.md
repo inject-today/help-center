@@ -19,8 +19,8 @@ Common triggers include running an unstable Windows Insider build, Windows Defen
    **Verification:** Windows is running a standard stable build.
 
 2. **Add Folder Exclusion & Clear Stuck Processes**  
-   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
-   - Open **Task Manager** (`Ctrl + Shift + Esc`), search for `Real`, and click **End task** on every Real process to clear hung auth/updater sessions.  
+   - Add your Real folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Open **Task Manager** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>), search for `Real`, and click **End task** on every Real process to clear hung auth/updater sessions.  
    **Verification:** No Real processes are running and Defender won't block the repair.
 
 3. **Connect Cloudflare One Client**  

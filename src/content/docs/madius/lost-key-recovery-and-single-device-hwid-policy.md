@@ -23,4 +23,4 @@ Madius External lets you retrieve an active key directly through the installer, 
    **Verification:** Your key stays bound solely to your primary machine.
 
 ### Still not working?
-Open a support ticket in [https://discord.gg/olemad](https://discord.gg/olemad) with your purchase proof if `Get Key` fails.
+Open a support ticket in the [official Discord server](https://discord.gg/olemad) with your purchase proof if `Get Key` fails.

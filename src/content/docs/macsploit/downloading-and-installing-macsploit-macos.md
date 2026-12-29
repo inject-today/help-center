@@ -14,7 +14,7 @@ MacSploit distributes its installer via macOS `curl` scripts (with auto-updates 
 
 ### Fix
 1. **Install via macOS Terminal**  
-   - Official website: [https://raptor.fun/](https://raptor.fun/) · GitHub: [nexus42dev/macsploit](https://github.com/nexus42dev/macsploit)  
+   - Official website: [Raptor Development](https://raptor.fun/) · GitHub: [nexus42dev/macsploit](https://github.com/nexus42dev/macsploit)  
    - **Main Branch (Recommended, includes auto-updater):**  
      ```bash
      cd ~/ && curl -s "https://api.macsploit.dev/main/install.sh" | bash </dev/tty
@@ -34,4 +34,4 @@ MacSploit distributes its installer via macOS `curl` scripts (with auto-updates 
    **Verification:** MacSploit authenticates and attaches to Roblox.
 
 ### Still not working?
-If MacSploit crashes on launch or injection, see **Crashing on Launch (SIP), Default Port, and Auto-Execute**.
+If MacSploit crashes on launch or injection, see [Crashing on launch (SIP), default port, and auto-execute](/macsploit/crashing-on-launch-sip-default-port-and-auto-execute/).

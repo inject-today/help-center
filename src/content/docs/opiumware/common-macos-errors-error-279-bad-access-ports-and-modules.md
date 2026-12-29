@@ -31,4 +31,4 @@ macOS Gatekeeper quarantine attributes, missing Local Network permissions, missi
    **Verification:** Opiumware detects the active Roblox client port.
 
 ### Still not working?
-Check `#troubleshooting` in the Opiumware Discord or relink your account (see **Relinking Discord Account**).
+Check `#troubleshooting` in the Opiumware Discord or relink your account (see [Relinking Discord account](/opiumware/relinking-discord-account-accountjson-authentication-fix/)).

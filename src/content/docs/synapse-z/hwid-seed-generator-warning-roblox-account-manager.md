@@ -16,12 +16,12 @@ Roblox Account Manager detects Synapse Z's driver or system modifications and fl
 
 ## Fix
 
-- Navigate to your **Roblox Account Manager** installation folder in File Explorer.
-**Verification:** You can see the Roblox Account Manager executable and supporting files.
-- Create a new empty text file inside this folder and name it exactly: `no773fix.txt`
-**Verification:** The file `no773fix.txt` exists in the Roblox Account Manager directory.
-- Restart Roblox Account Manager.
-**Verification:** The HWID seed generator warning no longer appears.
+1. Navigate to your **Roblox Account Manager** installation folder in File Explorer.
+   **Verification:** You can see the Roblox Account Manager executable and supporting files.
+2. Create a new empty text file inside this folder and name it exactly: `no773fix.txt`
+   **Verification:** The file `no773fix.txt` exists in the Roblox Account Manager directory.
+3. Restart Roblox Account Manager.
+   **Verification:** The HWID seed generator warning no longer appears.
 
 ## Still not working?
 

@@ -14,11 +14,11 @@ Your router, ISP, filtered network path, or Windows Security (Real-time protecti
 
 ### Fix
 1. **Prepare Windows Security Temporarily**  
-   - Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
+   - Add your Real folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.  
    - Open **App & browser control** -> **Smart App Control settings** and turn it **Off** if Windows blocks `RealSetup.exe`.  
 
    :::caution
-   Once Smart App Control is off, Windows won't let you turn it back on without a reset.
+   Once Smart App Control is off, many versions of Windows 11 won't let you turn it back on without a reset.
    :::
 
    **Verification:** Windows Security allows unsigned setup binaries to run temporarily.
@@ -26,7 +26,7 @@ Your router, ISP, filtered network path, or Windows Security (Real-time protecti
 2. **Download a Clean `RealSetup.exe`**  
    - Delete any older `RealSetup` files from your `Downloads` folder—do not reuse an installer that already failed.  
    - Visit the official [Download Real](https://projectreal.gg/download) page and download a fresh `RealSetup.exe`.  
-   - If your browser blocks the download, press `Ctrl + J` (or open Downloads from the browser menu) and select **Keep**, **Allow**, or **Download unverified file** strictly for the official file from `projectreal.gg`.  
+   - If your browser blocks the download, press <kbd>Ctrl</kbd> + <kbd>J</kbd> (or open Downloads from the browser menu) and select **Keep**, **Allow**, or **Download unverified file** strictly for the official file from `projectreal.gg`.  
    **Verification:** A fresh `RealSetup.exe` is saved in your `Downloads` folder.
 
 3. **Install & Connect Cloudflare One Client**  

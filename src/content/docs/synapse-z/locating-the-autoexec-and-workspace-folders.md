@@ -13,7 +13,7 @@ You cannot find the autoexec or workspace folder for Synapse Z to place scripts 
 Synapse Z stores its user data (autoexec scripts and workspace files) in the Local AppData directory rather than alongside the main executable.
 
 ### Fix
-1. Press `Win + R`, type the following path, and hit Enter:
+1. Press <kbd>Win</kbd> + <kbd>R</kbd>, type the following path, and hit Enter:
    `%localappdata%\Synapse Z`  
    **Verification:** A folder opens containing Synapse Z's user data.
 2. Inside this folder, you will find the **autoexec** and **workspace** subdirectories. Place scripts you want to run automatically on injection into the `autoexec` folder. The `workspace` folder contains files accessible from within the executor.  

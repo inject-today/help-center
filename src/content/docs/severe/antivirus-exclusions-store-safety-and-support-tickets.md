@@ -27,4 +27,4 @@ External memory tools trigger heuristic false positives in Windows Security, and
    **Verification:** Staff can review your issue immediately without delays.
 
 ### Still not working?
-Add the product's folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.
+Add your Severe folder to **Windows Security -> Virus & threat protection -> Exclusions**, then extract a fresh download into it.

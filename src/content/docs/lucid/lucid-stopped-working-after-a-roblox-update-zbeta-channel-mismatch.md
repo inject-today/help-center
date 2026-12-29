@@ -22,7 +22,7 @@ Roblox updates frequently shift internal client offsets, temporarily breaking co
    **Verification:** The RDD download completes for the `LIVE` channel `WindowsPlayer` build.
 
 3. **Replace Your Roblox Version Folder**  
-   - Press `Win + R`, type `%localappdata%\Roblox\Versions`, and hit Enter.  
+   - Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%\Roblox\Versions`, and hit Enter.  
    - Delete the existing `version-` folder and move the extracted `version-` folder from your RDD download into `%localappdata%\Roblox\Versions` (ensuring the folder name begins cleanly with `version-`).  
    **Verification:** Roblox launches on the `LIVE` production build and Lucid injects without errors.
 

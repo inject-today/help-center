@@ -22,7 +22,7 @@ DNS resolution issues, system clock desynchronization, or corrupted local cache 
    **Verification:** The terminal displays "Successfully flushed the DNS Resolver Cache."
 3. Open **Windows Settings** -> **Time & language** -> **Date & time** -> click **Sync now**.  
    **Verification:** The "Last successful time synchronization" timestamp updates to the current time.
-4. Press `Win + R`, type `%localappdata%`, and hit Enter. Locate and delete both the **Wave** folder and the **Wave.Webview2** folder.  
+4. Press <kbd>Win</kbd> + <kbd>R</kbd>, type `%localappdata%`, and hit Enter. Locate and delete both the **Wave** folder and the **Wave.Webview2** folder.  
    **Verification:** Neither folder exists in your `%localappdata%` directory.
 5. Relaunch Wave.  
    **Verification:** Wave authenticates your key successfully and loads the main interface.
