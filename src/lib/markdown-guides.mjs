@@ -140,8 +140,9 @@ export function tidyGuide(tree) {
 }
 
 // Sätteri (Astro's Markdown processor) hands plugins a lazy, read-only tree,
-// so copy it into plain objects, tidy the copy and swap it in.
-const FIELDS = ['type', 'value', 'depth', 'ordered', 'start', 'spread', 'checked', 'url', 'title', 'alt', 'lang', 'meta', 'identifier', 'label', 'referenceType', 'align', 'data'];
+// so copy it into plain objects, tidy the copy and swap it in. `name` and
+// `attributes` belong to directives: without them :::caution loses its box.
+const FIELDS = ['type', 'value', 'depth', 'ordered', 'start', 'spread', 'checked', 'url', 'title', 'alt', 'lang', 'meta', 'identifier', 'label', 'referenceType', 'align', 'name', 'attributes', 'data'];
 function plain(node) {
 	const copy = {};
 	for (const key of FIELDS) {
